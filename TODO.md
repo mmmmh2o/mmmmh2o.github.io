@@ -5,7 +5,7 @@
 ## 改进项
 
 - [x] 项目说明与技术栈标签：为 12 个项目卡片补充简介与技术栈标签
-- [ ] SEO / Open Graph / favicon 完善
+- [x] SEO / Open Graph / favicon 完善：OG 封面、Twitter Card、canonical、JSON-LD、robots.txt、sitemap、apple-touch-icon
 - [ ] 英文版或中英切换
 - [ ] 移动端与无障碍复查
 - [ ] 性能优化
