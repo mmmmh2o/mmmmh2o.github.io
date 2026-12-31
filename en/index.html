@@ -201,6 +201,10 @@
           </li>
 
           <li class="navbar-item">
+            <button class="navbar-link" type="button" data-nav-link data-target="notes">Notes</button>
+          </li>
+
+          <li class="navbar-item">
             <button class="navbar-link" type="button" data-nav-link data-target="contact">Contact</button>
           </li>
 
@@ -743,6 +747,75 @@
             </li>
 
           </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #NOTES
+      -->
+
+      <article class="notes" data-page="notes">
+
+        <header>
+          <h2 class="h2 article-title">Notes</h2>
+        </header>
+
+        <section class="note-list">
+
+          <div class="note-card">
+            <div class="note-meta">
+              <span class="note-tag">OpenWrt</span>
+              <span>Based on public repository README</span>
+            </div>
+
+            <h3 class="h3 note-title">Self-building OpenWrt for the AX1800 Pro: cloud builds and three pitfalls</h3>
+
+            <p>The JD Cloud AX1800 Pro (device ID jdcloud_re-ss-01, IPQ6000, 1GB RAM) currently runs iStoreOS / QWRT R24.5.20. iStoreOS's official source has no support for this device and QWRT is a closed-source branch, so this repository builds a firmware tailored to my setup from open-source trees in the cloud with GitHub Actions.</p>
+
+            <p>The workflow ships two presets: Lean LEDE (opkg + Lua LuCI + base NSS modules) and VIKINGYFY/immortalwrt (kernel 6.18 + fuller NSS offload, with apk as the package manager). Pick one from the dropdown when triggering the workflow manually. Three pitfalls came up along the way: kconfig silently drops unknown symbols, so a script verifies every symbol and fails CI if one does not stick; third-party packages collide with packages already in Lean's own feed, so only missing ones are copied with a duplicate check; and piping the build command swallows its exit code, so pipefail is enabled.</p>
+
+            <p>Before flashing, a script records partitions, the U-Boot environment, MAC addresses, and wireless calibration data. The upgrade path is to first boot an in-memory system over TFTP and verify it, then write with sysupgrade.</p>
+
+            <a class="note-link" href="https://github.com/mmmmh2o/ax1800pro-build" target="_blank" rel="noopener noreferrer">View repository and full README</a>
+          </div>
+
+          <div class="note-card">
+            <div class="note-meta">
+              <span class="note-tag">AI Automation</span>
+              <span>Based on public repository README</span>
+            </div>
+
+            <h3 class="h3 note-title">AI Cockpit: orchestrating multiple web AI instances without API calls</h3>
+
+            <p>AI Cockpit is a multi-account web AI manager built on Camoufox (an anti-detection Firefox). Instead of turning web AI into an API, it lets multiple real browser instances cooperate with each other.</p>
+
+            <p>Each account gets an isolated profile with a persisted login session, and a single WebUI shows live views of every browser. Headed mode plus the WebUI lets a human step in at any time. Four workflow modes are available: Pipeline (chained execution), Roundtable (multi-AI discussion), Review Loop (write, review, revise), and Debate (two sides plus a judge). It currently supports ChatGPT, DeepSeek, Gemini, Doubao, and LMArena; adding a platform only takes one adapter file implementing BaseAdapter, which hot-reloads.</p>
+
+            <p>The backend uses FastAPI + SQLite and the frontend uses React, streaming screenshots and live chats over WebSocket. Each Camoufox instance takes roughly 200–400MB of RAM.</p>
+
+            <a class="note-link" href="https://github.com/mmmmh2o/ai-cockpit" target="_blank" rel="noopener noreferrer">View repository and full README</a>
+          </div>
+
+          <div class="note-card">
+            <div class="note-meta">
+              <span class="note-tag">Desktop</span>
+              <span>Based on public repository README</span>
+            </div>
+
+            <h3 class="h3 note-title">Multi-User Browser v2: moving from webview to BrowserView</h3>
+
+            <p>Multi-User Browser v2 is a multi-user concurrent desktop browser built on Electron BrowserView. v2 is a full rewrite, with each container isolated through a session partition.</p>
+
+            <p>Compared with v1, rendering moved from the webview tag to BrowserView in its own process, bringing performance closer to native and making teardown complete. New-window interception moved from multiple fallbacks to a single setWindowOpenHandler, and container isolation uses session.fromPartition(). Features include bookmarks, history, script management, downloads, a file manager, and a network proxy. The renderer's Browser.jsx is UI only and calls the main-process BrowserView manager over IPC.</p>
+
+            <a class="note-link" href="https://github.com/mmmmh2o/multi-user-browser-v2" target="_blank" rel="noopener noreferrer">View repository and full README</a>
+          </div>
 
         </section>
 
