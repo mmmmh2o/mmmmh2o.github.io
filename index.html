@@ -68,6 +68,8 @@
     https://github.com/codewithsadee/vcard-personal-portfolio (MIT License, see LICENSE)
   -->
 
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
   <!--
     - #MAIN
   -->
@@ -180,7 +182,7 @@
       - #main-content
     -->
 
-    <div class="main-content">
+    <div class="main-content" id="main-content" tabindex="-1">
 
       <!--
         - #NAVBAR
@@ -191,7 +193,7 @@
         <ul class="navbar-list">
 
           <li class="navbar-item">
-            <button class="navbar-link active" type="button" data-nav-link data-target="about">关于</button>
+            <button class="navbar-link active" type="button" data-nav-link data-target="about" aria-current="page">关于</button>
           </li>
 
           <li class="navbar-item">
@@ -365,34 +367,34 @@
           <ul class="filter-list">
 
             <li class="filter-item">
-              <button class="active" type="button" data-filter-btn="all">全部</button>
+              <button class="active" type="button" data-filter-btn="all" aria-pressed="true">全部</button>
             </li>
 
             <li class="filter-item">
-              <button type="button" data-filter-btn="desktop">桌面端</button>
+              <button type="button" data-filter-btn="desktop" aria-pressed="false">桌面端</button>
             </li>
 
             <li class="filter-item">
-              <button type="button" data-filter-btn="ai">AI 自动化</button>
+              <button type="button" data-filter-btn="ai" aria-pressed="false">AI 自动化</button>
             </li>
 
             <li class="filter-item">
-              <button type="button" data-filter-btn="mobile">移动端</button>
+              <button type="button" data-filter-btn="mobile" aria-pressed="false">移动端</button>
             </li>
 
             <li class="filter-item">
-              <button type="button" data-filter-btn="network">网络与固件</button>
+              <button type="button" data-filter-btn="network" aria-pressed="false">网络与固件</button>
             </li>
 
             <li class="filter-item">
-              <button type="button" data-filter-btn="small">小工具</button>
+              <button type="button" data-filter-btn="small" aria-pressed="false">小工具</button>
             </li>
 
           </ul>
 
           <div class="filter-select-box">
 
-            <button class="filter-select" type="button" data-select aria-expanded="false">
+            <button class="filter-select" type="button" data-select aria-expanded="false" aria-label="筛选项目分类">
 
               <div class="select-value" data-selecct-value>全部</div>
 
@@ -431,6 +433,8 @@
             </ul>
 
           </div>
+
+          <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
 
           <ul class="project-list">
 

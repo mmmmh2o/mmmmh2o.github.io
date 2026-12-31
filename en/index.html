@@ -68,6 +68,8 @@
     https://github.com/codewithsadee/vcard-personal-portfolio (MIT License, see LICENSE)
   -->
 
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <!--
     - #MAIN
   -->
@@ -180,7 +182,7 @@
       - #main-content
     -->
 
-    <div class="main-content">
+    <div class="main-content" id="main-content" tabindex="-1">
 
       <!--
         - #NAVBAR
@@ -191,7 +193,7 @@
         <ul class="navbar-list">
 
           <li class="navbar-item">
-            <button class="navbar-link active" type="button" data-nav-link data-target="about">About</button>
+            <button class="navbar-link active" type="button" data-nav-link data-target="about" aria-current="page">About</button>
           </li>
 
           <li class="navbar-item">
@@ -365,34 +367,34 @@
           <ul class="filter-list">
 
             <li class="filter-item">
-              <button class="active" type="button" data-filter-btn="all">All</button>
+              <button class="active" type="button" data-filter-btn="all" aria-pressed="true">All</button>
             </li>
 
             <li class="filter-item">
-              <button type="button" data-filter-btn="desktop">Desktop</button>
+              <button type="button" data-filter-btn="desktop" aria-pressed="false">Desktop</button>
             </li>
 
             <li class="filter-item">
-              <button type="button" data-filter-btn="ai">AI Automation</button>
+              <button type="button" data-filter-btn="ai" aria-pressed="false">AI Automation</button>
             </li>
 
             <li class="filter-item">
-              <button type="button" data-filter-btn="mobile">Mobile</button>
+              <button type="button" data-filter-btn="mobile" aria-pressed="false">Mobile</button>
             </li>
 
             <li class="filter-item">
-              <button type="button" data-filter-btn="network">Network &amp; Firmware</button>
+              <button type="button" data-filter-btn="network" aria-pressed="false">Network &amp; Firmware</button>
             </li>
 
             <li class="filter-item">
-              <button type="button" data-filter-btn="small">Small Tools</button>
+              <button type="button" data-filter-btn="small" aria-pressed="false">Small Tools</button>
             </li>
 
           </ul>
 
           <div class="filter-select-box">
 
-            <button class="filter-select" type="button" data-select aria-expanded="false">
+            <button class="filter-select" type="button" data-select aria-expanded="false" aria-label="Filter projects by category">
 
               <div class="select-value" data-selecct-value>All</div>
 
@@ -431,6 +433,8 @@
             </ul>
 
           </div>
+
+          <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
 
           <ul class="project-list">
 

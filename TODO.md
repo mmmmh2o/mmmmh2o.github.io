@@ -7,7 +7,7 @@
 - [x] 项目说明与技术栈标签：为 12 个项目卡片补充简介与技术栈标签
 - [x] SEO / Open Graph / favicon 完善：OG 封面、Twitter Card、canonical、JSON-LD、robots.txt、sitemap、apple-touch-icon
 - [x] 英文版或中英切换（/en/ 独立英文页，导航栏 EN / 中文互跳，hreflang 已配置）
-- [ ] 移动端与无障碍复查
+- [x] 移动端与无障碍复查（跳过导航链接、aria-current/aria-pressed/筛选结果播报、筛选项 aria-label、减少动效适配；390/768/1024/1280/1440 无横向溢出）
 - [ ] 性能优化
 - [ ] 博客栏目（只从公开仓库真实 README 整理）
 - [ ] 「等你补充」清单（学校、专业、邮箱、头像、简历）

@@ -53,6 +53,7 @@ const filterBtn = document.querySelectorAll("[data-filter-btn]");
 
 // filter variables
 const filterItems = document.querySelectorAll("[data-filter-item]");
+const filterStatus = document.querySelector("[data-filter-status]");
 
 const filterFunc = function (selectedValue) {
 
@@ -77,7 +78,16 @@ const applyFilter = function (selectedValue, label) {
   if (selectValue && label) selectValue.textContent = label;
 
   for (let i = 0; i < filterBtn.length; i++) {
-    filterBtn[i].classList.toggle("active", filterBtn[i].dataset.filterBtn === selectedValue);
+    const isActive = filterBtn[i].dataset.filterBtn === selectedValue;
+    filterBtn[i].classList.toggle("active", isActive);
+    filterBtn[i].setAttribute("aria-pressed", isActive ? "true" : "false");
+  }
+
+  if (filterStatus) {
+    const visibleCount = document.querySelectorAll("[data-filter-item].active").length;
+    filterStatus.textContent = isEnglish
+      ? `Showing ${visibleCount} project${visibleCount === 1 ? "" : "s"}`
+      : `已显示 ${visibleCount} 个项目`;
   }
 
 }
@@ -149,7 +159,10 @@ const activatePage = function (target) {
   }
 
   for (let j = 0; j < navigationLinks.length; j++) {
-    navigationLinks[j].classList.toggle("active", navigationLinks[j].dataset.target === target);
+    const isActive = navigationLinks[j].dataset.target === target;
+    navigationLinks[j].classList.toggle("active", isActive);
+    if (isActive) navigationLinks[j].setAttribute("aria-current", "page");
+    else navigationLinks[j].removeAttribute("aria-current");
   }
 
 }
