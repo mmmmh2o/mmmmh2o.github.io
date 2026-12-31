@@ -18,6 +18,7 @@ const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
 const sidebar = document.querySelector("[data-sidebar]");
 const sidebarBtn = document.querySelector("[data-sidebar-btn]");
 const sidebarBtnText = document.querySelector("[data-sidebar-btn-text]");
+const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
 
 const setSidebarOpen = function (open) {
 
@@ -27,7 +28,11 @@ const setSidebarOpen = function (open) {
 
   if (sidebarBtn) sidebarBtn.setAttribute("aria-expanded", open ? "true" : "false");
 
-  if (sidebarBtnText) sidebarBtnText.textContent = open ? "收起联系方式" : "显示联系方式";
+  if (sidebarBtnText) {
+    sidebarBtnText.textContent = open
+      ? (isEnglish ? "Hide contact" : "收起联系方式")
+      : (isEnglish ? "Show contact" : "显示联系方式");
+  }
 
 }
 

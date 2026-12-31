@@ -6,7 +6,7 @@
 
 - [x] 项目说明与技术栈标签：为 12 个项目卡片补充简介与技术栈标签
 - [x] SEO / Open Graph / favicon 完善：OG 封面、Twitter Card、canonical、JSON-LD、robots.txt、sitemap、apple-touch-icon
-- [ ] 英文版或中英切换
+- [x] 英文版或中英切换（/en/ 独立英文页，导航栏 EN / 中文互跳，hreflang 已配置）
 - [ ] 移动端与无障碍复查
 - [ ] 性能优化
 - [ ] 博客栏目（只从公开仓库真实 README 整理）
