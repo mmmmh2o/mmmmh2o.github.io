@@ -1,2 +1,4 @@
 node_modules/
 axe-report.json
+.lighthouseci/
+lighthouse-reports/

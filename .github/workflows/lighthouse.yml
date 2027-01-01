@@ -1,0 +1,95 @@
+name: Lighthouse CI
+
+on:
+  schedule:
+    # Monday 03:30 Asia/Shanghai (Sunday 19:30 UTC)
+    - cron: "30 19 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-ci
+  cancel-in-progress: true
+
+jobs:
+  mobile:
+    name: Lighthouse mobile
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Set Chrome path
+        run: node -e "console.log('CHROME_PATH=' + require('playwright').chromium.executablePath())" >> "$GITHUB_ENV"
+
+      - name: Collect Lighthouse reports (mobile)
+        run: npx lhci collect --config=lighthouserc.mobile.json
+
+      - name: Save HTML and JSON reports (mobile)
+        run: npx lhci upload --config=lighthouserc.mobile.json
+
+      - name: Assert Lighthouse scores (mobile)
+        run: npx lhci assert --config=lighthouserc.mobile.json
+
+      - name: Upload Lighthouse reports (mobile)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports-mobile
+          path: lighthouse-reports/mobile
+          if-no-files-found: warn
+          retention-days: 90
+
+  desktop:
+    name: Lighthouse desktop
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Set Chrome path
+        run: node -e "console.log('CHROME_PATH=' + require('playwright').chromium.executablePath())" >> "$GITHUB_ENV"
+
+      - name: Collect Lighthouse reports (desktop)
+        run: npx lhci collect --config=lighthouserc.desktop.json
+
+      - name: Save HTML and JSON reports (desktop)
+        run: npx lhci upload --config=lighthouserc.desktop.json
+
+      - name: Assert Lighthouse scores (desktop)
+        run: npx lhci assert --config=lighthouserc.desktop.json
+
+      - name: Upload Lighthouse reports (desktop)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports-desktop
+          path: lighthouse-reports/desktop
+          if-no-files-found: warn
+          retention-days: 90

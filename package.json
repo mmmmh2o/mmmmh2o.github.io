@@ -5,6 +5,7 @@
     "audit:a11y": "node scripts/axe-audit.mjs"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.18.0",
     "axe-core": "4.14.1",
     "playwright": "1.66.1"
   }
