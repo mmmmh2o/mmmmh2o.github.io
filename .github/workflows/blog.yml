@@ -34,16 +34,19 @@ jobs:
         run: |
           hugo --source blog --destination "$RUNNER_TEMP/blog-public" --minify --baseURL "https://mmmmh2o.github.io/notes/"
 
+      - name: Sync latest notes into homepage
+        run: node blog/scripts/sync-latest-notes.mjs --site .
+
       - name: Publish built blog to notes/
         run: |
           rm -rf notes
           cp -r "$RUNNER_TEMP/blog-public" notes
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A notes
+          git add -A notes index.html en/index.html
           if git diff --cached --quiet; then
             echo "No changes in notes/; skipping commit."
           else
-            git commit -m "chore: rebuild blog notes from blog/"
+            git commit -m "chore: rebuild blog notes and homepage latest notes from blog/"
             git push origin HEAD:main
           fi
