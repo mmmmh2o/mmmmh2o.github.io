@@ -9,7 +9,7 @@
 - [x] 英文版或中英切换（/en/ 独立英文页，导航栏 EN / 中文互跳，hreflang 已配置）
 - [x] 移动端与无障碍复查（跳过导航链接、aria-current/aria-pressed/筛选结果播报、筛选项 aria-label、减少动效适配；390/768/1024/1280/1440 无横向溢出）
 - [x] 性能优化（图片 decoding=async、头像补 height 与 fetchpriority=high；本地实测首屏传输约 69 KB、CLS 0、LCP < 150 ms，资源已很轻，未做无收益的压缩）
-- [x] 笔记 / 博客栏目（导航新增「笔记 / Notes」，3 篇均整理自公开仓库真实 README：ax1800pro-build、ai-cockpit、multi-user-browser-v2，附仓库链接）
+- [x] 笔记 / 博客栏目（改用开源 Hugo + PaperMod 重做，独立博客在 /notes/ 与 /notes/en/，主页导航直达；3 篇均整理自公开仓库真实 README，保留 PaperMod MIT 许可）
 - [x] 「等你补充」清单已统一维护在 TODO 与 PUBLISH.md（学校 / 专业、公开邮箱、头像、简历、真实截图；未编造信息，线上仍不展示未提供项）
 - [ ] 项目真实截图（暂无真实截图素材，跳过，不编造）
 

@@ -201,7 +201,7 @@
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" type="button" data-nav-link data-target="notes">笔记</button>
+            <a class="navbar-link" href="./notes/">笔记</a>
           </li>
 
           <li class="navbar-item">
@@ -747,75 +747,6 @@
             </li>
 
           </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #NOTES
-      -->
-
-      <article class="notes" data-page="notes">
-
-        <header>
-          <h2 class="h2 article-title">笔记</h2>
-        </header>
-
-        <section class="note-list">
-
-          <div class="note-card">
-            <div class="note-meta">
-              <span class="note-tag">OpenWrt</span>
-              <span>整理自公开仓库 README</span>
-            </div>
-
-            <h3 class="h3 note-title">AX1800 Pro 自编译 OpenWrt：云端构建与三个坑</h3>
-
-            <p>京东云无线宝 AX1800 Pro（设备 ID jdcloud_re-ss-01，IPQ6000，1GB 内存）当前运行 iStoreOS / QWRT R24.5.20。iStoreOS 官方源码没有这台机器，QWRT 又是闭源分支，所以这个仓库改为基于开源路线，在 GitHub Actions 上云端编出符合自己使用习惯的固件。</p>
-
-            <p>工作流提供两套预置：Lean LEDE（opkg + Lua LuCI + NSS 基础模块）和 VIKINGYFY/immortalwrt（内核 6.18 + 更完整的 NSS 卸载，包管理换为 apk），手动触发时用下拉框选择即可。构建过程中踩过三个坑：kconfig 遇到不存在的符号会静默丢弃，于是加了逐符号校验脚本，任何一项没生效就让 CI 失败；第三方包与 Lean 自带 feed 重名，于是只补缺口并做撞名自检；编译命令接管道会吞掉退出码，于是启用 pipefail。</p>
-
-            <p>刷机前先用留档脚本采集分区、U-Boot 环境、MAC 与无线校准数据，再按「先 TFTP 启动内存系统验证、后 sysupgrade 写入」的顺序推进。</p>
-
-            <a class="note-link" href="https://github.com/mmmmh2o/ax1800pro-build" target="_blank" rel="noopener noreferrer">查看仓库与完整 README</a>
-          </div>
-
-          <div class="note-card">
-            <div class="note-meta">
-              <span class="note-tag">AI 自动化</span>
-              <span>整理自公开仓库 README</span>
-            </div>
-
-            <h3 class="h3 note-title">AI Cockpit：不转 API，让多个 AI 网页实例协同工作</h3>
-
-            <p>AI Cockpit 是基于 Camoufox（反检测 Firefox）的多账号网页 AI 管理工具。它的理念不是把网页 AI 转成 API，而是让多个真实浏览器实例互相配合、协同工作。</p>
-
-            <p>每个账号使用独立 Profile 并持久化登录态，一个 WebUI 就能看到所有浏览器的实时画面；有头模式配合 WebUI，让人随时可以介入。工作流提供四种模式：Pipeline 链式执行、Roundtable 圆桌讨论、Review Loop 写审改循环、Debate 正反方加评委。目前已支持 ChatGPT、DeepSeek、Gemini、豆包和 LMArena，新平台只需实现 BaseAdapter 写一个适配器文件即可热加载。</p>
-
-            <p>后端是 FastAPI + SQLite，前端是 React，通过 WebSocket 推送截图流与实时对话；每个 Camoufox 实例大约占用 200–400MB 内存。</p>
-
-            <a class="note-link" href="https://github.com/mmmmh2o/ai-cockpit" target="_blank" rel="noopener noreferrer">查看仓库与完整 README</a>
-          </div>
-
-          <div class="note-card">
-            <div class="note-meta">
-              <span class="note-tag">桌面端</span>
-              <span>整理自公开仓库 README</span>
-            </div>
-
-            <h3 class="h3 note-title">Multi-User Browser v2：从 webview 迁到 BrowserView</h3>
-
-            <p>Multi-User Browser v2 是基于 Electron BrowserView 的多用户并发管理桌面浏览器，v2 做了全面重写，每个容器通过 session partition 隔离。</p>
-
-            <p>相比 v1，渲染方式从 webview 标签换成独立进程的 BrowserView，性能更接近原生，销毁也更彻底；新窗口拦截从多层 fallback 改为 setWindowOpenHandler 统一处理，容器隔离改用 session.fromPartition()。功能上包含书签、历史、脚本管理、下载、文件管理与网络代理，渲染层 Browser.jsx 只负责 UI，通过 IPC 调用主进程的 BrowserView 管理器。</p>
-
-            <a class="note-link" href="https://github.com/mmmmh2o/multi-user-browser-v2" target="_blank" rel="noopener noreferrer">查看仓库与完整 README</a>
-          </div>
 
         </section>
 

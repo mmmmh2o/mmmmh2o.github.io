@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://mmmmh2o.github.io/notes/sitemap.xml
