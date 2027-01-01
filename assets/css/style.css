@@ -754,6 +754,8 @@ main {
 .project-item > a,
 .project-item-inner { width: 100%; }
 
+.project-img-picture { display: contents; }
+
 .project-img {
   position: relative;
   width: 100%;
@@ -1795,6 +1797,8 @@ main.main {
   color: var(--white-2);
   text-decoration: none;
 }
+
+.site-avatar-picture { display: contents; }
 
 .site-avatar {
   width: 48px;

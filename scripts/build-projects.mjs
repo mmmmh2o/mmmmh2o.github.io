@@ -149,7 +149,11 @@ function renderProject(p, lang) {
   <header class="site-header">
     <div class="site-header-inner">
       <a class="site-brand" href="${homeHref}" title="${isEn ? 'Jinhao Wu' : '吴锦浩'}">
-        <img class="site-avatar" src="${prefix}assets/images/avatar.png" alt="${isEn ? 'Jinhao Wu avatar' : '吴锦浩的头像'}" width="48" height="48" decoding="async" fetchpriority="high">
+        <picture class="site-avatar-picture">
+          <source type="image/avif" srcset="${prefix}assets/images/avatar-48.avif 48w, ${prefix}assets/images/avatar-96.avif 96w, ${prefix}assets/images/avatar-144.avif 144w, ${prefix}assets/images/avatar-192.avif 192w" sizes="48px">
+          <source type="image/webp" srcset="${prefix}assets/images/avatar-48.webp 48w, ${prefix}assets/images/avatar-96.webp 96w, ${prefix}assets/images/avatar-144.webp 144w, ${prefix}assets/images/avatar-192.webp 192w" sizes="48px">
+          <img class="site-avatar" src="${prefix}assets/images/avatar.png" alt="${isEn ? 'Jinhao Wu avatar' : '吴锦浩的头像'}" width="48" height="48" decoding="async" fetchpriority="high">
+        </picture>
         <span class="site-brand-text">
           <span class="site-name">${isEn ? 'Jinhao Wu' : '吴锦浩'}</span>
           <span class="site-tagline">${isEn ? 'Student · Tool Maker' : '学生 · 工具制作者'}</span>
@@ -190,7 +194,20 @@ function renderProject(p, lang) {
 
       <header class="project-detail-head">
         <figure class="project-detail-cover">
-          <img src="${prefix}assets/images/projects/${esc(p.image)}" alt="${esc(title)} ${isEn ? 'project cover' : '项目封面'}" width="640" height="400" decoding="async" fetchpriority="high">
+          ${(() => {
+            const isRaster = /\.(jpe?g|png)$/i.test(p.image);
+            if (!isRaster) return `<img src="${prefix}assets/images/projects/${esc(p.image)}" alt="${esc(title)} ${isEn ? 'project cover' : '项目封面'}" width="640" height="400" decoding="async" fetchpriority="high">`;
+            const base = p.image.replace(/\.[^.]+$/, '');
+            const sizes = '(max-width: 767px) calc(100vw - 60px), 320px';
+            const avif = [480, 800, 1280].map((w) => `${prefix}assets/images/projects/${base}-${w}.avif ${w}w`).join(', ');
+            const webp = [480, 800, 1280].map((w) => `${prefix}assets/images/projects/${base}-${w}.webp ${w}w`).join(', ');
+            const jpg = `${prefix}assets/images/projects/${base}-480.jpg 480w, ${prefix}assets/images/projects/${base}-800.jpg 800w, ${prefix}assets/images/projects/${p.image} 1280w`;
+            return `<picture class="project-img-picture">
+            <source type="image/avif" srcset="${avif}" sizes="${sizes}">
+            <source type="image/webp" srcset="${webp}" sizes="${sizes}">
+            <img src="${prefix}assets/images/projects/${esc(p.image)}" srcset="${jpg}" sizes="${sizes}" alt="${esc(title)} ${isEn ? 'project cover' : '项目封面'}" width="640" height="400" decoding="async" fetchpriority="high">
+          </picture>`;
+          })()}
         </figure>
         <div class="project-detail-intro">
           <p class="project-detail-category">${esc(category)} · ${esc(tagline)}</p>

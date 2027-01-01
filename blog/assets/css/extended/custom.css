@@ -112,6 +112,8 @@ body {
   text-decoration: none;
 }
 
+.site-avatar-picture { display: contents; }
+
 .site-avatar {
   width: 48px;
   height: 48px;

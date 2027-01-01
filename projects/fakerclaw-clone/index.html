@@ -60,7 +60,11 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="site-brand" href="../../" title="吴锦浩">
-        <img class="site-avatar" src="../../assets/images/avatar.png" alt="吴锦浩的头像" width="48" height="48" decoding="async" fetchpriority="high">
+        <picture class="site-avatar-picture">
+          <source type="image/avif" srcset="../../assets/images/avatar-48.avif 48w, ../../assets/images/avatar-96.avif 96w, ../../assets/images/avatar-144.avif 144w, ../../assets/images/avatar-192.avif 192w" sizes="48px">
+          <source type="image/webp" srcset="../../assets/images/avatar-48.webp 48w, ../../assets/images/avatar-96.webp 96w, ../../assets/images/avatar-144.webp 144w, ../../assets/images/avatar-192.webp 192w" sizes="48px">
+          <img class="site-avatar" src="../../assets/images/avatar.png" alt="吴锦浩的头像" width="48" height="48" decoding="async" fetchpriority="high">
+        </picture>
         <span class="site-brand-text">
           <span class="site-name">吴锦浩</span>
           <span class="site-tagline">学生 · 工具制作者</span>
@@ -99,7 +103,11 @@
 
       <header class="project-detail-head">
         <figure class="project-detail-cover">
-          <img src="../../assets/images/projects/fakerclaw-clone.jpg" alt="FakerClaw 设计克隆 项目封面" width="640" height="400" decoding="async" fetchpriority="high">
+          <picture class="project-img-picture">
+            <source type="image/avif" srcset="../../assets/images/projects/fakerclaw-clone-480.avif 480w, ../../assets/images/projects/fakerclaw-clone-800.avif 800w, ../../assets/images/projects/fakerclaw-clone-1280.avif 1280w" sizes="(max-width: 767px) calc(100vw - 60px), 320px">
+            <source type="image/webp" srcset="../../assets/images/projects/fakerclaw-clone-480.webp 480w, ../../assets/images/projects/fakerclaw-clone-800.webp 800w, ../../assets/images/projects/fakerclaw-clone-1280.webp 1280w" sizes="(max-width: 767px) calc(100vw - 60px), 320px">
+            <img src="../../assets/images/projects/fakerclaw-clone.jpg" srcset="../../assets/images/projects/fakerclaw-clone-480.jpg 480w, ../../assets/images/projects/fakerclaw-clone-800.jpg 800w, ../../assets/images/projects/fakerclaw-clone.jpg 1280w" sizes="(max-width: 767px) calc(100vw - 60px), 320px" alt="FakerClaw 设计克隆 项目封面" width="640" height="400" decoding="async" fetchpriority="high">
+          </picture>
         </figure>
         <div class="project-detail-intro">
           <p class="project-detail-category">小工具 · AI 网关界面静态设计克隆</p>

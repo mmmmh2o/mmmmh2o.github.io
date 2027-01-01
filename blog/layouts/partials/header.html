@@ -13,7 +13,11 @@
 <header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="{{ $home }}" title="{{ cond $isEn "Jinhao Wu" "吴锦浩" }}">
-      <img class="site-avatar" src="{{ "avatar.png" | relURL }}" alt="{{ cond $isEn "Jinhao Wu avatar" "吴锦浩的头像" }}" width="48" height="48">
+      <picture class="site-avatar-picture">
+        <source type="image/avif" srcset="{{ "avatar-48.avif" | relURL }} 48w, {{ "avatar-96.avif" | relURL }} 96w, {{ "avatar-144.avif" | relURL }} 144w, {{ "avatar-192.avif" | relURL }} 192w" sizes="48px">
+        <source type="image/webp" srcset="{{ "avatar-48.webp" | relURL }} 48w, {{ "avatar-96.webp" | relURL }} 96w, {{ "avatar-144.webp" | relURL }} 144w, {{ "avatar-192.webp" | relURL }} 192w" sizes="48px">
+        <img class="site-avatar" src="{{ "avatar.png" | relURL }}" alt="{{ cond $isEn "Jinhao Wu avatar" "吴锦浩的头像" }}" width="48" height="48" decoding="async" fetchpriority="high">
+      </picture>
       <span class="site-brand-text">
         <span class="site-name">{{ cond $isEn "Jinhao Wu" "吴锦浩" }}</span>
         <span class="site-tagline">{{ cond $isEn "Student · Tool Maker" "学生 · 工具制作者" }}</span>

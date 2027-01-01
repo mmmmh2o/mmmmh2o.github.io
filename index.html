@@ -34,14 +34,14 @@
   <meta property="og:title" content="吴锦浩 · mmmmh2o">
   <meta property="og:description" content="学生、工具制作者。桌面应用、AI 自动化、移动端与 OpenWrt 固件项目。">
   <meta property="og:url" content="https://mmmmh2o.github.io/">
-  <meta property="og:image" content="https://mmmmh2o.github.io/assets/images/og-cover.png">
+  <meta property="og:image" content="https://mmmmh2o.github.io/assets/images/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="吴锦浩 · 学生 · 工具制作者">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="吴锦浩 · mmmmh2o">
   <meta name="twitter:description" content="学生、工具制作者。桌面应用、AI 自动化、移动端与 OpenWrt 固件项目。">
-  <meta name="twitter:image" content="https://mmmmh2o.github.io/assets/images/og-cover.png">
+  <meta name="twitter:image" content="https://mmmmh2o.github.io/assets/images/og-cover.jpg">
 
   <!--
     - favicon
@@ -90,7 +90,11 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="site-brand" href="./" title="吴锦浩">
+        <picture class="site-avatar-picture">
+        <source type="image/avif" srcset="./assets/images/avatar-48.avif 48w, ./assets/images/avatar-96.avif 96w, ./assets/images/avatar-144.avif 144w, ./assets/images/avatar-192.avif 192w" sizes="48px">
+        <source type="image/webp" srcset="./assets/images/avatar-48.webp 48w, ./assets/images/avatar-96.webp 96w, ./assets/images/avatar-144.webp 144w, ./assets/images/avatar-192.webp 192w" sizes="48px">
         <img class="site-avatar" src="./assets/images/avatar.png" alt="吴锦浩的头像" width="48" height="48" decoding="async" fetchpriority="high">
+      </picture>
         <span class="site-brand-text">
           <span class="site-name">吴锦浩</span>
           <span class="site-tagline">学生 · 工具制作者</span>
@@ -697,7 +701,11 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                     </div>
 
-                    <img src="./assets/images/projects/bead-gallery.jpg" alt="bead-gallery 项目封面" width="1280" height="800" loading="lazy" decoding="async">
+                    <picture class="project-img-picture">
+                      <source type="image/avif" srcset="./assets/images/projects/bead-gallery-480.avif 480w, ./assets/images/projects/bead-gallery-800.avif 800w, ./assets/images/projects/bead-gallery-1280.avif 1280w" sizes="(max-width: 767px) calc(100vw - 60px), 320px">
+                      <source type="image/webp" srcset="./assets/images/projects/bead-gallery-480.webp 480w, ./assets/images/projects/bead-gallery-800.webp 800w, ./assets/images/projects/bead-gallery-1280.webp 1280w" sizes="(max-width: 767px) calc(100vw - 60px), 320px">
+                      <img src="./assets/images/projects/bead-gallery.jpg" srcset="./assets/images/projects/bead-gallery-480.jpg 480w, ./assets/images/projects/bead-gallery-800.jpg 800w, ./assets/images/projects/bead-gallery.jpg 1280w" sizes="(max-width: 767px) calc(100vw - 60px), 320px" alt="bead-gallery 项目封面" width="1280" height="800" loading="lazy" decoding="async">
+                    </picture>
                   </figure>
 
                 </a>
@@ -739,7 +747,11 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                     </div>
 
-                    <img src="./assets/images/projects/fakerclaw-clone.jpg" alt="FakerClaw 设计克隆项目封面" width="1280" height="800" loading="lazy" decoding="async">
+                    <picture class="project-img-picture">
+                      <source type="image/avif" srcset="./assets/images/projects/fakerclaw-clone-480.avif 480w, ./assets/images/projects/fakerclaw-clone-800.avif 800w, ./assets/images/projects/fakerclaw-clone-1280.avif 1280w" sizes="(max-width: 767px) calc(100vw - 60px), 320px">
+                      <source type="image/webp" srcset="./assets/images/projects/fakerclaw-clone-480.webp 480w, ./assets/images/projects/fakerclaw-clone-800.webp 800w, ./assets/images/projects/fakerclaw-clone-1280.webp 1280w" sizes="(max-width: 767px) calc(100vw - 60px), 320px">
+                      <img src="./assets/images/projects/fakerclaw-clone.jpg" srcset="./assets/images/projects/fakerclaw-clone-480.jpg 480w, ./assets/images/projects/fakerclaw-clone-800.jpg 800w, ./assets/images/projects/fakerclaw-clone.jpg 1280w" sizes="(max-width: 767px) calc(100vw - 60px), 320px" alt="FakerClaw 设计克隆项目封面" width="1280" height="800" loading="lazy" decoding="async">
+                    </picture>
                   </figure>
 
                 </a>
