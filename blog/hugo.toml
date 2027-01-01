@@ -1,5 +1,5 @@
 baseURL = "https://mmmmh2o.github.io/notes/"
-title = "mmmmh2o 的笔记"
+title = "吴锦浩 · 笔记"
 theme = "PaperMod"
 defaultContentLanguage = "zh"
 defaultContentLanguageInSubdir = false
@@ -53,12 +53,13 @@ summaryLength = 80
     languageName = "中文"
     contentDir = "content/zh"
     weight = 1
-    title = "mmmmh2o 的笔记"
+    title = "吴锦浩 · 笔记"
+    copyright = "© 2027 [吴锦浩](https://mmmmh2o.github.io/) · [GitHub](https://github.com/mmmmh2o)"
 
     [languages.zh.params]
       description = "整理自公开仓库 README 的笔记，记录工具与项目的实现细节。"
       author = "吴锦浩"
-      homeInfoParams = { Title = "笔记", Content = "这里整理我做过的工具与项目，内容来自公开仓库的真实 README。主页在 mmmmh2o.github.io。" }
+      homeInfoParams = { Title = "笔记", Content = "这里整理我做过的工具与项目，内容来自公开仓库的真实 README。主页在 [mmmmh2o.github.io](https://mmmmh2o.github.io/)。" }
 
     [[languages.zh.menu.main]]
       name = "主页"
@@ -80,12 +81,13 @@ summaryLength = 80
     languageName = "English"
     contentDir = "content/en"
     weight = 2
-    title = "mmmmh2o Notes"
+    title = "Jinhao Wu · Notes"
+    copyright = "© 2027 [Jinhao Wu](https://mmmmh2o.github.io/en/) · [GitHub](https://github.com/mmmmh2o)"
 
     [languages.en.params]
       description = "Notes on tools and projects, based on the real READMEs of public repositories."
       author = "Jinhao Wu"
-      homeInfoParams = { Title = "Notes", Content = "Notes on the tools and projects I build, based on the real READMEs of public repositories. Homepage: mmmmh2o.github.io/en/." }
+      homeInfoParams = { Title = "Notes", Content = "Notes on the tools and projects I build, based on the real READMEs of public repositories. Homepage: [mmmmh2o.github.io/en/](https://mmmmh2o.github.io/en/)." }
 
     [[languages.en.menu.main]]
       name = "Home"

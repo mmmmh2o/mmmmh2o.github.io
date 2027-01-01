@@ -8,7 +8,12 @@
 - `content/zh/posts/`、`content/en/posts/`：中英文文章（同名文件互为翻译）
 - `assets/css/extended/custom.css`：与主页统一的暗色 + 金色样式
 - `static/`：favicon、apple-touch-icon 与主题许可证文本
+- `layouts/partials/header.html`：覆盖 PaperMod 头部，使用与主页一致的头像/名字/身份标签与「关于 / 项目 / 笔记 / 联系 + EN/中文」导航
 - `themes/PaperMod/`：主题源码
+
+## 视觉统一
+
+博客通过 `assets/css/extended/custom.css` 复用主页的暗色背景、卡片色、金色强调、字体栈、圆角/阴影与宽度断点，保持与 `https://mmmmh2o.github.io/` 一致的视觉语言。
 
 ## 本地构建
 

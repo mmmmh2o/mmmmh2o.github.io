@@ -1,0 +1,30 @@
+{{- $isEn := eq .Lang "en" -}}
+{{- $home := cond $isEn "https://mmmmh2o.github.io/en/" "https://mmmmh2o.github.io/" -}}
+{{- $notes := cond $isEn "https://mmmmh2o.github.io/notes/en/" "https://mmmmh2o.github.io/notes/" -}}
+{{- $otherLang := cond $isEn "https://mmmmh2o.github.io/notes/" "https://mmmmh2o.github.io/notes/en/" -}}
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="{{ $home }}" title="{{ cond $isEn "Jinhao Wu" "吴锦浩" }}">
+      <img class="site-avatar" src="{{ "avatar.png" | relURL }}" alt="{{ cond $isEn "Jinhao Wu avatar" "吴锦浩的头像" }}" width="48" height="48">
+      <span class="site-brand-text">
+        <span class="site-name">{{ cond $isEn "Jinhao Wu" "吴锦浩" }}</span>
+        <span class="site-tagline">{{ cond $isEn "Student · Tool Maker" "学生 · 工具制作者" }}</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="{{ cond $isEn "Main navigation" "主导航" }}">
+      <ul id="menu" class="site-menu">
+        <li><a href="{{ $home }}#about">{{ cond $isEn "About" "关于" }}</a></li>
+        <li><a href="{{ $home }}#portfolio">{{ cond $isEn "Projects" "项目" }}</a></li>
+        <li><a class="active" href="{{ $notes }}" aria-current="page">{{ cond $isEn "Notes" "笔记" }}</a></li>
+        <li><a href="{{ $home }}#contact">{{ cond $isEn "Contact" "联系" }}</a></li>
+        <li>
+          {{- if $isEn }}
+          <a class="site-lang" href="{{ $otherLang }}" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文">中文</a>
+          {{- else }}
+          <a class="site-lang" href="{{ $otherLang }}" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+          {{- end }}
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
