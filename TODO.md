@@ -11,6 +11,7 @@
 - [x] 性能优化（图片 decoding=async、头像补 height 与 fetchpriority=high；本地实测首屏传输约 69 KB、CLS 0、LCP < 150 ms，资源已很轻，未做无收益的压缩）
 - [x] 全站统一页面/栏目切换动效与交互反馈（View Transitions API 跨页过渡、主页栏目淡入上移、导航下划线/卡片抬升/语言按钮/筛选过渡，尊重 prefers-reduced-motion；Lighthouse 复测无下降）
 - [x] 导航手感统一（同源页面 hover/touch/idle 预取 HTML 与目标样式表；内联 View Transitions opt-in 与深色过渡底；线上 40 组中英文×390–1440 实测点击到首屏可见平均 720→86ms / 664→75ms / 396→74ms / 353→72ms，0 报错、CLS 0、无白屏帧）
+- [x] 国内镜像站（`https://hhomm.online/me/` 与 `/me/notes/`；GitHub Actions 自动构建镜像并经 SSH rsync 同步到阿里云，专用非特权部署用户；镜像 49 URL 0 断链，现有门户未受影响）
 - [x] 博客文章页 TOC 与上一篇/下一篇（PaperMod 自带目录展开显示，上下篇导航可用；相关文章 PaperMod v8 无内置支持）
 - [x] 全站链接体检自动化（`scripts/link-audit.mjs` + `.github/workflows/link-audit.yml`：push main 与每日 04:00 Asia/Shanghai 检查，失败标红、输出摘要并上传报告）
 - [x] 主页与博客统一外壳（主页移除左侧 sidebar，改用与博客相同的顶部头部卡片 + 主卡片 + 页脚：同一头像/名字/身份标签、同一组「关于/项目/笔记/搜索/归档/标签/联系 + EN/中文」导航与金色下划线高亮；404 同步统一；中英文全页面 390–1440 无溢出、0 报错、外壳计算样式与博客一致）

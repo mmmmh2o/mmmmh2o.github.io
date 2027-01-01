@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>agent-king · Project | Jinhao Wu</title>
+  <meta name="description" content="A fully automated AI development scheduler. Splits a one-line idea into tasks and runs multiple agents in parallel, with a web monitoring dashboard.">
+  <meta name="author" content="Jinhao Wu">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mmmmh2o.github.io/en/projects/agent-king/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mmmmh2o.github.io/projects/agent-king/">
+  <link rel="alternate" hreflang="en" href="https://mmmmh2o.github.io/en/projects/agent-king/">
+  <link rel="alternate" hreflang="x-default" href="https://mmmmh2o.github.io/projects/agent-king/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhao Wu">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="agent-king · Project">
+  <meta property="og:description" content="A fully automated AI development scheduler. Splits a one-line idea into tasks and runs multiple agents in parallel, with a web monitoring dashboard.">
+  <meta property="og:url" content="https://mmmmh2o.github.io/en/projects/agent-king/">
+  <meta property="og:image" content="https://mmmmh2o.github.io/assets/images/projects/agent-king.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="agent-king · Project">
+  <meta name="twitter:description" content="A fully automated AI development scheduler. Splits a one-line idea into tasks and runs multiple agents in parallel, with a web monitoring dashboard.">
+  <meta name="twitter:image" content="https://mmmmh2o.github.io/assets/images/projects/agent-king.svg">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/images/apple-touch-icon.png">
+  <style>
+    @view-transition { navigation: auto; }
+    html { background: hsl(0, 0%, 7%); }
+  </style>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <script src="../../../assets/js/nav-prefetch.js" defer></script>
+  <script src="../../../assets/js/script.js" defer></script>
+</head>
+
+<body class="home-page project-detail-page" id="top">
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../../" title="Jinhao Wu">
+        <img class="site-avatar" src="../../../assets/images/avatar.png" alt="Jinhao Wu avatar" width="48" height="48" decoding="async" fetchpriority="high">
+        <span class="site-brand-text">
+          <span class="site-name">Jinhao Wu</span>
+          <span class="site-tagline">Student · Tool Maker</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul id="menu" class="site-menu">
+          <li><a href="../../../#about">About</a></li>
+          <li><a class="active" href="../../../#portfolio" aria-current="page">Projects</a></li>
+          <li><a href="../../../notes/en/">Notes</a></li>
+          <li><a href="../../../notes/en/search/">Search</a></li>
+          <li><a href="../../../notes/en/archives/">Archives</a></li>
+          <li><a href="../../../notes/en/tags/">Tags</a></li>
+          <li><a href="../../../#contact">Contact</a></li>
+          <li>
+            <a class="site-lang" href="../../../projects/agent-king/" hreflang="zh-CN" lang="zh-CN" aria-label="中文 — 切换到中文">中文</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main-content" tabindex="-1">
+    <article class="project-detail">
+      <nav class="project-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../../#portfolio">Projects</a>
+        <span aria-hidden="true">/</span>
+        <span>agent-king</span>
+      </nav>
+
+      <header class="project-detail-head">
+        <figure class="project-detail-cover">
+          <img src="../../../assets/images/projects/agent-king.svg" alt="agent-king project cover" width="640" height="400" decoding="async" fetchpriority="high">
+        </figure>
+        <div class="project-detail-intro">
+          <p class="project-detail-category">AI Automation · Fully automated AI development scheduler</p>
+          <h1 class="project-detail-title">agent-king </h1>
+          <p class="project-detail-summary">A fully automated AI development scheduler. Splits a one-line idea into tasks and runs multiple agents in parallel, with a web monitoring dashboard.</p>
+          <div class="project-detail-actions">
+            <a class="project-detail-btn project-detail-btn--primary" href="https://github.com/mmmmh2o/agent-king" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+            <a class="project-detail-btn" href="../../../#portfolio">← Back to projects</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="project-detail-section">
+        <h2>Overview</h2>
+        <p>Agent-king is a fully automated AI development scheduler. A one-line idea is split into tasks by an LLM, multiple worker agents develop in parallel inside tmux sessions, and a web dashboard monitors progress, events, and anomalies in real time.</p>
+      </section>
+
+      <section class="project-detail-section">
+        <h2>Features</h2>
+        <ul class="project-detail-list">
+          <li>One-line start: run &quot;idea&quot; splits tasks and schedules workers automatically</li>
+          <li>Parallel agents: configurable --workers (default 3) using tmux sessions</li>
+          <li>Scheduling and monitoring: Scheduler polls tasks.json every 5 seconds; Monitor polls every 30 seconds for anomalies and alerts</li>
+          <li>Commands: run / split / serve / status / stop</li>
+          <li>Web dashboard: overall progress, worker status, task list, live event stream, and anomaly alerts</li>
+          <li>Configurable models and API endpoints (OPENAI_API_KEY, LLM_MODEL, WORKER_MODEL, etc.)</li>
+        </ul>
+      </section>
+
+      <section class="project-detail-section">
+        <h2>Tech Stack</h2>
+        <ul class="project-detail-tech" aria-label="Tech stack">
+          <li>TypeScript</li><li>Node.js</li><li>tmux</li><li>WebSocket</li><li>OpenAI API</li><li>Claude Code</li>
+        </ul>
+      </section>
+
+      <section class="project-detail-section">
+        <h2>Repository & Links</h2>
+        <div class="project-detail-links"><a href="https://github.com/mmmmh2o/agent-king" target="_blank" rel="noopener noreferrer">GitHub · agent-king</a></div>
+      </section>
+
+      <p class="project-detail-source">Content compiled from the public repository README. <a href="https://github.com/mmmmh2o/agent-king#readme" target="_blank" rel="noopener noreferrer">View full README</a>.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© 2027 <a href="../../../">Jinhao Wu</a> · <a href="https://github.com/mmmmh2o" target="_blank" rel="noopener noreferrer">GitHub</a></span> ·
+    <span>Powered by <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener noreferrer" target="_blank">PaperMod</a></span>
+  </footer>
+
+  <a href="#top" aria-label="Back to top" title="Back to top" class="top-link" id="top-link">
+    <svg viewBox="0 0 12 6" fill="currentColor" aria-hidden="true"><path d="M12 6H0l6-6z"/></svg>
+  </a>
+
+</body>
+
+</html>

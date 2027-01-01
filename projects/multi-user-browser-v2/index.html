@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>multi-user-browser-v2 · 项目 | 吴锦浩</title>
+  <meta name="description" content="基于 Electron BrowserView 的多用户并发桌面浏览器。独立会话隔离，内置书签、历史、脚本、下载与文件管理。">
+  <meta name="author" content="吴锦浩">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mmmmh2o.github.io/projects/multi-user-browser-v2/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mmmmh2o.github.io/projects/multi-user-browser-v2/">
+  <link rel="alternate" hreflang="en" href="https://mmmmh2o.github.io/en/projects/multi-user-browser-v2/">
+  <link rel="alternate" hreflang="x-default" href="https://mmmmh2o.github.io/projects/multi-user-browser-v2/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="吴锦浩">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="multi-user-browser-v2 · 项目">
+  <meta property="og:description" content="基于 Electron BrowserView 的多用户并发桌面浏览器。独立会话隔离，内置书签、历史、脚本、下载与文件管理。">
+  <meta property="og:url" content="https://mmmmh2o.github.io/projects/multi-user-browser-v2/">
+  <meta property="og:image" content="https://mmmmh2o.github.io/assets/images/projects/multi-user-browser-v2.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="multi-user-browser-v2 · 项目">
+  <meta name="twitter:description" content="基于 Electron BrowserView 的多用户并发桌面浏览器。独立会话隔离，内置书签、历史、脚本、下载与文件管理。">
+  <meta name="twitter:image" content="https://mmmmh2o.github.io/assets/images/projects/multi-user-browser-v2.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
+  <style>
+    @view-transition { navigation: auto; }
+    html { background: hsl(0, 0%, 7%); }
+  </style>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/nav-prefetch.js" defer></script>
+  <script src="../../assets/js/script.js" defer></script>
+</head>
+
+<body class="home-page project-detail-page" id="top">
+
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../" title="吴锦浩">
+        <img class="site-avatar" src="../../assets/images/avatar.png" alt="吴锦浩的头像" width="48" height="48" decoding="async" fetchpriority="high">
+        <span class="site-brand-text">
+          <span class="site-name">吴锦浩</span>
+          <span class="site-tagline">学生 · 工具制作者</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul id="menu" class="site-menu">
+          <li><a href="../../#about">关于</a></li>
+          <li><a class="active" href="../../#portfolio" aria-current="page">项目</a></li>
+          <li><a href="../../notes/">笔记</a></li>
+          <li><a href="../../notes/search/">搜索</a></li>
+          <li><a href="../../notes/archives/">归档</a></li>
+          <li><a href="../../notes/tags/">标签</a></li>
+          <li><a href="../../#contact">联系</a></li>
+          <li>
+            <a class="site-lang" href="../../en/projects/multi-user-browser-v2/" hreflang="en" lang="en" aria-label="EN — Switch to English">EN</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main-content" tabindex="-1">
+    <article class="project-detail">
+      <nav class="project-breadcrumb" aria-label="面包屑">
+        <a href="../../#portfolio">项目</a>
+        <span aria-hidden="true">/</span>
+        <span>multi-user-browser-v2</span>
+      </nav>
+
+      <header class="project-detail-head">
+        <figure class="project-detail-cover">
+          <img src="../../assets/images/projects/multi-user-browser-v2.svg" alt="multi-user-browser-v2 项目封面" width="640" height="400" decoding="async" fetchpriority="high">
+        </figure>
+        <div class="project-detail-intro">
+          <p class="project-detail-category">桌面端 · Electron BrowserView 多用户并发桌面浏览器</p>
+          <h1 class="project-detail-title">multi-user-browser-v2 </h1>
+          <p class="project-detail-summary">基于 Electron BrowserView 的多用户并发桌面浏览器。独立会话隔离，内置书签、历史、脚本、下载与文件管理。</p>
+          <div class="project-detail-actions">
+            <a class="project-detail-btn project-detail-btn--primary" href="https://github.com/mmmmh2o/multi-user-browser-v2" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+            <a class="project-detail-btn" href="../../#portfolio">← 返回项目列表</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="project-detail-section">
+        <h2>概览</h2>
+        <p>Multi-User Browser v2 是基于 Electron BrowserView 的多用户并发桌面浏览器。v2 对渲染架构、会话隔离、下载与窗口处理进行了全面重写，并内置书签、历史、脚本、下载与文件管理。</p>
+      </section>
+
+      <section class="project-detail-section">
+        <h2>功能特性</h2>
+        <ul class="project-detail-list">
+          <li>BrowserView 独立进程渲染，性能接近原生，销毁更彻底</li>
+          <li>多容器会话隔离：session.fromPartition()</li>
+          <li>统一新窗口拦截：setWindowOpenHandler</li>
+          <li>下载拦截、书签 / 历史 / 文件 / 脚本 / 设置 / 网络代理管理</li>
+          <li>React 渲染进程 + Electron 主进程 IPC 架构</li>
+        </ul>
+      </section>
+
+      <section class="project-detail-section">
+        <h2>技术栈</h2>
+        <ul class="project-detail-tech" aria-label="技术栈">
+          <li>Electron</li><li>BrowserView</li><li>JavaScript</li><li>React</li><li>IPC</li><li>Node.js</li>
+        </ul>
+      </section>
+
+      <section class="project-detail-section">
+        <h2>仓库与链接</h2>
+        <div class="project-detail-links"><a href="https://github.com/mmmmh2o/multi-user-browser-v2" target="_blank" rel="noopener noreferrer">GitHub · multi-user-browser-v2</a></div>
+      </section>
+
+      <p class="project-detail-source">内容整理自公开仓库 README。<a href="https://github.com/mmmmh2o/multi-user-browser-v2#readme" target="_blank" rel="noopener noreferrer">查看完整 README</a>。</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© 2027 <a href="../../">吴锦浩</a> · <a href="https://github.com/mmmmh2o" target="_blank" rel="noopener noreferrer">GitHub</a></span> ·
+    <span>Powered by <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener noreferrer" target="_blank">PaperMod</a></span>
+  </footer>
+
+  <a href="#top" aria-label="回到顶部" title="回到顶部" class="top-link" id="top-link">
+    <svg viewBox="0 0 12 6" fill="currentColor" aria-hidden="true"><path d="M12 6H0l6-6z"/></svg>
+  </a>
+
+</body>
+
+</html>

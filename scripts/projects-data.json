@@ -1,0 +1,511 @@
+{
+  "projects": [
+    {
+      "slug": "tss",
+      "repo": null,
+      "repoUrl": null,
+      "demoUrl": null,
+      "image": "tss.svg",
+      "category": "desktop",
+      "categoryLabel": { "zh": "桌面端", "en": "Desktop" },
+      "title": { "zh": "TSS", "en": "TSS" },
+      "tagline": { "zh": "生图工作台", "en": "Image-generation workbench" },
+      "summary": {
+        "zh": "一个生图工作台：基于 TypeScript / React 与 Tauri 2 + Rust 构建，同时提供桌面端和服务端。",
+        "en": "An image-generation workbench built with TypeScript / React and Tauri 2 + Rust, with both desktop and server components."
+      },
+      "overview": {
+        "zh": "TSS 是私有项目，目前没有公开仓库与 README。以下信息来自主页项目简介：一个生图工作台，基于 TypeScript / React 与 Tauri 2 + Rust 构建，同时提供桌面端和服务端。",
+        "en": "TSS is a private project with no public repository or README. The information below comes from the homepage project summary: an image-generation workbench built with TypeScript / React and Tauri 2 + Rust, with both desktop and server components."
+      },
+      "features": {
+        "zh": [
+          "生图工作台",
+          "同时提供桌面端与服务端",
+          "基于 TypeScript / React 与 Tauri 2 + Rust 构建"
+        ],
+        "en": [
+          "Image-generation workbench",
+          "Both desktop and server components",
+          "Built with TypeScript / React and Tauri 2 + Rust"
+        ]
+      },
+      "tech": ["TypeScript", "React", "Tauri 2", "Rust"],
+      "private": true,
+      "source": "private"
+    },
+    {
+      "slug": "CarDesktop",
+      "repo": "CarDesktop",
+      "repoUrl": "https://github.com/mmmmh2o/CarDesktop",
+      "demoUrl": null,
+      "image": "cardesktop.svg",
+      "category": "mobile",
+      "categoryLabel": { "zh": "移动端", "en": "Mobile" },
+      "title": { "zh": "CarDesktop", "en": "CarDesktop" },
+      "tagline": { "zh": "Android 车机 / 平板桌面 Launcher", "en": "Android car head-unit / tablet launcher" },
+      "summary": {
+        "zh": "通用安卓车机 / 平板桌面 Launcher。使用 Kotlin + Jetpack Compose，车机风格设计，任何 Android 设备都可以设为默认桌面。",
+        "en": "A general-purpose Android car head-unit / tablet launcher built with Kotlin + Jetpack Compose. It can be set as the default home app on any Android device."
+      },
+      "overview": {
+        "zh": "CarDesktop 是一个使用 Kotlin + Jetpack Compose 构建的通用 Android Launcher，采用车机风格设计。它不依赖汽车硬件，任何 Android 设备都可以设置为默认桌面。",
+        "en": "CarDesktop is a general-purpose Android launcher built with Kotlin and Jetpack Compose. It uses a car head-unit style design, does not depend on automotive hardware, and can be set as the default home app on any Android device."
+      },
+      "features": {
+        "zh": [
+          "Launcher 模式：注册为系统 HOME 桌面，支持横屏全屏与沉浸式显示",
+          "应用抽屉：显示所有已安装应用并支持搜索",
+          "桌面快捷方式与底部 Dock：常用应用、全部应用和设置入口",
+          "时钟与天气 Widget、导航 / 音乐 / 电话 / 相机快捷操作栏",
+          "应用监听与开机自启：自动检测安装 / 卸载 / 更新，BootReceiver 支持开机启动",
+          "车机风格深色主题与大触摸目标（最小 64dp × 64dp）"
+        ],
+        "en": [
+          "Launcher mode: registers as the system HOME app with forced landscape and immersive full-screen display",
+          "App drawer: lists all installed apps with search",
+          "Home-screen shortcuts and bottom dock for favorite apps, all apps, and settings",
+          "Clock and weather widgets plus quick actions for navigation, music, phone, and camera",
+          "App change monitoring and boot autostart via BootReceiver",
+          "Car-style dark theme with large touch targets (minimum 64dp × 64dp)"
+        ]
+      },
+      "tech": ["Kotlin", "Jetpack Compose", "Material 3", "ViewModel", "Coroutines", "Navigation", "Android"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/CarDesktop#readme",
+      "source": "readme"
+    },
+    {
+      "slug": "ai-cockpit",
+      "repo": "ai-cockpit",
+      "repoUrl": "https://github.com/mmmmh2o/ai-cockpit",
+      "demoUrl": null,
+      "image": "ai-cockpit.svg",
+      "category": "ai",
+      "categoryLabel": { "zh": "AI 自动化", "en": "AI Automation" },
+      "title": { "zh": "ai-cockpit", "en": "ai-cockpit" },
+      "tagline": { "zh": "多平台网页 AI 协同指挥台", "en": "Multi-platform web AI orchestration cockpit" },
+      "summary": {
+        "zh": "多平台网页 AI 协同指挥台。基于 Camoufox 管理多个 AI 账号，支持流水线、圆桌讨论、审核循环、辩论等协作工作流。",
+        "en": "A multi-platform web AI orchestration cockpit. Uses Camoufox to manage multiple AI accounts with pipeline, roundtable, review-loop, and debate workflows."
+      },
+      "overview": {
+        "zh": "AI Cockpit 是基于 Camoufox（反检测 Firefox）的多账号网页 AI 统一管理工具。核心理念不是转 API，而是让多个 AI 浏览器实例互相配合、协同工作。",
+        "en": "AI Cockpit is a unified multi-account manager for web AI services built on Camoufox, an anti-detection Firefox build. Instead of converting web AI into APIs, it lets multiple AI browser instances cooperate with one another."
+      },
+      "features": {
+        "zh": [
+          "可视化浏览器墙：一个 WebUI 查看所有浏览器实时画面",
+          "多账号管理：每个账号独立 Profile，登录态持久化",
+          "AI 协同工作流：Pipeline、Roundtable、Review Loop、Debate 四种模式",
+          "平台适配器：支持 ChatGPT、DeepSeek、Gemini、豆包、LMArena",
+          "人随时可介入：有头模式 + WebUI，状态监控覆盖在线 / 掉线 / 验证码 / 额度",
+          "多平台对比：同一 prompt 并发发送，结果并排对比",
+          "适配器热加载：新平台只需添加实现 BaseAdapter 的 Python 文件"
+        ],
+        "en": [
+          "Visual browser wall: watch every browser instance live from one web UI",
+          "Multi-account management with an isolated profile and persistent login per account",
+          "AI collaboration workflows: Pipeline, Roundtable, Review Loop, and Debate",
+          "Platform adapters for ChatGPT, DeepSeek, Gemini, Doubao, and LMArena",
+          "Human takeover at any time with headed browsers and status monitoring (online / offline / captcha / quota)",
+          "Multi-platform comparison: send one prompt concurrently and compare results side by side",
+          "Hot-reloadable adapters: add a Python file implementing BaseAdapter for a new platform"
+        ]
+      },
+      "tech": ["Python", "FastAPI", "Camoufox", "React", "WebSocket", "SQLite", "Docker"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/ai-cockpit#readme",
+      "source": "readme"
+    },
+    {
+      "slug": "mimo-bot",
+      "repo": "mimo-bot",
+      "repoUrl": "https://github.com/mmmmh2o/mimo-bot",
+      "demoUrl": null,
+      "image": "mimo-bot.svg",
+      "category": "ai",
+      "categoryLabel": { "zh": "AI 自动化", "en": "AI Automation" },
+      "title": { "zh": "mimo-bot", "en": "mimo-bot" },
+      "tagline": { "zh": "网页特化 AI 自动化工具", "en": "Web-focused AI automation tool" },
+      "summary": {
+        "zh": "网页特化的 AI 自动化工具。Electron + Playwright 驱动真实浏览器，用可视化流程编排多轮对话、网页抓取与定时任务。",
+        "en": "A web-focused AI automation tool. Electron + Playwright drives a real browser and visual workflows orchestrate multi-turn chats, scraping, and scheduled tasks."
+      },
+      "overview": {
+        "zh": "MiMo Bot 是一个基于 Electron 的桌面应用，内置浏览器引擎，能像人类一样操作 MiMo、ChatGPT、DeepSeek 等 AI 网页。通过可视化流程编辑器编排多轮对话，支持变量系统、网页抓取、数据库存储、GitHub 同步与人工随时接管。",
+        "en": "MiMo Bot is an Electron desktop app with a built-in real browser engine. It operates web AI services such as MiMo, ChatGPT, and DeepSeek like a human, and uses a visual flow editor to orchestrate multi-turn conversations, scraping, database storage, GitHub sync, and human takeover."
+      },
+      "features": {
+        "zh": [
+          "内置浏览器：直接驱动真实浏览器，减少兼容问题",
+          "可视化流程编排：拖拽节点定义对话逻辑（vue-flow）",
+          "变量系统：数据在节点间流动，支持模板渲染与管道过滤器",
+          "网页抓取、数据库存储与 cron 定时运行",
+          "人工接管：随时暂停 bot 手动操作后再恢复",
+          "GitHub 同步：对话记录与代码产出自动备份",
+          "插件系统与 AI 适配器扩展，所有设置均可在图形界面完成"
+        ],
+        "en": [
+          "Built-in browser: drives a real browser directly to avoid compatibility issues",
+          "Visual flow editor: drag nodes to define conversation logic (vue-flow)",
+          "Variable system: pass data between nodes with template rendering and pipe filters",
+          "Web scraping, database storage, and cron scheduling",
+          "Human takeover: pause the bot at any time, operate manually, then resume",
+          "GitHub sync: automatically back up conversations and generated code",
+          "Plugin system and AI adapters, with all settings configurable through the UI"
+        ]
+      },
+      "tech": ["Electron 30+", "Playwright", "Vue 3", "Vite", "Element Plus", "vue-flow", "better-sqlite3", "Pinia", "node-cron", "simple-git"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/mimo-bot#readme",
+      "source": "readme"
+    },
+    {
+      "slug": "agent-king",
+      "repo": "agent-king",
+      "repoUrl": "https://github.com/mmmmh2o/agent-king",
+      "demoUrl": null,
+      "image": "agent-king.svg",
+      "category": "ai",
+      "categoryLabel": { "zh": "AI 自动化", "en": "AI Automation" },
+      "title": { "zh": "agent-king", "en": "agent-king" },
+      "tagline": { "zh": "全自动 AI 开发调度平台", "en": "Fully automated AI development scheduler" },
+      "summary": {
+        "zh": "全自动 AI 开发调度平台。一句话拆分任务，多个 Agent 并行开发，附带 Web 监控面板。",
+        "en": "A fully automated AI development scheduler. Splits a one-line idea into tasks and runs multiple agents in parallel, with a web monitoring dashboard."
+      },
+      "overview": {
+        "zh": "Agent-king 是全自动化 AI 开发调度平台：一句话输入想法，由 LLM 拆分为任务，多个 Worker Agent 在 tmux 会话中并行开发，并通过 Web 面板实时监控进度、事件与异常。",
+        "en": "Agent-king is a fully automated AI development scheduler. A one-line idea is split into tasks by an LLM, multiple worker agents develop in parallel inside tmux sessions, and a web dashboard monitors progress, events, and anomalies in real time."
+      },
+      "features": {
+        "zh": [
+          "一句话启动：run \"想法\" 自动拆分任务并调度 Worker",
+          "多 Agent 并行：可配置 --workers（默认 3），基于 tmux 会话",
+          "调度与监控：Scheduler 5 秒循环读取 tasks.json；Monitor 30 秒轮询检测异常并告警",
+          "命令：run / split / serve / status / stop",
+          "Web 面板：总体进度、Worker 状态、任务列表、实时事件流、异常告警",
+          "可配置模型与 API 端点（OPENAI_API_KEY、LLM_MODEL、WORKER_MODEL 等）"
+        ],
+        "en": [
+          "One-line start: run \"idea\" splits tasks and schedules workers automatically",
+          "Parallel agents: configurable --workers (default 3) using tmux sessions",
+          "Scheduling and monitoring: Scheduler polls tasks.json every 5 seconds; Monitor polls every 30 seconds for anomalies and alerts",
+          "Commands: run / split / serve / status / stop",
+          "Web dashboard: overall progress, worker status, task list, live event stream, and anomaly alerts",
+          "Configurable models and API endpoints (OPENAI_API_KEY, LLM_MODEL, WORKER_MODEL, etc.)"
+        ]
+      },
+      "tech": ["TypeScript", "Node.js", "tmux", "WebSocket", "OpenAI API", "Claude Code"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/agent-king#readme",
+      "source": "readme"
+    },
+    {
+      "slug": "ax1800pro-build",
+      "repo": "ax1800pro-build",
+      "repoUrl": "https://github.com/mmmmh2o/ax1800pro-build",
+      "demoUrl": null,
+      "image": "ax1800pro-build.svg",
+      "category": "network",
+      "categoryLabel": { "zh": "网络与固件", "en": "Network & Firmware" },
+      "title": { "zh": "ax1800pro-build", "en": "ax1800pro-build" },
+      "tagline": { "zh": "AX1800 Pro 自编译 OpenWrt 固件方案", "en": "Self-built OpenWrt firmware pipeline for AX1800 Pro" },
+      "summary": {
+        "zh": "京东云 AX1800 Pro 自编译 OpenWrt 固件方案。GitHub Actions 云端构建，支持 Lean LEDE 与 VIKINGYFY 双预置。",
+        "en": "A self-built OpenWrt firmware pipeline for the JD Cloud AX1800 Pro, built in the cloud with GitHub Actions and supporting both Lean LEDE and VIKINGYFY presets."
+      },
+      "overview": {
+        "zh": "面向京东云无线宝 AX1800 Pro（RE-SS-01）的自编译 OpenWrt 固件方案，在 GitHub Actions 云端构建，提供 Lean LEDE 与 VIKINGYFY/immortalwrt 两套预置，按需选择。",
+        "en": "A self-built OpenWrt firmware pipeline for the JD Cloud AX1800 Pro (RE-SS-01), built in the cloud with GitHub Actions and offering two presets: Lean LEDE and VIKINGYFY/immortalwrt."
+      },
+      "features": {
+        "zh": [
+          "双预置：Lean LEDE（opkg + Lua LuCI + NSS，默认）与 VIKINGYFY/immortalwrt（内核 6.18 + NSS）",
+          "GitHub Actions 云端编译：手动触发时选择预置即可",
+          "针对 IPQ6000 / 1GB 内存 / eMMC 设备整理刷机与迁移注意事项",
+          "覆盖常用插件：OpenClash、SSR Plus、DDNSTO、易有云、DDNS、UPnP、KMS、MSD Lite 等",
+          "记录配置静默丢失、第三方包重名、编译失败被管道吞掉等踩坑与规避方式"
+        ],
+        "en": [
+          "Two presets: Lean LEDE (opkg + Lua LuCI + NSS, default) and VIKINGYFY/immortalwrt (kernel 6.18 + NSS)",
+          "Cloud builds with GitHub Actions: choose a preset when manually triggering the workflow",
+          "Flashing and migration notes for the IPQ6000 / 1GB RAM / eMMC device",
+          "Covers common plugins: OpenClash, SSR Plus, DDNSTO, LinkEase, DDNS, UPnP, KMS, MSD Lite, and more",
+          "Documents pitfalls and workarounds for silent config loss, third-party package name collisions, and swallowed build failures"
+        ]
+      },
+      "tech": ["OpenWrt", "Lean LEDE", "ImmortalWrt", "GitHub Actions", "Shell", "IPQ6000", "NSS"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/ax1800pro-build#readme",
+      "source": "readme"
+    },
+    {
+      "slug": "one_by_one",
+      "repo": "one_by_one",
+      "repoUrl": "https://github.com/mmmmh2o/one_by_one",
+      "demoUrl": null,
+      "image": "one-by-one.svg",
+      "category": "mobile",
+      "categoryLabel": { "zh": "移动端", "en": "Mobile" },
+      "title": { "zh": "one_by_one", "en": "one_by_one" },
+      "tagline": { "zh": "Flutter 多工具集合应用", "en": "Flutter multi-tool collection" },
+      "summary": {
+        "zh": "基于 Flutter + Riverpod 的多工具集合应用，内置 24 个日常小工具：计算器、单位换算、编解码、文本处理、调色板等。",
+        "en": "A multi-tool collection built with Flutter + Riverpod, bundling 24 everyday utilities such as a calculator, unit converter, codecs, text tools, and a palette generator."
+      },
+      "overview": {
+        "zh": "one_by_one（工具箱）是基于 Flutter + Riverpod + GoRouter 的多工具集合应用，已完成首页、主题、UI 自定义能力与 24 个日常工具的首版。",
+        "en": "one_by_one (Toolbox) is a multi-tool collection built with Flutter, Riverpod, and GoRouter. It includes the home screen, theming, UI customization, and a first version of 24 everyday tools."
+      },
+      "features": {
+        "zh": [
+          "24 个工具首版：计算器、单位换算、进制转换、日期计算、BMI、JSON 格式化、Base64 / URL / Unicode 编解码、文本统计 / 去重排序 / 对比、正则测试、调色板生成、摩斯电码、人民币大写、随机数 / 骰子 / 硬币 / 随机字符串、决策器、全屏时钟、吃什么等",
+          "首页、主题与 UI 自定义能力",
+          "Flutter + Riverpod + GoRouter 架构，内置国际化文案（l10n）",
+          "GitHub Actions 构建：analyze + test、Android APK、Web 构建（缺少平台目录时自动跳过并提示）",
+          "本地脚本 bootstrap.ps1 / verify.ps1 一键初始化与校验"
+        ],
+        "en": [
+          "First version of 24 tools: calculator, unit / base / date converters, BMI, JSON formatter, Base64 / URL / Unicode codecs, text stats / dedup-sort / compare, regex tester, palette generator, Morse code, RMB uppercase, random number / dice / coin / string, decision maker, fullscreen clock, and 'what to eat'",
+          "Home screen, theming, and UI customization",
+          "Flutter + Riverpod + GoRouter architecture with localization (l10n)",
+          "GitHub Actions builds: analyze + test, Android APK, and web build (automatically skips missing platform directories with guidance)",
+          "Local bootstrap.ps1 / verify.ps1 scripts for setup and checks"
+        ]
+      },
+      "tech": ["Flutter", "Dart", "Riverpod", "GoRouter", "GitHub Actions", "Android", "Web"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/one_by_one#readme",
+      "source": "readme"
+    },
+    {
+      "slug": "multi-user-browser-v2",
+      "repo": "multi-user-browser-v2",
+      "repoUrl": "https://github.com/mmmmh2o/multi-user-browser-v2",
+      "demoUrl": null,
+      "image": "multi-user-browser-v2.svg",
+      "category": "desktop",
+      "categoryLabel": { "zh": "桌面端", "en": "Desktop" },
+      "title": { "zh": "multi-user-browser-v2", "en": "multi-user-browser-v2" },
+      "tagline": { "zh": "Electron BrowserView 多用户并发桌面浏览器", "en": "Multi-user concurrent desktop browser on Electron BrowserView" },
+      "summary": {
+        "zh": "基于 Electron BrowserView 的多用户并发桌面浏览器。独立会话隔离，内置书签、历史、脚本、下载与文件管理。",
+        "en": "A multi-user concurrent desktop browser built on Electron BrowserView, with isolated sessions plus bookmarks, history, scripts, downloads, and file management."
+      },
+      "overview": {
+        "zh": "Multi-User Browser v2 是基于 Electron BrowserView 的多用户并发桌面浏览器。v2 对渲染架构、会话隔离、下载与窗口处理进行了全面重写，并内置书签、历史、脚本、下载与文件管理。",
+        "en": "Multi-User Browser v2 is a multi-user concurrent desktop browser built on Electron BrowserView. v2 rewrites rendering, session isolation, download and window handling, and includes bookmarks, history, scripts, downloads, and file management."
+      },
+      "features": {
+        "zh": [
+          "BrowserView 独立进程渲染，性能接近原生，销毁更彻底",
+          "多容器会话隔离：session.fromPartition()",
+          "统一新窗口拦截：setWindowOpenHandler",
+          "下载拦截、书签 / 历史 / 文件 / 脚本 / 设置 / 网络代理管理",
+          "React 渲染进程 + Electron 主进程 IPC 架构"
+        ],
+        "en": [
+          "BrowserView rendering in separate processes for near-native performance and cleaner teardown",
+          "Multi-container session isolation via session.fromPartition()",
+          "Unified new-window interception with setWindowOpenHandler",
+          "Download interception plus bookmarks, history, files, scripts, settings, and network proxy management",
+          "React renderer + Electron main-process IPC architecture"
+        ]
+      },
+      "tech": ["Electron", "BrowserView", "JavaScript", "React", "IPC", "Node.js"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/multi-user-browser-v2#readme",
+      "source": "readme"
+    },
+    {
+      "slug": "sonorelay",
+      "repo": "sonorelay",
+      "repoUrl": "https://github.com/mmmmh2o/sonorelay",
+      "demoUrl": null,
+      "image": "sonorelay.svg",
+      "category": "mobile",
+      "categoryLabel": { "zh": "移动端", "en": "Mobile" },
+      "title": { "zh": "sonorelay", "en": "sonorelay" },
+      "tagline": { "zh": "局域网音频流转软件", "en": "LAN audio streaming app" },
+      "summary": {
+        "zh": "局域网音频流转软件。基于 SonoBus 二次开发，用 Flutter 重写手机端界面，支持设备间双向音频流转与局域网自动发现。",
+        "en": "A LAN audio streaming app based on SonoBus with a rewritten Flutter mobile UI, supporting bidirectional audio between devices and automatic LAN discovery."
+      },
+      "overview": {
+        "zh": "Sonorelay 是基于 SonoBus 二次开发的局域网音频流转软件：用 Flutter 重写 iOS 风格手机端 UI，实现手机与电脑之间的双向音频互传、局域网自动发现和 Web 控制面板。",
+        "en": "Sonorelay is a LAN audio streaming app forked from SonoBus. Its mobile UI is rewritten in Flutter with an iOS-style design, enabling bidirectional audio between phones and computers, automatic LAN discovery, and a web control panel."
+      },
+      "features": {
+        "zh": [
+          "iOS 风格手机端 UI：毛玻璃卡片、底部 TabBar、大标题导航",
+          "双向音频流转：设备 A 播放 → 设备 B 音箱输出",
+          "同一 Wi-Fi 下局域网自动发现与一键连接",
+          "输出音量滑块、发送 / 接收静音控制",
+          "设备名 / 主题 / 语言 / 字体 / 自动连接 / 后台播放 / 网络信息 / 数据管理等设置",
+          "浏览器远程控制面板（:8080）"
+        ],
+        "en": [
+          "iOS-style mobile UI with frosted-glass cards, bottom TabBar, and large-title navigation",
+          "Bidirectional audio streaming: device A plays while device B outputs through its speaker",
+          "Automatic LAN discovery and one-tap connection on the same Wi-Fi",
+          "Output volume slider plus send / receive mute controls",
+          "Settings for device name, theme, language, font, auto-connect, background playback, network info, and data management",
+          "Browser-based remote control panel on port 8080"
+        ]
+      },
+      "tech": ["Flutter", "Dart", "SonoBus", "AOO Protocol", "Web", "Android"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/sonorelay#readme",
+      "source": "readme"
+    },
+    {
+      "slug": "luci-app-maclab",
+      "repo": null,
+      "repoUrl": null,
+      "demoUrl": null,
+      "image": "luci-app-maclab.svg",
+      "category": "network",
+      "categoryLabel": { "zh": "网络与固件", "en": "Network & Firmware" },
+      "title": { "zh": "luci-app-maclab", "en": "luci-app-maclab" },
+      "tagline": { "zh": "OpenWrt LuCI 插件", "en": "OpenWrt LuCI plugin" },
+      "summary": {
+        "zh": "面向 OpenWrt 的 LuCI 插件，私有项目。",
+        "en": "An OpenWrt LuCI plugin. Private project."
+      },
+      "overview": {
+        "zh": "luci-app-maclab 是私有项目，目前没有公开仓库与 README。以下信息来自主页项目简介：面向 OpenWrt 的 LuCI 插件。",
+        "en": "luci-app-maclab is a private project with no public repository or README. The information below comes from the homepage project summary: a LuCI plugin for OpenWrt."
+      },
+      "features": {
+        "zh": [
+          "面向 OpenWrt 的 LuCI 插件",
+          "私有项目，不提供源码与公开 README"
+        ],
+        "en": [
+          "A LuCI plugin for OpenWrt",
+          "Private project; source code and public README are not available"
+        ]
+      },
+      "tech": ["OpenWrt", "LuCI"],
+      "private": true,
+      "source": "private"
+    },
+    {
+      "slug": "game-bill-windows",
+      "repo": "game-bill-windows",
+      "repoUrl": "https://github.com/mmmmh2o/game-bill-windows",
+      "demoUrl": null,
+      "image": "game-bill.svg",
+      "category": "small",
+      "categoryLabel": { "zh": "小工具", "en": "Utilities" },
+      "title": { "zh": "游戏盈亏记录", "en": "Game Bill Tracker" },
+      "tagline": { "zh": "Windows 单文件版游戏盈亏记录工具", "en": "Single-file game win/loss tracker for Windows" },
+      "summary": {
+        "zh": "记录每局盈亏与时长的小工具，自动汇总局数、平均每局与每小时收益，支持 CSV 导出。提供 Windows 单文件版与 Android 版。",
+        "en": "A small tool for logging per-round wins/losses and session duration, with totals, averages, hourly rates, and CSV export. Available for Windows (single file) and Android."
+      },
+      "overview": {
+        "zh": "游戏盈亏记录 Windows 单文件版：一个 exe 内置 Web 服务与界面，双击即用，数据 100% 本地存储。",
+        "en": "Game Bill Tracker for Windows is a single-file exe with a built-in web server and UI. Double-click to run, and all data stays local."
+      },
+      "features": {
+        "zh": [
+          "盈亏金额（预设 -60 万 ~ +300 万 + 自定义）× 时长（5~30 分钟）记录",
+          "总盈亏、局数、时长、平均每局、每小时收益实时汇总",
+          "假账模式：盈利按比例折算记账（默认 ×80% 可调），亏损照实记",
+          "单条删除、CSV 导出、清空全部（二次确认）",
+          "数据默认存 exe 同目录 game_records.db，只读目录自动回退 %APPDATA%\\game-bill\\",
+          "同一 Wi-Fi 下手机可访问 http://<电脑IP>:8000"
+        ],
+        "en": [
+          "Record win/loss amounts (presets from -600,000 to +3,000,000 plus custom values) and durations (5–30 minutes)",
+          "Live totals for net profit, rounds, duration, average per round, and hourly rate",
+          "Adjusted-profit mode: profits can be scaled (default ×80%, adjustable) while losses are recorded as-is",
+          "Delete a single record, export CSV, or clear all with confirmation",
+          "Data defaults to game_records.db next to the exe, falling back to %APPDATA%\\game-bill\\ in read-only folders",
+          "Phones on the same Wi-Fi can open http://<computer-ip>:8000"
+        ]
+      },
+      "tech": ["Python 3.12", "FastAPI", "uvicorn", "SQLite", "PyInstaller"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/game-bill-windows#readme",
+      "source": "readme"
+    },
+    {
+      "slug": "bead-gallery",
+      "repo": "bead-gallery",
+      "repoUrl": "https://github.com/mmmmh2o/bead-gallery",
+      "demoUrl": "https://hhomm.online/bead-gallery/",
+      "image": "bead-gallery.jpg",
+      "category": "small",
+      "categoryLabel": { "zh": "小工具", "en": "Utilities" },
+      "title": { "zh": "bead-gallery", "en": "bead-gallery" },
+      "tagline": { "zh": "单文件拼豆灵感站", "en": "Single-file Perler bead inspiration site" },
+      "summary": {
+        "zh": "拼豆灵感站：单文件网页，收录拼豆设计图集，支持分类筛选与搜索，附带照片转拼豆像素图工具。",
+        "en": "A single-file Perler bead inspiration site: a curated pattern gallery with category filters, search, and a photo-to-bead-pattern converter."
+      },
+      "overview": {
+        "zh": "bead-gallery 是一个单文件拼豆灵感站，收录拼豆设计图集，支持分类筛选与搜索，并附带照片转拼豆像素图工具。仓库未提供 README，以下信息来自仓库简介、topics 与在线 Demo。",
+        "en": "bead-gallery is a single-file Perler bead inspiration site with a curated pattern gallery, category filters, search, and a photo-to-bead-pattern converter. The repository has no README; details come from the repository description, topics, and the live demo."
+      },
+      "features": {
+        "zh": [
+          "单文件网页（HTML / CSS / JavaScript）实现的拼豆设计图集",
+          "分类筛选与搜索",
+          "照片转拼豆像素图工具",
+          "在线 Demo：https://hhomm.online/bead-gallery/"
+        ],
+        "en": [
+          "Perler bead pattern gallery delivered as a single-file web page (HTML / CSS / JavaScript)",
+          "Category filters and search",
+          "Photo-to-bead-pattern converter",
+          "Live demo: https://hhomm.online/bead-gallery/"
+        ]
+      },
+      "tech": ["HTML", "CSS", "JavaScript", "Single-file", "Perler Beads"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/bead-gallery",
+      "source": "repo-description"
+    },
+    {
+      "slug": "fakerclaw-clone",
+      "repo": "fakerclaw-clone",
+      "repoUrl": "https://github.com/mmmmh2o/fakerclaw-clone",
+      "demoUrl": "https://hhomm.online/fakerclaw-clone/",
+      "image": "fakerclaw-clone.jpg",
+      "category": "small",
+      "categoryLabel": { "zh": "小工具", "en": "Utilities" },
+      "title": { "zh": "FakerClaw 设计克隆", "en": "FakerClaw Design Clone" },
+      "tagline": { "zh": "AI 网关界面静态设计克隆", "en": "Static design clone of an AI gateway UI" },
+      "summary": {
+        "zh": "AI 网关界面设计克隆，纯静态 Demo。",
+        "en": "A pure static design clone of an AI gateway UI."
+      },
+      "overview": {
+        "zh": "FakerClaw 设计克隆是 AI 网关界面的纯静态设计克隆，使用 Semi Design + Tailwind CSS。仓库未提供 README，以下信息来自仓库简介、topics 与在线 Demo。",
+        "en": "FakerClaw Design Clone is a pure static design clone of an AI gateway UI built with Semi Design and Tailwind CSS. The repository has no README; details come from the repository description, topics, and the live demo."
+      },
+      "features": {
+        "zh": [
+          "AI 网关界面的静态设计克隆",
+          "使用 Semi Design + Tailwind CSS",
+          "仓库包含 design tokens（design-tokens.css / design-tokens.json）与静态页面",
+          "在线 Demo：https://hhomm.online/fakerclaw-clone/"
+        ],
+        "en": [
+          "Static design clone of an AI gateway interface",
+          "Built with Semi Design and Tailwind CSS",
+          "Repository includes design tokens (design-tokens.css / design-tokens.json) and static pages",
+          "Live demo: https://hhomm.online/fakerclaw-clone/"
+        ]
+      },
+      "tech": ["HTML", "CSS", "Tailwind CSS", "Semi Design", "Static Site"],
+      "private": false,
+      "readmeUrl": "https://github.com/mmmmh2o/fakerclaw-clone",
+      "source": "repo-description"
+    }
+  ]
+}

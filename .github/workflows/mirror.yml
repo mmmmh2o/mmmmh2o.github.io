@@ -33,6 +33,7 @@ jobs:
           hugo --source blog --destination "$MIRROR/notes" --config hugo.toml,hugo.mirror.toml --minify
           cp index.html "$MIRROR/index.html"
           cp -r en "$MIRROR/en"
+          cp -r projects "$MIRROR/projects"
           cp -r assets "$MIRROR/assets"
 
       - name: Configure SSH

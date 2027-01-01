@@ -1,0 +1,222 @@
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(await readFile(join(root, 'scripts/projects-data.json'), 'utf8'));
+
+const esc = (s) => String(s ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+function sourceNote(p, lang) {
+  const isEn = lang === 'en';
+  if (p.source === 'readme') {
+    const link = `<a href="${esc(p.readmeUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'View full README' : '查看完整 README'}</a>`;
+    return isEn
+      ? `Content compiled from the public repository README. ${link}.`
+      : `内容整理自公开仓库 README。${link}。`;
+  }
+  if (p.source === 'repo-description') {
+    const link = `<a href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'View repository' : '查看仓库'}</a>`;
+    return isEn
+      ? `The repository has no README; content is based on the repository description, topics, and the live demo. ${link}.`
+      : `该仓库未提供 README，内容整理自仓库简介、topics 与在线 Demo。${link}。`;
+  }
+  return isEn
+    ? 'Private project with no public repository or README; details come from the homepage project summary.'
+    : '私有项目，无公开仓库与 README；以下信息来自主页项目简介。';
+}
+
+function renderProject(p, lang) {
+  const isEn = lang === 'en';
+  const prefix = isEn ? '../../../' : '../../';
+  const t = (field) => p[field][lang];
+  const title = t('title');
+  const category = t('categoryLabel');
+  const tagline = t('tagline');
+  const summary = t('summary');
+  const overview = t('overview');
+  const features = p.features[lang];
+  const source = sourceNote(p, lang);
+  const privateBadge = p.private
+    ? `<span class="project-badge">${isEn ? 'Private' : '私有'}</span>`
+    : '';
+  const actions = [];
+  if (p.repoUrl) {
+    actions.push(`<a class="project-detail-btn project-detail-btn--primary" href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'GitHub repository' : 'GitHub 仓库'} ↗</a>`);
+  }
+  if (p.demoUrl) {
+    actions.push(`<a class="project-detail-btn" href="${esc(p.demoUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Live demo' : '在线 Demo'} ↗</a>`);
+  }
+  actions.push(`<a class="project-detail-btn" href="${prefix}#portfolio">← ${isEn ? 'Back to projects' : '返回项目列表'}</a>`);
+
+  const linkItems = [];
+  if (p.repoUrl) {
+    linkItems.push(`<a href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub · ${esc(p.repo)}</a>`);
+  }
+  if (p.demoUrl) {
+    linkItems.push(`<a href="${esc(p.demoUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Live demo' : '在线 Demo'} · ${esc(p.demoUrl)}</a>`);
+  }
+  const linksBlock = linkItems.length
+    ? `<div class="project-detail-links">${linkItems.join('')}</div>`
+    : `<p>${isEn ? 'Private project; no public repository or demo is available.' : '私有项目，暂不提供公开仓库与 Demo。'}</p>`;
+
+  const canonical = `https://mmmmh2o.github.io/${isEn ? 'en/' : ''}projects/${p.slug}/`;
+  const canonicalZh = `https://mmmmh2o.github.io/projects/${p.slug}/`;
+  const canonicalEn = `https://mmmmh2o.github.io/en/projects/${p.slug}/`;
+  const ogImage = `https://mmmmh2o.github.io/assets/images/projects/${p.image}`;
+  const siteTitle = isEn ? 'Jinhao Wu' : '吴锦浩';
+  const homeHref = prefix;
+  const notesBase = `${prefix}notes/${isEn ? 'en/' : ''}`;
+  const otherLangHref = isEn
+    ? `${prefix}projects/${p.slug}/`
+    : `${prefix}en/projects/${p.slug}/`;
+
+  return `<!DOCTYPE html>
+<html lang="${isEn ? 'en' : 'zh-CN'}">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(title)} · ${isEn ? 'Project' : '项目'} | ${siteTitle}</title>
+  <meta name="description" content="${esc(summary)}">
+  <meta name="author" content="${isEn ? 'Jinhao Wu' : '吴锦浩'}">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="${canonical}">
+  <link rel="alternate" hreflang="zh-CN" href="${canonicalZh}">
+  <link rel="alternate" hreflang="en" href="${canonicalEn}">
+  <link rel="alternate" hreflang="x-default" href="${canonicalZh}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${isEn ? 'Jinhao Wu' : '吴锦浩'}">
+  <meta property="og:locale" content="${isEn ? 'en_US' : 'zh_CN'}">
+  <meta property="og:title" content="${esc(title)} · ${isEn ? 'Project' : '项目'}">
+  <meta property="og:description" content="${esc(summary)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${esc(ogImage)}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="${esc(title)} · ${isEn ? 'Project' : '项目'}">
+  <meta name="twitter:description" content="${esc(summary)}">
+  <meta name="twitter:image" content="${esc(ogImage)}">
+  <link rel="icon" type="image/svg+xml" href="${prefix}assets/images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/images/apple-touch-icon.png">
+  <style>
+    @view-transition { navigation: auto; }
+    html { background: hsl(0, 0%, 7%); }
+  </style>
+  <link rel="stylesheet" href="${prefix}assets/css/style.css">
+  <script src="${prefix}assets/js/nav-prefetch.js" defer></script>
+  <script src="${prefix}assets/js/script.js" defer></script>
+</head>
+
+<body class="home-page project-detail-page" id="top">
+
+  <a class="skip-link" href="#main-content">${isEn ? 'Skip to main content' : '跳到主要内容'}</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="${homeHref}" title="${isEn ? 'Jinhao Wu' : '吴锦浩'}">
+        <img class="site-avatar" src="${prefix}assets/images/avatar.png" alt="${isEn ? 'Jinhao Wu avatar' : '吴锦浩的头像'}" width="48" height="48" decoding="async" fetchpriority="high">
+        <span class="site-brand-text">
+          <span class="site-name">${isEn ? 'Jinhao Wu' : '吴锦浩'}</span>
+          <span class="site-tagline">${isEn ? 'Student · Tool Maker' : '学生 · 工具制作者'}</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="${isEn ? 'Main navigation' : '主导航'}">
+        <ul id="menu" class="site-menu">
+          <li><a href="${prefix}#about">${isEn ? 'About' : '关于'}</a></li>
+          <li><a class="active" href="${prefix}#portfolio" aria-current="page">${isEn ? 'Projects' : '项目'}</a></li>
+          <li><a href="${notesBase}">${isEn ? 'Notes' : '笔记'}</a></li>
+          <li><a href="${notesBase}search/">${isEn ? 'Search' : '搜索'}</a></li>
+          <li><a href="${notesBase}archives/">${isEn ? 'Archives' : '归档'}</a></li>
+          <li><a href="${notesBase}tags/">${isEn ? 'Tags' : '标签'}</a></li>
+          <li><a href="${prefix}#contact">${isEn ? 'Contact' : '联系'}</a></li>
+          <li>
+            ${isEn
+    ? `<a class="site-lang" href="${otherLangHref}" hreflang="zh-CN" lang="zh-CN" aria-label="中文 — 切换到中文">中文</a>`
+    : `<a class="site-lang" href="${otherLangHref}" hreflang="en" lang="en" aria-label="EN — Switch to English">EN</a>`}
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main-content" tabindex="-1">
+    <article class="project-detail">
+      <nav class="project-breadcrumb" aria-label="${isEn ? 'Breadcrumb' : '面包屑'}">
+        <a href="${prefix}#portfolio">${isEn ? 'Projects' : '项目'}</a>
+        <span aria-hidden="true">/</span>
+        <span>${esc(title)}</span>
+      </nav>
+
+      <header class="project-detail-head">
+        <figure class="project-detail-cover">
+          <img src="${prefix}assets/images/projects/${esc(p.image)}" alt="${esc(title)} ${isEn ? 'project cover' : '项目封面'}" width="640" height="400" decoding="async" fetchpriority="high">
+        </figure>
+        <div class="project-detail-intro">
+          <p class="project-detail-category">${esc(category)} · ${esc(tagline)}</p>
+          <h1 class="project-detail-title">${esc(title)} ${privateBadge}</h1>
+          <p class="project-detail-summary">${esc(summary)}</p>
+          <div class="project-detail-actions">
+            ${actions.join('\n            ')}
+          </div>
+        </div>
+      </header>
+
+      <section class="project-detail-section">
+        <h2>${isEn ? 'Overview' : '概览'}</h2>
+        <p>${esc(overview)}</p>
+      </section>
+
+      <section class="project-detail-section">
+        <h2>${isEn ? 'Features' : '功能特性'}</h2>
+        <ul class="project-detail-list">
+          ${features.map((f) => `<li>${esc(f)}</li>`).join('\n          ')}
+        </ul>
+      </section>
+
+      <section class="project-detail-section">
+        <h2>${isEn ? 'Tech Stack' : '技术栈'}</h2>
+        <ul class="project-detail-tech" aria-label="${isEn ? 'Tech stack' : '技术栈'}">
+          ${p.tech.map((x) => `<li>${esc(x)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="project-detail-section">
+        <h2>${isEn ? 'Repository & Links' : '仓库与链接'}</h2>
+        ${linksBlock}
+      </section>
+
+      <p class="project-detail-source">${source}</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© 2027 <a href="${homeHref}">${isEn ? 'Jinhao Wu' : '吴锦浩'}</a> · <a href="https://github.com/mmmmh2o" target="_blank" rel="noopener noreferrer">GitHub</a></span> ·
+    <span>Powered by <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener noreferrer" target="_blank">PaperMod</a></span>
+  </footer>
+
+  <a href="#top" aria-label="${isEn ? 'Back to top' : '回到顶部'}" title="${isEn ? 'Back to top' : '回到顶部'}" class="top-link" id="top-link">
+    <svg viewBox="0 0 12 6" fill="currentColor" aria-hidden="true"><path d="M12 6H0l6-6z"/></svg>
+  </a>
+
+</body>
+
+</html>
+`;
+}
+
+let count = 0;
+for (const p of data.projects) {
+  for (const lang of ['zh', 'en']) {
+    const dir = lang === 'en' ? join(root, 'en', 'projects', p.slug) : join(root, 'projects', p.slug);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, 'index.html'), renderProject(p, lang), 'utf8');
+    count += 1;
+  }
+}
+console.log(`built ${count} project detail pages for ${data.projects.length} projects`);
