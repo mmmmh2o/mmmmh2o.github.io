@@ -178,7 +178,8 @@ for (let i = 0; i < navigationLinks.length; i++) {
     activatePage(target);
     setSidebarOpen(false);
     if (history.replaceState) history.replaceState(null, "", "#" + target);
-    window.scrollTo(0, 0);
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 
   });
 

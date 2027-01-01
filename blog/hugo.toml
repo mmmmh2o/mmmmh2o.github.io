@@ -31,7 +31,8 @@ summaryLength = 80
   ShowBreadCrumbs = false
   ShowCodeCopyButtons = true
   ShowWordCount = false
-  ShowToc = false
+  ShowToc = true
+  TocOpen = true
   hideFooter = false
   displayFullLangName = true
 

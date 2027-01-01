@@ -1,0 +1,42 @@
+name: Link audit
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 04:00 Asia/Shanghai (UTC+8)
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-audit
+  cancel-in-progress: true
+
+jobs:
+  link-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run link audit
+        env:
+          SITE_URL: https://mmmmh2o.github.io
+          LINK_AUDIT_REPORT: link-audit-report.json
+        run: node scripts/link-audit.mjs
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-audit-report
+          path: link-audit-report.json
+          if-no-files-found: warn

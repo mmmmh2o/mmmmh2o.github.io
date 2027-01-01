@@ -2094,3 +2094,189 @@ main.main .contact-card::before { display: none; }
     padding: 0;
   }
 }
+
+
+
+
+
+/*-----------------------------------*\
+  #MOTION & VIEW TRANSITIONS
+\*-----------------------------------*/
+
+:root {
+  --motion-fast: 180ms;
+  --motion-base: 240ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  background: var(--smoky-black);
+  scroll-behavior: smooth;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+.site-header { view-transition-name: site-header; }
+
+main.main { view-transition-name: site-main; }
+
+::view-transition-group(root),
+::view-transition-group(site-header),
+::view-transition-group(site-main) {
+  animation-duration: var(--motion-base);
+  animation-timing-function: var(--motion-ease);
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation-duration: var(--motion-base);
+  animation-timing-function: var(--motion-ease);
+}
+
+::view-transition-old(site-main) {
+  animation: shell-fade-out var(--motion-base) var(--motion-ease) both;
+}
+
+::view-transition-new(site-main) {
+  animation: shell-fade-in-up var(--motion-base) var(--motion-ease) both;
+}
+
+@keyframes shell-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes shell-fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes filter-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main.main > article.active {
+  display: block;
+  animation: shell-fade-in-up var(--motion-base) var(--motion-ease) both;
+}
+
+main.main .project-item.active {
+  animation: filter-in var(--motion-base) var(--motion-ease) both;
+}
+
+.site-menu a {
+  transition: color var(--motion-fast) var(--motion-ease);
+}
+
+.site-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange-yellow-crayola);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.site-menu a:not(.site-lang):hover::after,
+.site-menu a:not(.site-lang):focus-visible::after,
+.site-menu a.active::after {
+  transform: scaleX(1);
+}
+
+.site-menu .site-lang {
+  transition: color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), background var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease);
+}
+
+.site-menu .site-lang:hover,
+.site-menu .site-lang:focus-visible {
+  transform: translateY(-1px);
+}
+
+main.main .project-item > a,
+main.main .project-item-inner {
+  box-shadow: 0 0 0 hsla(0, 0%, 0%, 0);
+  transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease);
+}
+
+main.main .project-item > a:hover,
+main.main .project-item-inner:hover,
+main.main .project-item > a:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--orange-yellow-crayola);
+  box-shadow: 0 14px 30px hsla(0, 0%, 0%, 0.28);
+}
+
+.latest-note a {
+  box-shadow: 0 0 0 hsla(0, 0%, 0%, 0);
+  transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease);
+}
+
+.latest-note a:hover,
+.latest-note a:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--orange-yellow-crayola);
+  box-shadow: 0 12px 26px hsla(0, 0%, 0%, 0.24);
+}
+
+main.main .contact-card {
+  transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease);
+}
+
+main.main .contact-card-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange-yellow-crayola);
+  box-shadow: 0 12px 26px hsla(0, 0%, 0%, 0.24);
+}
+
+.project-link,
+.filter-select,
+.select-item button,
+.not-found-action,
+.not-found-more a,
+.latest-notes-all,
+.footer a,
+.contact-card-link svg {
+  transition: color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), background var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+.footer a {
+  transition: color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+
+.top-link {
+  transition: visibility 0.5s, opacity 0.8s linear, color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+
+  main.main > article.active,
+  main.main .project-item.active {
+    animation: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  main.main .project-item > a:hover,
+  main.main .project-item-inner:hover,
+  .latest-note a:hover,
+  main.main .contact-card-link:hover,
+  .not-found-action:hover,
+  .site-menu .site-lang:hover {
+    transform: none !important;
+  }
+}

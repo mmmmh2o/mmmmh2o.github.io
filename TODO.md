@@ -9,6 +9,9 @@
 - [x] 英文版或中英切换（/en/ 独立英文页，导航栏 EN / 中文互跳，hreflang 已配置）
 - [x] 移动端与无障碍复查（跳过导航链接、aria-current/aria-pressed/筛选结果播报、筛选项 aria-label、减少动效适配；390/768/1024/1280/1440 无横向溢出）
 - [x] 性能优化（图片 decoding=async、头像补 height 与 fetchpriority=high；本地实测首屏传输约 69 KB、CLS 0、LCP < 150 ms，资源已很轻，未做无收益的压缩）
+- [x] 全站统一页面/栏目切换动效与交互反馈（View Transitions API 跨页过渡、主页栏目淡入上移、导航下划线/卡片抬升/语言按钮/筛选过渡，尊重 prefers-reduced-motion；Lighthouse 复测无下降）
+- [x] 博客文章页 TOC 与上一篇/下一篇（PaperMod 自带目录展开显示，上下篇导航可用；相关文章 PaperMod v8 无内置支持）
+- [x] 全站链接体检自动化（`scripts/link-audit.mjs` + `.github/workflows/link-audit.yml`：push main 与每日 04:00 Asia/Shanghai 检查，失败标红、输出摘要并上传报告）
 - [x] 主页与博客统一外壳（主页移除左侧 sidebar，改用与博客相同的顶部头部卡片 + 主卡片 + 页脚：同一头像/名字/身份标签、同一组「关于/项目/笔记/搜索/归档/标签/联系 + EN/中文」导航与金色下划线高亮；404 同步统一；中英文全页面 390–1440 无溢出、0 报错、外壳计算样式与博客一致）
 - [x] Lighthouse 审计与修复（四页移动端/桌面端审计；修复头像比例、侧栏按钮可访问名称、语言切换可访问名称、正文链接下划线；复测四页无障碍 100、最佳实践 100、SEO 100）
 - [x] 博客搜索与归档（启用 PaperMod 自带 Fuse.js 搜索、归档页与标签入口，中英文 `index.json` 与搜索/归档/标签页可用，导航高亮与语言互跳正常）
