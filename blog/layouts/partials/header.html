@@ -2,6 +2,11 @@
 {{- $home := cond $isEn "https://mmmmh2o.github.io/en/" "https://mmmmh2o.github.io/" -}}
 {{- $notes := cond $isEn "https://mmmmh2o.github.io/notes/en/" "https://mmmmh2o.github.io/notes/" -}}
 {{- $otherLang := cond $isEn "https://mmmmh2o.github.io/notes/" "https://mmmmh2o.github.io/notes/en/" -}}
+{{- range .Translations -}}{{- $otherLang = .Permalink -}}{{- end -}}
+{{- $isSearch := eq .Layout "search" -}}
+{{- $isArchives := eq .Layout "archives" -}}
+{{- $isTags := or (eq .Kind "taxonomy") (eq .Kind "term") -}}
+{{- $isNotes := not (or $isSearch $isArchives $isTags) -}}
 <header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="{{ $home }}" title="{{ cond $isEn "Jinhao Wu" "吴锦浩" }}">
@@ -15,13 +20,16 @@
       <ul id="menu" class="site-menu">
         <li><a href="{{ $home }}#about">{{ cond $isEn "About" "关于" }}</a></li>
         <li><a href="{{ $home }}#portfolio">{{ cond $isEn "Projects" "项目" }}</a></li>
-        <li><a class="active" href="{{ $notes }}" aria-current="page">{{ cond $isEn "Notes" "笔记" }}</a></li>
+        <li><a{{ if $isNotes }} class="active" aria-current="page"{{ end }} href="{{ $notes }}">{{ cond $isEn "Notes" "笔记" }}</a></li>
+        <li><a{{ if $isSearch }} class="active" aria-current="page"{{ end }} href="{{ $notes }}search/">{{ cond $isEn "Search" "搜索" }}</a></li>
+        <li><a{{ if $isArchives }} class="active" aria-current="page"{{ end }} href="{{ $notes }}archives/">{{ cond $isEn "Archives" "归档" }}</a></li>
+        <li><a{{ if $isTags }} class="active" aria-current="page"{{ end }} href="{{ $notes }}tags/">{{ cond $isEn "Tags" "标签" }}</a></li>
         <li><a href="{{ $home }}#contact">{{ cond $isEn "Contact" "联系" }}</a></li>
         <li>
           {{- if $isEn }}
-          <a class="site-lang" href="{{ $otherLang }}" hreflang="zh-CN" lang="zh-CN" aria-label="切换到中文">中文</a>
+          <a class="site-lang" href="{{ $otherLang }}" hreflang="zh-CN" lang="zh-CN" aria-label="中文 — 切换到中文">中文</a>
           {{- else }}
-          <a class="site-lang" href="{{ $otherLang }}" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+          <a class="site-lang" href="{{ $otherLang }}" hreflang="en" lang="en" aria-label="EN — Switch to English">EN</a>
           {{- end }}
         </li>
       </ul>

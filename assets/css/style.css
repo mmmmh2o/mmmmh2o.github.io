@@ -345,6 +345,11 @@ main {
   flex: none;
 }
 
+.avatar-box img {
+  aspect-ratio: 1 / 1;
+  height: auto;
+}
+
 .info-content .name {
   color: var(--white-2);
   font-size: var(--fs-3);

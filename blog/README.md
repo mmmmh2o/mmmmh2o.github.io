@@ -4,12 +4,13 @@
 
 ## 目录
 
-- `hugo.toml`：站点与中英文配置（默认中文 `/notes/`，英文 `/notes/en/`）
+- `hugo.toml`：站点与中英文配置（默认中文 `/notes/`，英文 `/notes/en/`；首页额外输出 `index.json` 供 Fuse.js 搜索）
 - `content/zh/posts/`、`content/en/posts/`：中英文文章（同名文件互为翻译）
+- `content/zh|en/search.md`、`archives.md`、`tags/_index.md`：搜索页（PaperMod 自带 Fuse.js，无后端）、归档页与标签入口
+- `layouts/partials/header.html`：覆盖 PaperMod 头部，使用与主页一致的头像/名字/身份标签与「关于 / 项目 / 笔记 / 搜索 / 归档 / 标签 / 联系 + EN/中文」导航
 - `assets/css/extended/custom.css`：与主页统一的暗色 + 金色样式
 - `static/`：favicon、apple-touch-icon 与主题许可证文本
 - `scripts/sync-latest-notes.mjs`：构建时把最新 3 篇中英文对应文章同步到主页 `index.html` / `en/index.html` 的「最新笔记」区块
-- `layouts/partials/header.html`：覆盖 PaperMod 头部，使用与主页一致的头像/名字/身份标签与「关于 / 项目 / 笔记 / 联系 + EN/中文」导航
 - `themes/PaperMod/`：主题源码
 
 ## 视觉统一

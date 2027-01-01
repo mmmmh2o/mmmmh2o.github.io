@@ -32,6 +32,7 @@ const setSidebarOpen = function (open) {
     sidebarBtnText.textContent = open
       ? (isEnglish ? "Hide contact" : "收起联系方式")
       : (isEnglish ? "Show contact" : "显示联系方式");
+    if (sidebarBtn) sidebarBtn.setAttribute("aria-label", sidebarBtnText.textContent);
   }
 
 }
