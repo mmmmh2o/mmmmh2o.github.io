@@ -98,6 +98,20 @@ function renderProject(p, lang) {
   <meta name="description" content="${esc(summary)}">
   <meta name="author" content="${isEn ? 'Jinhao Wu' : '吴锦浩'}">
   <meta name="theme-color" content="#0f0f0f">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+      var theme = mq && mq.matches ? "light" : "dark";
+      try {
+        var saved = localStorage.getItem("mmmmh2o-theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+      } catch (e) {}
+      root.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#faf8f5" : "#0f0f0f");
+    })();
+  </script>
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hreflang="zh-CN" href="${canonicalZh}">
@@ -119,8 +133,10 @@ function renderProject(p, lang) {
   <style>
     @view-transition { navigation: auto; }
     html { background: hsl(0, 0%, 7%); }
+    html[data-theme="light"] { background: hsl(40, 30%, 97%); }
   </style>
   <link rel="stylesheet" href="${prefix}assets/css/style.css">
+  <script src="${prefix}assets/js/theme.js" defer></script>
   <script src="${prefix}assets/js/nav-prefetch.js" defer></script>
   <script src="${prefix}assets/js/script.js" defer></script>
 </head>
@@ -151,6 +167,12 @@ function renderProject(p, lang) {
             ${isEn
     ? `<a class="site-lang" href="${otherLangHref}" hreflang="zh-CN" lang="zh-CN" aria-label="中文 — 切换到中文">中文</a>`
     : `<a class="site-lang" href="${otherLangHref}" hreflang="en" lang="en" aria-label="EN — Switch to English">EN</a>`}
+          </li>
+          <li>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="${isEn ? 'Toggle theme' : '切换深浅主题'}" title="${isEn ? 'Toggle theme' : '切换深浅主题'}">
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
           </li>
         </ul>
       </nav>

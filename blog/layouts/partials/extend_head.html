@@ -2,6 +2,22 @@
 <style>
   @view-transition { navigation: auto; }
   html { background: hsl(0, 0%, 7%); }
+  html[data-theme="light"] { background: hsl(40, 30%, 97%); }
 </style>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+    var theme = mq && mq.matches ? "light" : "dark";
+    try {
+      var saved = localStorage.getItem("mmmmh2o-theme");
+      if (saved === "light" || saved === "dark") theme = saved;
+    } catch (e) {}
+    root.setAttribute("data-theme", theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#faf8f5" : "#0f0f0f");
+  })();
+</script>
+<script src="{{ "js/theme.js" | relURL }}" defer></script>
 <script src="{{ "js/nav-prefetch.js" | relURL }}" defer></script>
 {{- /* Head custom content area end */ -}}
