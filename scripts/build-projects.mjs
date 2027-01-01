@@ -130,6 +130,7 @@ function renderProject(p, lang) {
   <meta name="twitter:image" content="${esc(ogImage)}">
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/images/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="${prefix}manifest.json">
   <link rel="alternate" type="application/rss+xml" title="${isEn ? 'Jinhao Wu · Notes' : '吴锦浩 · 笔记'}" href="${notesBase}index.xml">
   <style>
     @view-transition { navigation: auto; }
@@ -139,6 +140,7 @@ function renderProject(p, lang) {
   <link rel="stylesheet" href="${prefix}assets/css/style.css">
   <script src="${prefix}assets/js/theme.js" defer></script>
   <script src="${prefix}assets/js/nav-prefetch.js" defer></script>
+  <script src="${prefix}assets/js/pwa.js" defer></script>
   <script src="${prefix}assets/js/script.js" defer></script>
 </head>
 

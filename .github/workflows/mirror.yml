@@ -32,6 +32,7 @@ jobs:
           mkdir -p "$MIRROR"
           hugo --source blog --destination "$MIRROR/notes" --config hugo.toml,hugo.mirror.toml --minify
           cp index.html "$MIRROR/index.html"
+          cp manifest.json sw.js offline.html "$MIRROR/"
           cp -r en "$MIRROR/en"
           cp -r projects "$MIRROR/projects"
           cp -r assets "$MIRROR/assets"

@@ -81,7 +81,25 @@ for (const job of jobs) {
     }
   }
 }
-const changed = jobs.flatMap((job) => {
+function runFfmpeg(args) {
+  const res = spawnSync(ffmpeg, ['-y', '-hide_banner', '-loglevel', 'error', ...args], { stdio: 'ignore' });
+  if (res.error) throw res.error;
+  if (res.status !== 0) throw new Error('ffmpeg failed (' + res.status + ') for ' + args[args.length - 1]);
+}
+
+const avatarSource = resolve(root, 'assets/images/avatar.png');
+const pwaOutputs = [
+  ['assets/images/pwa-192.png', ['-i', avatarSource, '-vf', 'scale=192:192:flags=neighbor', '-frames:v', '1', '-c:v', 'png']],
+  ['assets/images/pwa-512.png', ['-i', avatarSource, '-vf', 'scale=512:512:flags=neighbor', '-frames:v', '1', '-c:v', 'png']],
+  ['assets/images/pwa-maskable-512.png', ['-f', 'lavfi', '-i', 'color=c=0x121212:s=512x512', '-i', avatarSource, '-filter_complex', '[1:v]scale=384:384:flags=neighbor[a];[0:v][a]overlay=(W-w)/2:(H-h)/2', '-frames:v', '1', '-c:v', 'png']],
+];
+for (const [rel, args] of pwaOutputs) {
+  const out = resolve(root, rel);
+  runFfmpeg([...args, out]);
+  generated++;
+}
+
+const changed = [...jobs.flatMap((job) => {
   const outDir = resolve(root, job.outDir);
   return job.formats.flatMap((format) => {
     const widths = format === 'jpg' && job.jpgWidths ? job.jpgWidths : job.widths;
@@ -91,6 +109,6 @@ const changed = jobs.flatMap((job) => {
       return `${job.outDir}/${name} ${(statSync(p).size / 1024).toFixed(1)}K`;
     });
   });
-});
+}), ...pwaOutputs.map(([rel]) => `${rel} ${(statSync(resolve(root, rel)).size / 1024).toFixed(1)}K`)];
 console.log(`Generated ${generated} optimized image variants`);
 for (const line of changed) console.log(line);

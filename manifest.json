@@ -1,0 +1,47 @@
+{
+  "id": "./",
+  "name": "吴锦浩 · mmmmh2o",
+  "short_name": "吴锦浩",
+  "description": "吴锦浩的个人主页、项目与笔记",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#0f0f0f",
+  "icons": [
+    {
+      "src": "assets/images/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "笔记",
+      "short_name": "笔记",
+      "url": "./notes/",
+      "icons": [{ "src": "assets/images/pwa-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "搜索",
+      "short_name": "搜索",
+      "url": "./notes/search/",
+      "icons": [{ "src": "assets/images/pwa-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

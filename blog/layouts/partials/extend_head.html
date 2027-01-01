@@ -29,6 +29,11 @@
 {{- end -}}
 {{- end -}}
 {{- end -}}
+{{- $siteBase := string site.BaseURL -}}
+{{- if not (hasSuffix $siteBase "/") -}}{{- $siteBase = printf "%s/" $siteBase -}}{{- end -}}
+{{- $siteRoot := replaceRE "/notes/$" "/" $siteBase -}}
+<link rel="manifest" href="{{ $siteRoot }}manifest.json">
 <script src="{{ "js/theme.js" | relURL }}" defer></script>
 <script src="{{ "js/nav-prefetch.js" | relURL }}" defer></script>
+<script src="{{ $siteRoot }}assets/js/pwa.js" defer></script>
 {{- /* Head custom content area end */ -}}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>离线 · 吴锦浩</title>
+  <meta name="description" content="当前处于离线状态，返回主页或浏览已缓存的页面。">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #121212;
+      --card: #1e1e1f;
+      --border: #383838;
+      --text: #f5f5f5;
+      --muted: #b5b5b5;
+      --gold: #ffdb70;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #faf8f5;
+        --card: #ffffff;
+        --border: #e6e1d8;
+        --text: #1f1b16;
+        --muted: #5c554c;
+        --gold: #946200;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      width: min(100%, 520px);
+      padding: 34px 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+    img {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    h1 { margin: 16px 0 8px; font-size: 26px; line-height: 1.25; }
+    p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+    p[lang="en"] { font-size: 14px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+    a {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    a:hover, a:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="./assets/images/pwa-192.png" alt="吴锦浩" width="64" height="64">
+    <h1>当前离线</h1>
+    <p>网络恢复后即可继续浏览；已访问过的页面与主页缓存仍可离线打开。</p>
+    <p lang="en">You are offline. Reconnect to keep browsing, or open cached pages from the home screen.</p>
+    <nav aria-label="离线导航 / Offline navigation">
+      <a href="./">返回主页</a>
+      <a href="./en/">English</a>
+      <a href="./notes/">笔记</a>
+      <a href="./notes/en/">Notes</a>
+    </nav>
+  </main>
+</body>
+</html>
