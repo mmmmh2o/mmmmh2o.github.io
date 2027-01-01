@@ -11,7 +11,7 @@
 - [x] 性能优化（图片 decoding=async、头像补 height 与 fetchpriority=high；本地实测首屏传输约 69 KB、CLS 0、LCP < 150 ms，资源已很轻，未做无收益的压缩）
 - [x] 笔记 / 博客栏目（改用开源 Hugo + PaperMod 重做，独立博客在 /notes/ 与 /notes/en/，主页导航直达；3 篇均整理自公开仓库真实 README，保留 PaperMod MIT 许可）
 - [x] 「等你补充」清单已统一维护在 TODO 与 PUBLISH.md（学校 / 专业、公开邮箱、头像、简历、真实截图；未编造信息，线上仍不展示未提供项）
-- [ ] 项目真实截图（暂无真实截图素材，跳过，不编造）
+- [x] 项目真实截图（已把拼豆灵感站封面替换为 https://hhomm.online/bead-gallery/ 的真实页面截图；其余项目暂无公开可访问页面，保留原 SVG 封面，不编造）
 
 ## 等你补充
 
