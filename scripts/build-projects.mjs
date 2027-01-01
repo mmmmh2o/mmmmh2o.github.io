@@ -130,6 +130,7 @@ function renderProject(p, lang) {
   <meta name="twitter:image" content="${esc(ogImage)}">
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/images/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/images/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="${isEn ? 'Jinhao Wu · Notes' : '吴锦浩 · 笔记'}" href="${notesBase}index.xml">
   <style>
     @view-transition { navigation: auto; }
     html { background: hsl(0, 0%, 7%); }
@@ -232,7 +233,8 @@ function renderProject(p, lang) {
 
   <footer class="footer">
     <span>© 2027 <a href="${homeHref}">${isEn ? 'Jinhao Wu' : '吴锦浩'}</a> · <a href="https://github.com/mmmmh2o" target="_blank" rel="noopener noreferrer">GitHub</a></span> ·
-    <span>Powered by <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener noreferrer" target="_blank">PaperMod</a></span>
+    <span>Powered by <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener noreferrer" target="_blank">PaperMod</a></span> ·
+    <span><a href="${notesBase}index.xml" type="application/rss+xml" aria-label="${isEn ? 'RSS feed' : 'RSS 订阅'}">RSS</a></span>
   </footer>
 
   <a href="#top" aria-label="${isEn ? 'Back to top' : '回到顶部'}" title="${isEn ? 'Back to top' : '回到顶部'}" class="top-link" id="top-link">

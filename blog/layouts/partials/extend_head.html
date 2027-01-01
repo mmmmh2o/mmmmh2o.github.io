@@ -18,6 +18,11 @@
     if (meta) meta.setAttribute("content", theme === "light" ? "#faf8f5" : "#0f0f0f");
   })();
 </script>
+{{- if not .IsHome -}}
+{{- with (.Site.Home.OutputFormats.Get "RSS") -}}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end -}}
+{{- end -}}
 <script src="{{ "js/theme.js" | relURL }}" defer></script>
 <script src="{{ "js/nav-prefetch.js" | relURL }}" defer></script>
 {{- /* Head custom content area end */ -}}
