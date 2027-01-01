@@ -2,6 +2,6 @@
 title = "Search"
 layout = "search"
 summary = "Search"
-placeholder = "Search notes…"
-description = "Search note titles, summaries, and content."
+placeholder = "Search projects & notes…"
+description = "Search projects and notes — titles, summaries, and content."
 +++

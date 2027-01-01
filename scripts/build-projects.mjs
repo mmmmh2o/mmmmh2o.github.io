@@ -255,3 +255,33 @@ for (const p of data.projects) {
   }
 }
 console.log(`built ${count} project detail pages for ${data.projects.length} projects`);
+
+const searchEntries = [];
+for (const p of data.projects) {
+  for (const lang of ['zh', 'en']) {
+    const t = (field) => p[field][lang];
+    const contentParts = [
+      t('tagline'),
+      t('categoryLabel'),
+      t('summary'),
+      t('overview'),
+      ...(p.features[lang] || []),
+      ...(p.tech || []),
+      p.repo || '',
+      p.private ? (lang === 'en' ? 'Private project' : '私有项目') : ''
+    ];
+    searchEntries.push({
+      lang,
+      type: 'project',
+      title: t('title'),
+      summary: t('summary'),
+      content: contentParts.filter(Boolean).join(' '),
+      path: `${lang === 'en' ? 'en/' : ''}projects/${p.slug}/`,
+      meta: [t('categoryLabel'), ...(p.tech || []).slice(0, 4)].filter(Boolean).join(' · '),
+      private: !!p.private
+    });
+  }
+}
+await mkdir(join(root, 'assets', 'data'), { recursive: true });
+await writeFile(join(root, 'assets', 'data', 'projects-search.json'), JSON.stringify(searchEntries, null, 2) + '\n', 'utf8');
+console.log(`built search index with ${searchEntries.length} project entries`);
