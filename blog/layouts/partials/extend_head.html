@@ -19,8 +19,14 @@
   })();
 </script>
 {{- if not .IsHome -}}
+{{- $hasRSS := false -}}
+{{- range .AlternativeOutputFormats -}}
+{{- if eq .MediaType.Type "application/rss+xml" -}}{{- $hasRSS = true -}}{{- end -}}
+{{- end -}}
+{{- if not $hasRSS -}}
 {{- with (.Site.Home.OutputFormats.Get "RSS") -}}
 <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end -}}
 {{- end -}}
 {{- end -}}
 <script src="{{ "js/theme.js" | relURL }}" defer></script>
