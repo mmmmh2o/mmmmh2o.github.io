@@ -1,0 +1,7 @@
+baseURL = "https://hhomm.online/me/notes/"
+
+[languages.zh]
+  copyright = "© 2027 [吴锦浩](https://hhomm.online/me/) · [GitHub](https://github.com/mmmmh2o)"
+
+[languages.en]
+  copyright = "© 2027 [Jinhao Wu](https://hhomm.online/me/en/) · [GitHub](https://github.com/mmmmh2o)"

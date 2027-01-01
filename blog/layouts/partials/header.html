@@ -1,7 +1,10 @@
 {{- $isEn := eq .Lang "en" -}}
-{{- $home := cond $isEn "https://mmmmh2o.github.io/en/" "https://mmmmh2o.github.io/" -}}
-{{- $notes := cond $isEn "https://mmmmh2o.github.io/notes/en/" "https://mmmmh2o.github.io/notes/" -}}
-{{- $otherLang := cond $isEn "https://mmmmh2o.github.io/notes/" "https://mmmmh2o.github.io/notes/en/" -}}
+{{- $base := string .Site.BaseURL -}}
+{{- if not (hasSuffix $base "/") -}}{{- $base = printf "%s/" $base -}}{{- end -}}
+{{- $root := replaceRE "/notes/$" "/" $base -}}
+{{- $home := printf "%s%s" $root (cond $isEn "en/" "") -}}
+{{- $notes := printf "%s%s" $base (cond $isEn "en/" "") -}}
+{{- $otherLang := printf "%s%s" $base (cond $isEn "" "en/") -}}
 {{- range .Translations -}}{{- $otherLang = .Permalink -}}{{- end -}}
 {{- $isSearch := eq .Layout "search" -}}
 {{- $isArchives := eq .Layout "archives" -}}
