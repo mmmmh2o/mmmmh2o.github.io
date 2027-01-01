@@ -2,8 +2,12 @@
   'use strict';
 
   var prefetched = Object.create(null);
+  var stylePrefetched = Object.create(null);
+  var cssDiscovered = Object.create(null);
   var count = 0;
+  var styleCount = 0;
   var MAX_PREFETCH = 24;
+  var MAX_STYLES = 12;
   var origin = window.location.origin;
 
   function normalize(raw) {
@@ -18,17 +22,60 @@
     return u.href;
   }
 
-  function prefetch(raw) {
-    var href = normalize(raw);
-    if (!href || prefetched[href] || count >= MAX_PREFETCH) return;
-    prefetched[href] = true;
-    count += 1;
+  function getAttr(tag, name) {
+    var re = new RegExp(name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))', 'i');
+    var m = tag.match(re);
+    return m ? (m[1] || m[2] || m[3]) : null;
+  }
+
+  function prefetchStyle(raw, base) {
+    var u;
+    try { u = new URL(raw, base); } catch (e) { return; }
+    if (u.origin !== origin) return;
+    if (stylePrefetched[u.href] || styleCount >= MAX_STYLES) return;
+    stylePrefetched[u.href] = true;
+    styleCount += 1;
     var link = document.createElement('link');
     link.rel = 'prefetch';
-    link.as = 'document';
-    link.href = href;
-    if ('fetchPriority' in link) link.fetchPriority = 'low';
+    link.as = 'style';
+    link.href = u.href;
     document.head.appendChild(link);
+  }
+
+  function discoverStyles(href) {
+    if (cssDiscovered[href]) return;
+    cssDiscovered[href] = true;
+    if (typeof window.fetch !== 'function') return;
+    window.fetch(href, { credentials: 'same-origin', priority: 'low' })
+      .then(function (res) { return res && res.ok ? res.text() : ''; })
+      .then(function (html) {
+        if (!html) return;
+        var tags = html.match(/<link\b[^>]*>/gi) || [];
+        for (var i = 0; i < tags.length; i++) {
+          var rel = getAttr(tags[i], 'rel') || '';
+          if (!/\bstylesheet\b/i.test(rel)) continue;
+          var cssHref = getAttr(tags[i], 'href');
+          if (cssHref) prefetchStyle(cssHref, href);
+        }
+      })
+      .catch(function () {});
+  }
+
+  function prefetch(raw) {
+    var href = normalize(raw);
+    if (!href) return;
+    if (!prefetched[href]) {
+      if (count >= MAX_PREFETCH) return;
+      prefetched[href] = true;
+      count += 1;
+      var link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'document';
+      link.href = href;
+      if ('fetchPriority' in link) link.fetchPriority = 'low';
+      document.head.appendChild(link);
+    }
+    discoverStyles(href);
   }
 
   function prefetchAnchor(anchor) {
