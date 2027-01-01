@@ -2118,6 +2118,10 @@ html {
   navigation: auto;
 }
 
+::view-transition {
+  background: var(--smoky-black);
+}
+
 .site-header { view-transition-name: site-header; }
 
 main.main { view-transition-name: site-main; }

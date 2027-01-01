@@ -825,6 +825,10 @@ html {
   navigation: auto;
 }
 
+::view-transition {
+  background: var(--home-bg);
+}
+
 .site-header { view-transition-name: site-header; }
 
 .main { view-transition-name: site-main; }
