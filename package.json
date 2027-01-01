@@ -1,0 +1,11 @@
+{
+  "name": "mmmmh2o-site",
+  "private": true,
+  "scripts": {
+    "audit:a11y": "node scripts/axe-audit.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}

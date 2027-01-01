@@ -49,9 +49,9 @@ html[data-theme="light"] body {
   --home-card: hsl(0, 0%, 100%);
   --home-card-inner: hsl(40, 22%, 93%);
   --home-border: hsl(38, 14%, 84%);
-  --home-gold: hsl(35, 80%, 32%);
-  --home-gold-dark: hsl(35, 80%, 27%);
-  --home-gold-gradient: linear-gradient(to right, hsl(35, 80%, 32%), hsl(28, 80%, 34%));
+  --home-gold: hsl(35, 80%, 26%);
+  --home-gold-dark: hsl(35, 80%, 24%);
+  --home-gold-gradient: linear-gradient(to right, hsl(35, 80%, 26%), hsl(28, 80%, 28%));
   --home-text: hsl(35, 10%, 26%);
   --home-text-70: hsl(35, 8%, 38%);
   --home-white: hsl(35, 18%, 12%);
@@ -529,11 +529,16 @@ body {
   font-size: 0.9em;
 }
 
+.post-content pre {
+  overflow-x: auto;
+}
+
 .post-content pre code {
   border: 0;
   padding: 0;
   background: transparent;
   color: inherit;
+  overflow-x: visible;
 }
 
 .post-content ul li,
@@ -1224,13 +1229,39 @@ html[data-theme="light"] .toc {
   background: var(--home-card-inner);
 }
 
+html[data-theme="light"] .post-content .highlight:not(table),
+html[data-theme="light"] .post-content pre,
+html[data-theme="light"] .post-content pre code,
+html[data-theme="light"] .post-content .chroma {
+  background: #24273a !important;
+  color: #cad3f5;
+}
+
+html[data-theme="light"] .post-content .chroma .c,
+html[data-theme="light"] .post-content .chroma .ch,
+html[data-theme="light"] .post-content .chroma .cm,
+html[data-theme="light"] .post-content .chroma .cs,
+html[data-theme="light"] .post-content .chroma .cp,
+html[data-theme="light"] .post-content .chroma .cpf,
+html[data-theme="light"] .post-content .chroma .c1,
+html[data-theme="light"] .post-content .chroma .sd,
+html[data-theme="light"] .post-content .chroma .sh {
+  color: #b8c0e0;
+}
+
+html[data-theme="light"] .post-content .chroma .ln,
+html[data-theme="light"] .post-content .chroma .lnt {
+  color: #a5adcb;
+}
+
+
 html[data-theme="light"] .unified-search-input:focus {
   box-shadow: 0 0 0 3px hsla(35, 80%, 32%, 0.16);
 }
 
 html[data-theme="light"] .unified-search-type {
-  border-color: hsla(35, 80%, 32%, 0.4);
-  background: hsla(35, 80%, 32%, 0.1);
+  border-color: hsla(35, 80%, 26%, 0.4);
+  background: hsla(35, 80%, 26%, 0.1);
 }
 
 html[data-theme="light"] .post-entry:hover,

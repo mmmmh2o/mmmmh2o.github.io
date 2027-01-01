@@ -123,10 +123,10 @@ html[data-theme="light"] {
   --smoky-black: hsl(40, 30%, 97%);
   --white-1: hsl(35, 15%, 18%);
   --white-2: hsl(35, 18%, 12%);
-  --orange-yellow-crayola: hsl(35, 80%, 32%);
-  --vegas-gold: hsl(35, 80%, 27%);
+  --orange-yellow-crayola: hsl(35, 80%, 26%);
+  --vegas-gold: hsl(35, 80%, 24%);
   --light-gray: hsl(35, 10%, 26%);
-  --light-gray-70: hsl(35, 8%, 38%);
+  --light-gray-70: hsl(35, 8%, 32%);
   --bittersweet-shimmer: hsl(0, 55%, 42%);
   --bg-gradient-onyx: linear-gradient(
     to bottom right,
@@ -1709,6 +1709,24 @@ a.contact-card-value:hover { color: var(--orange-yellow-crayola); }
 
 .not-found-action--primary span { color: var(--smoky-black); opacity: 0.72; }
 
+html[data-theme="light"] .not-found-action--primary {
+  background: var(--orange-yellow-crayola);
+  border-color: var(--orange-yellow-crayola);
+  color: #fff;
+}
+
+html[data-theme="light"] .not-found-action--primary span {
+  color: #fff;
+  opacity: 1;
+}
+
+html[data-theme="light"] .not-found-action--primary:hover,
+html[data-theme="light"] .not-found-action--primary:focus-visible {
+  background: var(--vegas-gold);
+  border-color: var(--vegas-gold);
+  color: #fff;
+}
+
 .not-found-action--primary:hover,
 .not-found-action--primary:focus-visible {
   background: var(--vegas-gold);
@@ -2862,8 +2880,8 @@ html[data-theme="light"] .unified-search-input:focus {
 }
 
 html[data-theme="light"] .unified-search-type {
-  border-color: hsla(35, 80%, 32%, 0.4);
-  background: hsla(35, 80%, 32%, 0.1);
+  border-color: hsla(35, 80%, 26%, 0.4);
+  background: hsla(35, 80%, 26%, 0.1);
 }
 
 html[data-theme="light"] .unified-search-result-link:hover,
