@@ -16,6 +16,17 @@ summaryLength = 80
   home = ["HTML", "RSS", "JSON"]
   section = ["HTML", "RSS"]
 
+[related]
+  includeNewer = true
+  threshold = 20
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 60
+  [[related.indices]]
+    name = "categories"
+    weight = 30
+
 [markup]
   [markup.highlight]
     noClasses = false

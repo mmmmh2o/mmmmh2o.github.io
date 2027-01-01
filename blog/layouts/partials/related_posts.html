@@ -1,0 +1,37 @@
+{{- $isEn := eq .Lang "en" -}}
+{{- $posts := where (where .Site.RegularPages "Section" "posts") "Lang" .Lang -}}
+{{- $related := $posts.Related . -}}
+{{- $shown := slice -}}
+{{- $shownLinks := slice -}}
+{{- range first 3 $related -}}
+  {{- $shown = $shown | append . -}}
+  {{- $shownLinks = $shownLinks | append .Permalink -}}
+{{- end -}}
+{{- if lt (len $shown) 3 -}}
+  {{- range $posts.ByDate.Reverse -}}
+    {{- if and (ne .Permalink $.Permalink) (lt (len $shown) 3) -}}
+      {{- if not (in $shownLinks .Permalink) -}}
+        {{- $shown = $shown | append . -}}
+        {{- $shownLinks = $shownLinks | append .Permalink -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $shown -}}
+<section class="related-posts" aria-labelledby="related-posts-title">
+  <h2 class="related-posts-title" id="related-posts-title">{{ cond $isEn "Related notes" "相关笔记" }}</h2>
+  <ul class="related-posts-list">
+    {{- range . }}
+    <li class="related-post">
+      <a class="related-post-link" href="{{ .Permalink }}">
+        <span class="related-post-title">{{ .Title }}</span>
+        {{- with .Summary }}
+        <span class="related-post-summary">{{ . | plainify | truncate 120 }}</span>
+        {{- end }}
+        <span class="related-post-meta">{{ .Date.Format "2006-01-02" }} · {{ .ReadingTime }} {{ cond $isEn "min read" "分钟阅读" }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end -}}

@@ -614,6 +614,73 @@ body {
   text-align: right;
 }
 
+/* ---------- related posts ---------- */
+
+.related-posts {
+  margin: 28px 0 6px;
+  padding-top: 22px;
+  border-top: 1px solid var(--home-border);
+}
+
+.related-posts-title {
+  margin: 0 0 12px;
+  color: var(--home-white);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.related-posts-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related-post { list-style: none; }
+
+.related-post-link {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+  background: var(--home-card-inner);
+  color: var(--home-text);
+  text-decoration: none;
+  box-shadow: none;
+  transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease);
+}
+
+.related-post-link:hover,
+.related-post-link:focus-visible {
+  border-color: var(--home-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px hsla(0, 0%, 0%, 0.22);
+}
+
+.related-post-title {
+  color: var(--home-white);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.related-post-summary {
+  color: var(--home-text-70);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.related-post-meta {
+  color: var(--home-text-70);
+  font-family: var(--home-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 /* ---------- footer ---------- */
 
 .footer {
@@ -1170,7 +1237,9 @@ html[data-theme="light"] .paginav a:focus-visible,
 html[data-theme="light"] .terms-tags a:hover,
 html[data-theme="light"] .terms-tags a:focus-visible,
 html[data-theme="light"] .unified-search-result-link:hover,
-html[data-theme="light"] .unified-search-result-link:focus-visible {
+html[data-theme="light"] .unified-search-result-link:focus-visible,
+html[data-theme="light"] .related-post-link:hover,
+html[data-theme="light"] .related-post-link:focus-visible {
   box-shadow: 0 12px 28px hsla(35, 20%, 20%, 0.14);
 }
 
@@ -1178,7 +1247,9 @@ html[data-theme="light"] .unified-search-result-link:focus-visible {
   .site-menu .theme-toggle:hover,
   .site-menu .theme-toggle:focus-visible,
   .unified-search-result-link:hover,
-  .unified-search-result-link:focus-visible {
+  .unified-search-result-link:focus-visible,
+  .related-post-link:hover,
+  .related-post-link:focus-visible {
     transform: none !important;
   }
 }
