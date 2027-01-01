@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(await readFile(join(root, 'scripts/projects-data.json'), 'utf8'));
+let stats = { projects: {} };
+try {
+  stats = JSON.parse(await readFile(join(root, 'scripts/projects-stats.json'), 'utf8'));
+} catch {}
 
 const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;')
@@ -43,6 +47,14 @@ function renderProject(p, lang) {
   const source = sourceNote(p, lang);
   const privateBadge = p.private
     ? `<span class="project-badge">${isEn ? 'Private' : '私有'}</span>`
+    : '';
+  const st = stats.projects ? stats.projects[p.slug] : null;
+  const statsBlock = st
+    ? `<div class="project-detail-stats" data-project-stats="${esc(p.slug)}" aria-label="${isEn ? 'Repository stats' : '仓库统计'}">
+            <span class="project-stat project-stat--stars" title="GitHub Stars">★ ${esc(st.stars)}</span>
+            ${st.language ? `<span class="project-stat project-stat--lang"><span class="lang-dot" style="background:${esc(st.languageColor)}" aria-hidden="true"></span>${esc(st.language)}</span>` : ''}
+            ${st.updatedDate ? `<span class="project-stat project-stat--updated">${isEn ? 'Updated' : '更新于'} ${esc(st.updatedDate)}</span>` : ''}
+          </div>`
     : '';
   const actions = [];
   if (p.repoUrl) {
@@ -160,6 +172,7 @@ function renderProject(p, lang) {
         <div class="project-detail-intro">
           <p class="project-detail-category">${esc(category)} · ${esc(tagline)}</p>
           <h1 class="project-detail-title">${esc(title)} ${privateBadge}</h1>
+          ${statsBlock}
           <p class="project-detail-summary">${esc(summary)}</p>
           <div class="project-detail-actions">
             ${actions.join('\n            ')}

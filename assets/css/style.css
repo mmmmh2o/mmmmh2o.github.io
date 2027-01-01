@@ -2289,6 +2289,42 @@ main.main .contact-card-link:hover {
   #PROJECT DETAIL PAGES
 \*-----------------------------------*/
 
+.project-stats,
+.project-detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: var(--light-gray-70);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.project-stats { margin-top: 10px; }
+
+.project-detail-stats {
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+.project-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.project-stat--stars { color: var(--orange-yellow-crayola); }
+
+.lang-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 1px hsla(0, 0%, 100%, 0.12);
+}
+
 .project-detail { display: block; }
 
 .project-breadcrumb {
