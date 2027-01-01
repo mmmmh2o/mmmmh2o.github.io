@@ -171,11 +171,13 @@ const activatePage = function (target) {
 // add event to all nav link
 for (let i = 0; i < navigationLinks.length; i++) {
 
-  navigationLinks[i].addEventListener("click", function () {
+  navigationLinks[i].addEventListener("click", function (event) {
 
+    event.preventDefault();
     const target = this.dataset.target;
     activatePage(target);
     setSidebarOpen(false);
+    if (history.replaceState) history.replaceState(null, "", "#" + target);
     window.scrollTo(0, 0);
 
   });
@@ -183,11 +185,21 @@ for (let i = 0; i < navigationLinks.length; i++) {
 }
 
 // open a tab directly via URL hash, e.g. /#portfolio
-const initialPage = window.location.hash.slice(1);
+const openFromHash = function () {
+  const page = window.location.hash.slice(1);
+  if (pages.length && document.querySelector(`[data-page="${page}"]`)) activatePage(page);
+};
 
-for (let i = 0; i < pages.length; i++) {
-  if (pages[i].dataset.page === initialPage) {
-    activatePage(initialPage);
-    break;
-  }
+openFromHash();
+window.addEventListener("hashchange", openFromHash);
+
+const topLink = document.getElementById("top-link");
+if (topLink) {
+  const toggleTopLink = function () {
+    const show = window.scrollY > 800;
+    topLink.style.visibility = show ? "visible" : "hidden";
+    topLink.style.opacity = show ? "1" : "0";
+  };
+  window.addEventListener("scroll", toggleTopLink, { passive: true });
+  toggleTopLink();
 }
