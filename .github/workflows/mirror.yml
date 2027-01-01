@@ -1,0 +1,58 @@
+name: Deploy mirror
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.134.3"
+          extended: true
+
+      - name: Build mirror site
+        run: |
+          set -euo pipefail
+          MIRROR="$RUNNER_TEMP/mirror"
+          mkdir -p "$MIRROR"
+          hugo --source blog --destination "$MIRROR/notes" --config hugo.toml,hugo.mirror.toml --minify
+          cp index.html "$MIRROR/index.html"
+          cp -r en "$MIRROR/en"
+          cp -r assets "$MIRROR/assets"
+
+      - name: Configure SSH
+        env:
+          MIRROR_SSH_KEY: ${{ secrets.MIRROR_SSH_KEY }}
+          MIRROR_HOST: ${{ secrets.MIRROR_HOST }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$MIRROR_SSH_KEY" > ~/.ssh/mirror_key
+          chmod 600 ~/.ssh/mirror_key
+          ssh-keyscan -H "$MIRROR_HOST" >> ~/.ssh/known_hosts
+
+      - name: Deploy mirror to Aliyun
+        env:
+          MIRROR_HOST: ${{ secrets.MIRROR_HOST }}
+          MIRROR_USER: ${{ secrets.MIRROR_USER }}
+        run: |
+          set -euo pipefail
+          rsync -az --delete --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/mirror_key -o BatchMode=yes" \
+            "$RUNNER_TEMP/mirror/" "$MIRROR_USER@$MIRROR_HOST:/var/www/home/me/"
+          echo "Mirror deployed to https://hhomm.online/me/"
