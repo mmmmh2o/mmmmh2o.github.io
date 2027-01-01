@@ -16,6 +16,7 @@
 - [x] 项目卡片升级（11 个公开项目显示 GitHub Stars、主要语言色点与最后更新时间；`scripts/sync-project-stats.mjs` + `project-stats.yml` 每日 02:00 Asia/Shanghai 自动抓取并更新主页卡片与 26 个项目详情页，私有项目不显示统计）
 - [x] 深浅主题切换（默认跟随系统 `prefers-color-scheme`，头部太阳/月亮按钮手动切换并记住选择；暖白浅色主题保留金色强调，内联早期脚本避免闪白/闪黑；主页/英文/404/26 个项目详情页与博客全站统一；修复项目详情页被 `main.main > article` 规则隐藏的优先级问题）
 - [x] 全站搜索升级（主页中英文新增搜索框，博客 `/notes/search/` 与 `/notes/en/search/` 同步升级；使用开源 Fuse.js v7 模糊搜索 + 精确子串匹配，一次同时搜索 26 个项目详情页与中英文笔记，结果带项目/笔记类型标签、摘要与项目技术栈信息；支持 `?q=` 预填、Enter 打开第一条结果、清空与无结果状态；Fuse 仅在首次聚焦/输入时懒加载，不增加首屏成本）
+- [x] 博客补全剩余公开项目笔记（新增 agent-king、sonorelay、game-bill-windows、game-bill-android、multi-user-browser 共 5 个项目 × 中英文 10 篇，全部仅依据公开仓库 README 整理并附仓库链接；中英文各 11 篇；bead-gallery / fakerclaw-clone 无 README 按规则跳过；主页最新笔记、归档、标签、搜索与镜像随 Hugo 构建自动更新）
 - [x] 博客文章页 TOC 与上一篇/下一篇（PaperMod 自带目录展开显示，上下篇导航可用；相关文章 PaperMod v8 无内置支持）
 - [x] 全站链接体检自动化（`scripts/link-audit.mjs` + `.github/workflows/link-audit.yml`：push main 与每日 04:00 Asia/Shanghai 检查，失败标红、输出摘要并上传报告）
 - [x] 主页与博客统一外壳（主页移除左侧 sidebar，改用与博客相同的顶部头部卡片 + 主卡片 + 页脚：同一头像/名字/身份标签、同一组「关于/项目/笔记/搜索/归档/标签/联系 + EN/中文」导航与金色下划线高亮；404 同步统一；中英文全页面 390–1440 无溢出、0 报错、外壳计算样式与博客一致）
