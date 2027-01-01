@@ -1,0 +1,103 @@
+baseURL = "https://mmmmh2o.github.io/notes/"
+title = "mmmmh2o 的笔记"
+theme = "PaperMod"
+defaultContentLanguage = "zh"
+defaultContentLanguageInSubdir = false
+hasCJKLanguage = true
+timeZone = "Asia/Shanghai"
+enableRobotsTXT = true
+enableEmoji = true
+summaryLength = 80
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[params]
+  defaultTheme = "dark"
+  disableThemeToggle = true
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = false
+  ShowCodeCopyButtons = true
+  ShowWordCount = false
+  ShowToc = false
+  hideFooter = false
+  displayFullLangName = true
+
+  [params.footer]
+    hideCopyright = false
+
+  [params.assets]
+    favicon = "favicon.svg"
+    favicon16x16 = "favicon.svg"
+    favicon32x32 = "favicon.svg"
+    apple_touch_icon = "apple-touch-icon.png"
+    safari_pinned_tab = "favicon.svg"
+    theme_color = "#0f0f0f"
+    msapplication_TileColor = "#0f0f0f"
+
+[languages]
+  [languages.zh]
+    languageCode = "zh-CN"
+    languageName = "中文"
+    contentDir = "content/zh"
+    weight = 1
+    title = "mmmmh2o 的笔记"
+
+    [languages.zh.params]
+      description = "整理自公开仓库 README 的笔记，记录工具与项目的实现细节。"
+      author = "吴锦浩"
+      homeInfoParams = { Title = "笔记", Content = "这里整理我做过的工具与项目，内容来自公开仓库的真实 README。主页在 mmmmh2o.github.io。" }
+
+    [[languages.zh.menu.main]]
+      name = "主页"
+      url = "https://mmmmh2o.github.io/"
+      weight = 1
+
+    [[languages.zh.menu.main]]
+      name = "项目"
+      url = "https://mmmmh2o.github.io/#portfolio"
+      weight = 2
+
+    [[languages.zh.menu.main]]
+      name = "联系"
+      url = "https://mmmmh2o.github.io/#contact"
+      weight = 3
+
+  [languages.en]
+    languageCode = "en"
+    languageName = "English"
+    contentDir = "content/en"
+    weight = 2
+    title = "mmmmh2o Notes"
+
+    [languages.en.params]
+      description = "Notes on tools and projects, based on the real READMEs of public repositories."
+      author = "Jinhao Wu"
+      homeInfoParams = { Title = "Notes", Content = "Notes on the tools and projects I build, based on the real READMEs of public repositories. Homepage: mmmmh2o.github.io/en/." }
+
+    [[languages.en.menu.main]]
+      name = "Home"
+      url = "https://mmmmh2o.github.io/en/"
+      weight = 1
+
+    [[languages.en.menu.main]]
+      name = "Projects"
+      url = "https://mmmmh2o.github.io/en/#portfolio"
+      weight = 2
+
+    [[languages.en.menu.main]]
+      name = "Contact"
+      url = "https://mmmmh2o.github.io/en/#contact"
+      weight = 3

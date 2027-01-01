@@ -1,0 +1,90 @@
+:root,
+.dark {
+  --theme: hsl(0, 0%, 7%);
+  --entry: hsl(240, 2%, 12%);
+  --primary: hsl(0, 0%, 98%);
+  --secondary: hsl(0, 0%, 84%);
+  --tertiary: hsl(0, 0%, 22%);
+  --content: hsl(0, 0%, 84%);
+  --code-bg: hsl(240, 2%, 16%);
+  --code-block-bg: hsl(240, 2%, 16%);
+  --border: hsl(0, 0%, 22%);
+  --radius: 14px;
+  --main-width: 760px;
+  --gap: 24px;
+  --content-gap: 20px;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid hsl(45, 100%, 72%);
+  outline-offset: 3px;
+}
+
+.logo a {
+  font-weight: 600;
+}
+
+.logo a:hover,
+#menu a:hover,
+#menu a.active {
+  color: hsl(45, 100%, 72%);
+}
+
+.post-entry {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.post-entry:hover {
+  transform: translateY(-2px);
+  border-color: hsl(45, 100%, 72%);
+}
+
+.post-entry:hover .entry-header h2 {
+  color: hsl(45, 100%, 72%);
+}
+
+.post-content a {
+  color: hsl(45, 100%, 72%);
+  box-shadow: 0 1px 0 hsl(45, 100%, 72%);
+}
+
+.post-content a:hover {
+  color: hsl(45, 54%, 58%);
+}
+
+.post-content code {
+  border-radius: 6px;
+}
+
+.post-title {
+  line-height: 1.35;
+}
+
+.footer {
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.footer a {
+  color: var(--secondary);
+  box-shadow: 0 1px 0 var(--secondary);
+}
+
+.footer a:hover {
+  color: hsl(45, 100%, 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,49 @@
+name: Build blog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "blog/**"
+      - ".github/workflows/blog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.134.3"
+          extended: true
+
+      - name: Build blog
+        run: |
+          hugo --source blog --destination "$RUNNER_TEMP/blog-public" --minify --baseURL "https://mmmmh2o.github.io/notes/"
+
+      - name: Publish built blog to notes/
+        run: |
+          rm -rf notes
+          cp -r "$RUNNER_TEMP/blog-public" notes
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A notes
+          if git diff --cached --quiet; then
+            echo "No changes in notes/; skipping commit."
+          else
+            git commit -m "chore: rebuild blog notes from blog/"
+            git push origin HEAD:main
+          fi
