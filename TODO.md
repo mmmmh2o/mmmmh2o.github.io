@@ -9,6 +9,7 @@
 - [x] 英文版或中英切换（/en/ 独立英文页，导航栏 EN / 中文互跳，hreflang 已配置）
 - [x] 移动端与无障碍复查（跳过导航链接、aria-current/aria-pressed/筛选结果播报、筛选项 aria-label、减少动效适配；390/768/1024/1280/1440 无横向溢出）
 - [x] 性能优化（图片 decoding=async、头像补 height 与 fetchpriority=high；本地实测首屏传输约 69 KB、CLS 0、LCP < 150 ms，资源已很轻，未做无收益的压缩）
+- [x] 主页「最新笔记 / Latest Notes」区块（构建时从 Hugo 内容取最新 3 篇中英文对应文章，静态注入作品集下方，链接到文章与全部笔记；GitHub Actions 构建时自动同步）
 - [x] 主页与博客视觉统一（博客覆盖 PaperMod header + custom.css：统一暗色/金色变量、头像品牌、关于/项目/笔记/联系 + EN/中文导航、页脚、20px 卡片圆角与 950/900 宽度，中英文 390–1440 回归通过）
 - [x] 博客 GitHub Actions 自动构建（push blog/** 或 workflow 时，用 peaceiris/actions-hugo@v3 + Hugo 0.134.3 extended 构建，自动提交 notes/ 并触发 Pages）
 - [x] 笔记 / 博客栏目（改用开源 Hugo + PaperMod 重做，独立博客在 /notes/ 与 /notes/en/，主页导航直达；6 篇中英文各 6 篇，均整理自公开仓库真实 README：ax1800pro-build、ai-cockpit、multi-user-browser-v2、CarDesktop、mimo-bot、one_by_one，保留 PaperMod MIT 许可）

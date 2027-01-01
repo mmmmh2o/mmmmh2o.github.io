@@ -8,6 +8,7 @@
 - `content/zh/posts/`、`content/en/posts/`：中英文文章（同名文件互为翻译）
 - `assets/css/extended/custom.css`：与主页统一的暗色 + 金色样式
 - `static/`：favicon、apple-touch-icon 与主题许可证文本
+- `scripts/sync-latest-notes.mjs`：构建时把最新 3 篇中英文对应文章同步到主页 `index.html` / `en/index.html` 的「最新笔记」区块
 - `layouts/partials/header.html`：覆盖 PaperMod 头部，使用与主页一致的头像/名字/身份标签与「关于 / 项目 / 笔记 / 联系 + EN/中文」导航
 - `themes/PaperMod/`：主题源码
 
