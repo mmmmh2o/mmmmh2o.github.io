@@ -37,6 +37,9 @@
       "image" (dict "@type" "ImageObject" "url" (printf "%sassets/images/avatar.png" $root))
     -}}
     {{- $imageURL := printf "%sassets/images/og-cover.jpg" $root -}}
+    {{- if and .IsPage (eq .Section "posts") -}}
+      {{- $imageURL = printf "%scovers/%s/%s.png" (string site.BaseURL) .Lang .File.ContentBaseName -}}
+    {{- end -}}
     {{- with .Params.images -}}
       {{- $first := index . 0 -}}
       {{- if $first -}}

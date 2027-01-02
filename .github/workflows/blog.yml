@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "blog/**"
+      - "scripts/generate-og-covers.mjs"
       - ".github/workflows/blog.yml"
   workflow_dispatch:
 
@@ -24,11 +25,27 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: "0.134.3"
           extended: true
+
+      - name: Install OG cover generator dependencies
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+
+      - name: Generate OG covers
+        run: node scripts/generate-og-covers.mjs
 
       - name: Build blog
         run: |
@@ -43,7 +60,7 @@ jobs:
           cp -r "$RUNNER_TEMP/blog-public" notes
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A notes index.html en/index.html
+          git add -A notes index.html en/index.html blog/static/covers
           if git diff --cached --quiet; then
             echo "No changes in notes/; skipping commit."
           else
