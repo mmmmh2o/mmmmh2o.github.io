@@ -37,6 +37,7 @@
   <script src="/assets/js/theme.js" defer></script>
   <script src="/assets/js/nav-prefetch.js" defer></script>
   <script src="/assets/js/pwa.js" defer></script>
+  <script src="/assets/js/unified-search.js" defer></script>
 </head>
 
 <body class="home-page not-found-page" id="top">
@@ -97,6 +98,45 @@
         <a class="not-found-action" href="/notes/">笔记 <span lang="en">Notes</span></a>
         <a class="not-found-action" href="/#contact">联系 <span lang="en">Contact</span></a>
       </nav>
+
+      <section class="not-found-search home-search" aria-labelledby="not-found-search-title">
+        <div class="home-search-head">
+          <h2 class="home-search-title" id="not-found-search-title">搜索项目与笔记</h2>
+          <span class="home-search-hint" lang="en">Search projects &amp; notes</span>
+        </div>
+        <div class="unified-search" data-unified-search>
+          <div class="unified-search-box">
+            <svg class="unified-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="notFoundSearchInput" class="unified-search-input" type="search" placeholder="输入关键词，搜索项目或笔记…" aria-label="搜索项目与笔记" aria-controls="notFoundSearchResults" autocomplete="off" maxlength="64">
+          </div>
+          <p class="unified-search-hint">支持标题、摘要与正文，结果同时包含项目与笔记。</p>
+          <p class="unified-search-status" role="status" aria-live="polite"></p>
+          <ul id="notFoundSearchResults" class="unified-search-results" aria-label="搜索结果"></ul>
+        </div>
+      </section>
+
+      <section class="not-found-recommended" aria-labelledby="not-found-recommended-title">
+        <h2 class="not-found-recommended-title" id="not-found-recommended-title">推荐看看 <span lang="en">Recommended</span></h2>
+        <div class="not-found-recommended-grid">
+          <div class="not-found-rec-group">
+            <h3 class="not-found-rec-heading">项目 <span lang="en">Projects</span></h3>
+            <ul class="not-found-rec-list">
+              <li><a class="not-found-rec-link" href="/projects/CarDesktop/"><span class="not-found-rec-name">CarDesktop</span><span class="not-found-rec-desc">安卓车机 / 平板桌面 Launcher</span></a></li>
+              <li><a class="not-found-rec-link" href="/projects/ai-cockpit/"><span class="not-found-rec-name">ai-cockpit</span><span class="not-found-rec-desc">多平台网页 AI 协同指挥台</span></a></li>
+              <li><a class="not-found-rec-link" href="/projects/mimo-bot/"><span class="not-found-rec-name">mimo-bot</span><span class="not-found-rec-desc">网页特化的 AI 自动化工具</span></a></li>
+            </ul>
+          </div>
+          <div class="not-found-rec-group">
+            <h3 class="not-found-rec-heading">笔记 <span lang="en">Notes</span></h3>
+            <ul class="not-found-rec-list">
+              <li><a class="not-found-rec-link" href="/notes/posts/ai-cockpit/"><span class="not-found-rec-name">AI Cockpit：多个 AI 网页实例协同工作</span><span class="not-found-rec-desc">Camoufox · 多账号 · 四种工作流</span></a></li>
+              <li><a class="not-found-rec-link" href="/notes/posts/ax1800pro-openwrt/"><span class="not-found-rec-name">AX1800 Pro 自编译 OpenWrt</span><span class="not-found-rec-desc">云端构建与三个坑</span></a></li>
+              <li><a class="not-found-rec-link" href="/notes/posts/multi-user-browser-v2/"><span class="not-found-rec-name">Multi-User Browser v2</span><span class="not-found-rec-desc">从 webview 迁到 BrowserView</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="not-found-quick-links">更多入口：<a href="/notes/search/">搜索页</a> · <a href="/notes/archives/">归档</a> · <a href="/notes/tags/">标签</a> · <a href="/notes/en/search/">English search</a> · <a href="/en/">English homepage</a></p>
+      </section>
 
       <p class="not-found-more">
         也可以看看 <a href="/notes/en/">英文笔记</a>，或前往 <a href="https://github.com/mmmmh2o" target="_blank" rel="noopener noreferrer">GitHub</a>。
