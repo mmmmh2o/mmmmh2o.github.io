@@ -1503,3 +1503,197 @@ html[data-theme="light"] .related-post-link:focus-visible {
     transform: none !important;
   }
 }
+
+/* ---------- reading experience: copy button, lightbox, toc scrollspy ---------- */
+
+.post-content pre {
+  position: relative;
+}
+
+.post-content div.highlight .copy-code,
+.post-content pre .copy-code {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid hsla(0, 0%, 100%, 0.28);
+  border-radius: 9px;
+  background: hsla(0, 0%, 0%, 0.66);
+  color: #fff;
+  font-family: var(--home-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  user-select: none;
+  opacity: 0.88;
+  transition: opacity var(--motion-fast) var(--motion-ease), background var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+
+.post-content div.highlight .copy-code:hover,
+.post-content div.highlight .copy-code:focus-visible,
+.post-content pre .copy-code:hover,
+.post-content pre .copy-code:focus-visible {
+  display: inline-flex !important;
+  background: hsla(0, 0%, 0%, 0.86);
+  border-color: var(--home-gold);
+  color: #fff;
+  opacity: 1;
+}
+
+.post-content div.highlight .copy-code:focus-visible,
+.post-content pre .copy-code:focus-visible {
+  outline: 2px solid var(--home-gold);
+  outline-offset: 2px;
+}
+
+.post-content div.highlight:has(.copy-code) pre {
+  padding-right: 5.5rem;
+}
+
+.post-content img.zoomable-image {
+  cursor: zoom-in;
+  transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
+}
+
+.post-content img.zoomable-image:hover {
+  box-shadow: 0 10px 28px hsla(0, 0%, 0%, 0.28);
+}
+
+.post-content img.zoomable-image:focus-visible {
+  outline: 2px solid var(--home-gold);
+  outline-offset: 3px;
+}
+
+html.lightbox-open,
+html.lightbox-open body {
+  overflow: hidden;
+}
+
+dialog.image-lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 1280px);
+  max-width: 92vw;
+  max-height: 90vh;
+  height: fit-content;
+  padding: 0;
+  border: 1px solid hsla(45, 100%, 72%, 0.35);
+  border-radius: 16px;
+  background: #0f0f0f;
+  color: #fff;
+  box-shadow: 0 24px 80px hsla(0, 0%, 0%, 0.6);
+  overflow: hidden;
+}
+
+dialog.image-lightbox::backdrop {
+  background: hsla(0, 0%, 0%, 0.84);
+  backdrop-filter: blur(4px);
+}
+
+.image-lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 90vh;
+  margin: 0;
+}
+
+.image-lightbox-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(90vh - 4rem);
+  margin: 0 auto;
+  object-fit: contain;
+  background: #000;
+}
+
+.image-lightbox-caption {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 64px 12px 16px;
+  border-top: 1px solid hsla(0, 0%, 100%, 0.14);
+  color: hsla(0, 0%, 100%, 0.88);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.image-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid hsla(0, 0%, 100%, 0.32);
+  border-radius: 999px;
+  background: hsla(0, 0%, 0%, 0.68);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+
+.image-lightbox-close:hover,
+.image-lightbox-close:focus-visible {
+  background: hsla(0, 0%, 0%, 0.9);
+  border-color: var(--home-gold);
+}
+
+.image-lightbox-close:focus-visible {
+  outline: 2px solid var(--home-gold);
+  outline-offset: 2px;
+}
+
+.toc a.is-active,
+.toc a[aria-current="location"] {
+  color: var(--home-gold);
+  font-weight: 500;
+  background: hsla(45, 100%, 72%, 0.12);
+  border-radius: 6px;
+  box-shadow: inset 2px 0 0 var(--home-gold);
+  padding-left: 8px;
+  margin-left: -8px;
+}
+
+html[data-theme="light"] .toc a.is-active,
+html[data-theme="light"] .toc a[aria-current="location"] {
+  background: hsla(35, 80%, 26%, 0.1);
+}
+
+@media (pointer: coarse) {
+  .post-content div.highlight .copy-code,
+  .post-content pre .copy-code {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-code,
+  .toc a,
+  .image-lightbox-close,
+  .post-content img.zoomable-image {
+    transition: none !important;
+  }
+
+  .post-content img.zoomable-image:hover {
+    transform: none !important;
+  }
+}

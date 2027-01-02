@@ -1,0 +1,3 @@
+{{- if and .IsPage (eq .Section "posts") -}}
+<script src="{{ "js/reading.js" | relURL }}" defer></script>
+{{- end -}}
