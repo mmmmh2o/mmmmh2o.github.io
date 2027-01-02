@@ -103,6 +103,7 @@ const REQUIRED_WORKFLOWS = [
   { name: 'Lighthouse CI', maxAgeHours: 240 },
   { name: 'Update homepage Now section', maxAgeHours: 48 },
   { name: 'Update project stats', maxAgeHours: 48 },
+  { name: 'Scan project metadata', maxAgeHours: 48 },
   { name: 'pages-build-deployment', maxAgeHours: null },
 ];
 
