@@ -2,6 +2,7 @@
 title = "Multi-User Browser v2：从 webview 迁到 BrowserView"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "multi-user-browser-v2"
 summary = "基于 Electron BrowserView 重写的多用户并发桌面浏览器，以及 v1 到 v2 在渲染、销毁、新窗口拦截和容器隔离上的变化。"
 tags = ["Electron", "BrowserView"]
 categories = ["桌面端"]

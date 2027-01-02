@@ -2,6 +2,7 @@
 title = "Multi-User Browser：Electron 多用户并发桌面浏览器"
 date = 2027-01-02T00:00:00+08:00
 draft = false
+project = "multi-user-browser-v2"
 summary = "基于 Electron 的多用户并发桌面浏览器：独立会话隔离、书签/历史/文件/下载/脚本管理，aria2 下载、UserScript 注入与路径安全校验。"
 tags = ["Electron", "React", "aria2", "UserScript"]
 categories = ["桌面端"]

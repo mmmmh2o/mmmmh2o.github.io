@@ -2,6 +2,7 @@
 title = "AX1800 Pro 自编译 OpenWrt：云端构建与三个坑"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "ax1800pro-build"
 summary = "京东云 AX1800 Pro 的两套 OpenWrt 云端构建预置，以及 kconfig 静默丢符号、第三方包重名、管道吞退出码三个坑。"
 tags = ["OpenWrt", "GitHub Actions"]
 categories = ["OpenWrt"]

@@ -2,6 +2,7 @@
 title = "one_by_one: putting 24 everyday tools into one Flutter app"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "one_by_one"
 summary = "A multi-tool collection built with Flutter + Riverpod + GoRouter: 24 first-version tools, a modular layout, PowerShell verification scripts, and GitHub Actions builds."
 tags = ["Flutter", "Riverpod", "GoRouter"]
 categories = ["Mobile"]

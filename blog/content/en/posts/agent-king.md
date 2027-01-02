@@ -2,6 +2,7 @@
 title = "Agent King: launching parallel agents from a single sentence"
 date = 2027-01-02T00:00:00+08:00
 draft = false
+project = "agent-king"
 summary = "A fully automated AI development scheduler: split an idea into tasks, run parallel agents in tmux sessions, and monitor them through a live WebSocket dashboard with alerts."
 tags = ["AI", "TypeScript", "Multi-Agent", "tmux"]
 categories = ["AI Automation"]

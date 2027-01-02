@@ -287,6 +287,7 @@ async function writeNote(project, lang, dateString) {
     `title = ${tomlString(title)}`,
     `date = ${tomlString(dateString)}`,
     'draft = false',
+    `project = ${tomlString(project.slug)}`,
     `summary = ${tomlString(summary)}`,
     `tags = [${project.tags.map((tag) => tomlString(tag)).join(', ')}]`,
     `categories = [${tomlString(project.categoryLabel[lang])}]`,

@@ -28,6 +28,15 @@
     </div>
     {{- end }}
   </header>
+  {{- with .Params.project -}}
+  {{- $root := replaceRE "/notes/?$" "/" (string site.BaseURL) -}}
+  {{- $isEn := eq $.Lang "en" -}}
+  {{- $projectHref := printf "%s%sprojects/%s/" $root (cond $isEn "en/" "") . -}}
+  <div class="post-project">
+    <span class="post-project-label">{{ cond $isEn "Project" "对应项目" }}</span>
+    <a class="post-project-link" href="{{ $projectHref }}" aria-label="{{ cond $isEn "View project details" "查看项目详情" }}: {{ . }}">{{ . }} <span aria-hidden="true">→</span></a>
+  </div>
+  {{- end -}}
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
   {{- if (.Param "ShowToc") }}

@@ -2,6 +2,7 @@
 title = "Agent King：一句话启动多 Agent 并行开发"
 date = 2027-01-02T00:00:00+08:00
 draft = false
+project = "agent-king"
 summary = "全自动 AI 开发调度平台：一句话拆解任务，Scheduler 调度 tmux Worker 并行开发，带 Monitor 异常告警与 WebSocket 实时面板。"
 tags = ["AI", "TypeScript", "Multi-Agent", "tmux"]
 categories = ["AI 自动化"]

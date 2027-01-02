@@ -2,6 +2,7 @@
 title = "Game Bill Android: running a Python server inside the phone"
 date = 2027-01-02T00:00:00+08:00
 draft = false
+project = "game-bill-windows"
 summary = "An Android app that runs a starlette + uvicorn server through Chaquopy and loads the UI in a WebView; the database lives in app-private storage and computers on the same Wi-Fi can connect."
 tags = ["Android", "Chaquopy", "Python", "WebView"]
 categories = ["Mobile"]

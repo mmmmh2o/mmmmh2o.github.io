@@ -2,6 +2,7 @@
 title = "Game Bill Windows: a single-exe local profit and loss tracker"
 date = 2027-01-02T00:00:00+08:00
 draft = false
+project = "game-bill-windows"
 summary = "A single-exe game profit and loss tracker with an embedded web server and UI: FastAPI + SQLite + native frontend, with an adjusted-bookkeeping mode, CSV export, and a portable database."
 tags = ["Python", "FastAPI", "SQLite", "PyInstaller"]
 categories = ["Utilities"]

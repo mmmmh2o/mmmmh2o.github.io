@@ -2,6 +2,7 @@
 title = "游戏盈亏记录 Windows 单文件版：双击即用的本地记账工具"
 date = 2027-01-02T00:00:00+08:00
 draft = false
+project = "game-bill-windows"
 summary = "把 Web 服务与界面打包进一个 exe 的游戏盈亏记录工具：FastAPI + SQLite + 原生前端，支持假账模式、CSV 导出与便携数据库。"
 tags = ["Python", "FastAPI", "SQLite", "PyInstaller"]
 categories = ["小工具"]

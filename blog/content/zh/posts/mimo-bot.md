@@ -2,6 +2,7 @@
 title = "MiMo Bot：用可视化流程编排 AI 网页操作"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "mimo-bot"
 summary = "基于 Electron + Playwright 的网页 AI 自动化工具：可视化流程、变量与管道过滤器、网页抓取、人工接管、定时运行与插件系统。"
 tags = ["Electron", "Playwright", "Vue 3"]
 categories = ["AI 自动化"]

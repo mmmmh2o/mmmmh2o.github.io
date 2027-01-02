@@ -2,6 +2,7 @@
 title = "Self-building OpenWrt for the AX1800 Pro: cloud builds and three pitfalls"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "ax1800pro-build"
 summary = "Two OpenWrt cloud-build presets for the JD Cloud AX1800 Pro, plus three pitfalls: silently dropped kconfig symbols, duplicate packages, and piped exit codes."
 tags = ["OpenWrt", "GitHub Actions"]
 categories = ["OpenWrt"]

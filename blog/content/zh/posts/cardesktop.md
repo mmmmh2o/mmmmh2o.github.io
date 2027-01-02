@@ -2,6 +2,7 @@
 title = "CarDesktop：用 Kotlin + Jetpack Compose 写一个通用车机桌面"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "CarDesktop"
 summary = "通用 Android 车机 / 平板 Launcher 的功能清单、模块结构、技术栈，以及面向驾驶安全的大触摸目标和深色配色规范。"
 tags = ["Android", "Kotlin", "Jetpack Compose", "Launcher"]
 categories = ["移动端"]

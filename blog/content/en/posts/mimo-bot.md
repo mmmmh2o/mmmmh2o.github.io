@@ -2,6 +2,7 @@
 title = "MiMo Bot: orchestrating web AI actions with visual workflows"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "mimo-bot"
 summary = "An Electron + Playwright desktop tool for automating web AI: visual flows, variables and pipe filters, scraping, human takeover, scheduled runs, and plugins."
 tags = ["Electron", "Playwright", "Vue 3"]
 categories = ["AI Automation"]

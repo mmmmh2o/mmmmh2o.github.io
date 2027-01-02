@@ -2,6 +2,7 @@
 title = "Sonorelay: bidirectional audio streaming over the local network"
 date = 2027-01-02T00:00:00+08:00
 draft = false
+project = "sonorelay"
 summary = "A LAN audio streaming app forked from SonoBus, with an iOS-style mobile UI rewritten in Flutter, bidirectional audio between devices, automatic LAN discovery, and a web control panel."
 tags = ["Flutter", "SonoBus", "Audio"]
 categories = ["Mobile"]

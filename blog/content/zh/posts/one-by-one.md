@@ -2,6 +2,7 @@
 title = "one_by_one：用 Flutter 把 24 个日常小工具装进一个应用"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "one_by_one"
 summary = "基于 Flutter + Riverpod + GoRouter 的多工具集合应用：24 个首版工具、模块化目录结构、PowerShell 校验脚本与 GitHub Actions 构建。"
 tags = ["Flutter", "Riverpod", "GoRouter"]
 categories = ["移动端"]

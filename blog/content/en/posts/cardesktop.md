@@ -2,6 +2,7 @@
 title = "CarDesktop: a universal car launcher built with Kotlin and Jetpack Compose"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "CarDesktop"
 summary = "Features, module layout, and tech stack of a universal Android car / tablet launcher, plus its driver-safety design rules for large touch targets and dark colors."
 tags = ["Android", "Kotlin", "Jetpack Compose", "Launcher"]
 categories = ["Mobile"]

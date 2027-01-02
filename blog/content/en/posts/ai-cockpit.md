@@ -2,6 +2,7 @@
 title = "AI Cockpit: orchestrating multiple web AI instances without API calls"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "ai-cockpit"
 summary = "A multi-account web AI orchestration cockpit built on Camoufox: isolated profiles, a live browser wall, four workflow modes, and hot-reloaded adapters."
 tags = ["AI", "Camoufox", "FastAPI"]
 categories = ["AI Automation"]

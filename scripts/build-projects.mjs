@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,6 +14,51 @@ const esc = (s) => String(s ?? '')
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
+
+function parseFrontMatter(text) {
+  const match = text.match(/^\+\+\+\r?\n([\s\S]*?)\r?\n\+\+\+/);
+  if (!match) return {};
+  const data = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const m = line.match(/^([A-Za-z0-9_]+)\s*=\s*(.+)$/);
+    if (!m) continue;
+    const key = m[1];
+    const raw = m[2].trim();
+    if (raw.startsWith('"') && raw.endsWith('"')) {
+      try { data[key] = JSON.parse(raw); } catch { data[key] = raw.slice(1, -1); }
+    } else if (raw.startsWith('[') && raw.endsWith(']')) {
+      try { data[key] = JSON.parse(raw); } catch { data[key] = raw.slice(1, -1).split(',').map((s) => s.trim().replace(/^"|"$/g, '')); }
+    } else {
+      data[key] = raw;
+    }
+  }
+  return data;
+}
+
+async function loadNotes(lang) {
+  const dir = join(root, 'blog', 'content', lang, 'posts');
+  let files = [];
+  try { files = (await readdir(dir)).filter((f) => f.endsWith('.md')).sort(); } catch {}
+  const notes = [];
+  for (const file of files) {
+    const text = await readFile(join(dir, file), 'utf8');
+    const data = parseFrontMatter(text);
+    if (!data.project) continue;
+    notes.push({
+      slug: file.replace(/\.md$/, ''),
+      project: String(data.project),
+      title: String(data.title || file.replace(/\.md$/, '')),
+      summary: String(data.summary || ''),
+      date: String(data.date || '').slice(0, 10)
+    });
+  }
+  return notes;
+}
+
+const notesByLang = {
+  zh: await loadNotes('zh'),
+  en: await loadNotes('en')
+};
 
 function sourceNote(p, lang) {
   const isEn = lang === 'en';
@@ -82,13 +127,31 @@ function renderProject(p, lang) {
     ? `<div class="project-detail-links">${linkItems.join('')}</div>`
     : `<p>${isEn ? 'Private project; no public repository or demo is available.' : '私有项目，暂不提供公开仓库与 Demo。'}</p>`;
 
+  const relatedNotes = (notesByLang[lang] || [])
+    .filter((n) => n.project === p.slug)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  const notesBase = `${prefix}notes/${isEn ? 'en/' : ''}`;
+  const notesBlock = relatedNotes.length
+    ? `<section class="project-detail-section">
+        <h2>${isEn ? 'Related notes' : '相关笔记'}</h2>
+        <ul class="project-detail-notes">
+          ${relatedNotes.map((n) => `<li class="project-detail-note">
+            <a class="project-detail-note-link" href="${notesBase}posts/${esc(n.slug)}/">
+              <span class="project-detail-note-title">${esc(n.title)}</span>
+              ${n.summary ? `<span class="project-detail-note-summary">${esc(n.summary)}</span>` : ''}
+              ${n.date ? `<span class="project-detail-note-meta">${esc(n.date)}</span>` : ''}
+            </a>
+          </li>`).join('\n          ')}
+        </ul>
+      </section>`
+    : '';
+
   const canonical = `https://mmmmh2o.github.io/${isEn ? 'en/' : ''}projects/${p.slug}/`;
   const canonicalZh = `https://mmmmh2o.github.io/projects/${p.slug}/`;
   const canonicalEn = `https://mmmmh2o.github.io/en/projects/${p.slug}/`;
   const ogImage = `https://mmmmh2o.github.io/assets/images/projects/${p.image}`;
   const siteTitle = isEn ? 'Jinhao Wu' : '吴锦浩';
   const homeHref = prefix;
-  const notesBase = `${prefix}notes/${isEn ? 'en/' : ''}`;
   const otherLangHref = isEn
     ? `${prefix}projects/${p.slug}/`
     : `${prefix}en/projects/${p.slug}/`;
@@ -247,7 +310,7 @@ function renderProject(p, lang) {
         </ul>
       </section>
 
-      <section class="project-detail-section">
+      ${notesBlock ? `${notesBlock}\n\n      ` : ''}<section class="project-detail-section">
         <h2>${isEn ? 'Repository & Links' : '仓库与链接'}</h2>
         ${linksBlock}
       </section>

@@ -2,6 +2,7 @@
 title = "Sonorelay：局域网双向音频流转"
 date = 2027-01-02T00:00:00+08:00
 draft = false
+project = "sonorelay"
 summary = "基于 SonoBus 二次开发的局域网音频流转软件：Flutter 重写 iOS 风格手机端 UI，支持设备间双向音频、局域网自动发现与 Web 控制面板。"
 tags = ["Flutter", "SonoBus", "Audio"]
 categories = ["移动端"]

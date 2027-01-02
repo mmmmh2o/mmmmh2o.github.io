@@ -2,6 +2,7 @@
 title = "Multi-User Browser: an Electron desktop browser for concurrent users"
 date = 2027-01-02T00:00:00+08:00
 draft = false
+project = "multi-user-browser-v2"
 summary = "An Electron multi-user desktop browser with isolated sessions, bookmarks, history, file management, aria2 downloads, UserScript injection, and path-safety checks."
 tags = ["Electron", "React", "aria2", "UserScript"]
 categories = ["Desktop"]

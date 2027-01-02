@@ -2,6 +2,7 @@
 title = "AI Cockpit：不转 API，让多个 AI 网页实例协同工作"
 date = 2027-01-01T00:00:00+08:00
 draft = false
+project = "ai-cockpit"
 summary = "基于 Camoufox 的多账号网页 AI 协同指挥台：独立 Profile、可视化浏览器墙、四种工作流与适配器热加载。"
 tags = ["AI", "Camoufox", "FastAPI"]
 categories = ["AI 自动化"]

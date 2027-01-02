@@ -2685,6 +2685,57 @@ main.main > article.project-detail { display: block; }
   line-height: 1.5;
 }
 
+.project-detail-notes {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-detail-note { list-style: none; }
+
+.project-detail-note-link {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid var(--jet);
+  border-radius: 12px;
+  background: var(--onyx);
+  color: var(--light-gray);
+  text-decoration: none;
+  box-shadow: none;
+  transition: transform var(--motion-base) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease);
+}
+
+.project-detail-note-link:hover,
+.project-detail-note-link:focus-visible {
+  border-color: var(--orange-yellow-crayola);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px hsla(0, 0%, 0%, 0.22);
+}
+
+.project-detail-note-title {
+  color: var(--white-2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.project-detail-note-summary {
+  color: var(--light-gray);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.project-detail-note-meta {
+  color: var(--light-gray-70);
+  font-family: var(--fira-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .project-detail-links {
   display: flex;
   flex-wrap: wrap;
@@ -2800,6 +2851,11 @@ html[data-theme="light"] .project-detail-links a {
   border-bottom-color: hsla(35, 80%, 32%, 0.4);
 }
 
+html[data-theme="light"] .project-detail-note-link:hover,
+html[data-theme="light"] .project-detail-note-link:focus-visible {
+  box-shadow: 0 10px 22px hsla(35, 20%, 20%, 0.14);
+}
+
 html[data-theme="light"] body::-webkit-scrollbar-thumb {
   background: hsla(35, 15%, 20%, 0.18);
   box-shadow: inset 1px 1px 0 hsla(35, 15%, 20%, 0.12),
@@ -2824,7 +2880,9 @@ html[data-theme="light"] main.main .contact-card-link:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .site-menu .theme-toggle:hover,
-  .site-menu .theme-toggle:focus-visible {
+  .site-menu .theme-toggle:focus-visible,
+  .project-detail-note-link:hover,
+  .project-detail-note-link:focus-visible {
     transform: none !important;
   }
 }

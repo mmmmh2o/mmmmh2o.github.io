@@ -2,6 +2,7 @@
 title = "游戏盈亏记录 Android 版：把 Python 服务跑进手机"
 date = 2027-01-02T00:00:00+08:00
 draft = false
+project = "game-bill-windows"
 summary = "用 Chaquopy 在 Android 里运行 starlette + uvicorn 服务，WebView 加载本地界面；数据库放在 App 私有目录，同一 Wi-Fi 下电脑也能访问。"
 tags = ["Android", "Chaquopy", "Python", "WebView"]
 categories = ["移动端"]
