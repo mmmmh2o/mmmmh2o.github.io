@@ -53,14 +53,34 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "吴锦浩",
-      "alternateName": "mmmmh2o",
-      "url": "https://mmmmh2o.github.io/",
-      "image": "https://mmmmh2o.github.io/assets/images/avatar.png",
-      "jobTitle": "学生 · 工具制作者",
-      "sameAs": ["https://github.com/mmmmh2o"],
-      "knowsAbout": ["桌面应用", "AI 自动化", "移动端开发", "OpenWrt"]
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://mmmmh2o.github.io/#person",
+          "name": "吴锦浩",
+          "alternateName": ["Jinhao Wu", "mmmmh2o"],
+          "url": "https://mmmmh2o.github.io/",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://mmmmh2o.github.io/assets/images/avatar.png"
+          },
+          "description": "吴锦浩（mmmmh2o）的个人主页。学生、工具制作者，方向包括桌面应用、AI 自动化、移动端与 OpenWrt 固件。",
+          "jobTitle": "学生 · 工具制作者",
+          "sameAs": ["https://github.com/mmmmh2o"],
+          "knowsAbout": ["桌面应用", "AI 自动化", "移动端开发", "OpenWrt"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://mmmmh2o.github.io/#website",
+          "name": "吴锦浩 · mmmmh2o",
+          "alternateName": "mmmmh2o",
+          "url": "https://mmmmh2o.github.io/",
+          "description": "吴锦浩（mmmmh2o）的个人主页。学生、工具制作者，方向包括桌面应用、AI 自动化、移动端与 OpenWrt 固件。",
+          "inLanguage": "zh-CN",
+          "author": { "@id": "https://mmmmh2o.github.io/#person" },
+          "publisher": { "@id": "https://mmmmh2o.github.io/#person" }
+        }
+      ]
     }
   </script>
 

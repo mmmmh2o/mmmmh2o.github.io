@@ -53,14 +53,34 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Jinhao Wu",
-      "alternateName": ["吴锦浩", "mmmmh2o"],
-      "url": "https://mmmmh2o.github.io/en/",
-      "image": "https://mmmmh2o.github.io/assets/images/avatar.png",
-      "jobTitle": "Student · Tool Maker",
-      "sameAs": ["https://github.com/mmmmh2o"],
-      "knowsAbout": ["Desktop Applications", "AI Automation", "Mobile Development", "OpenWrt"]
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://mmmmh2o.github.io/#person",
+          "name": "Jinhao Wu",
+          "alternateName": ["吴锦浩", "mmmmh2o"],
+          "url": "https://mmmmh2o.github.io/en/",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://mmmmh2o.github.io/assets/images/avatar.png"
+          },
+          "description": "Jinhao Wu (mmmmh2o) — student and tool maker working on desktop apps, AI automation, mobile development, and OpenWrt firmware.",
+          "jobTitle": "Student · Tool Maker",
+          "sameAs": ["https://github.com/mmmmh2o"],
+          "knowsAbout": ["Desktop Applications", "AI Automation", "Mobile Development", "OpenWrt"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://mmmmh2o.github.io/#website",
+          "name": "Jinhao Wu · mmmmh2o",
+          "alternateName": "mmmmh2o",
+          "url": "https://mmmmh2o.github.io/en/",
+          "description": "Jinhao Wu (mmmmh2o) — student and tool maker working on desktop apps, AI automation, mobile development, and OpenWrt firmware.",
+          "inLanguage": "en",
+          "author": { "@id": "https://mmmmh2o.github.io/#person" },
+          "publisher": { "@id": "https://mmmmh2o.github.io/#person" }
+        }
+      ]
     }
   </script>
 
