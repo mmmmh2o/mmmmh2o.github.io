@@ -88,6 +88,7 @@ function sourceNote(p, lang) {
 function renderProject(p, lang) {
   const isEn = lang === 'en';
   const prefix = isEn ? '../../../' : '../../';
+  const homeHref = isEn ? `${prefix}en/` : prefix;
   const t = (field) => p[field][lang];
   const title = t('title');
   const category = t('categoryLabel');
@@ -114,7 +115,7 @@ function renderProject(p, lang) {
   if (p.demoUrl) {
     actions.push(`<a class="project-detail-btn" href="${esc(p.demoUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Live demo' : '在线 Demo'} ↗</a>`);
   }
-  actions.push(`<a class="project-detail-btn" href="${prefix}#portfolio">← ${isEn ? 'Back to projects' : '返回项目列表'}</a>`);
+  actions.push(`<a class="project-detail-btn" href="${homeHref}#portfolio">← ${isEn ? 'Back to projects' : '返回项目列表'}</a>`);
 
   const linkItems = [];
   if (p.repoUrl) {
@@ -151,7 +152,6 @@ function renderProject(p, lang) {
   const canonicalEn = `https://mmmmh2o.github.io/en/projects/${p.slug}/`;
   const ogImage = `https://mmmmh2o.github.io/assets/images/projects/${p.image}`;
   const siteTitle = isEn ? 'Jinhao Wu' : '吴锦浩';
-  const homeHref = prefix;
   const otherLangHref = isEn
     ? `${prefix}projects/${p.slug}/`
     : `${prefix}en/projects/${p.slug}/`;
@@ -211,6 +211,7 @@ function renderProject(p, lang) {
   <script src="${prefix}assets/js/nav-prefetch.js" defer></script>
   <script src="${prefix}assets/js/pwa.js" defer></script>
   <script src="${prefix}assets/js/script.js" defer></script>
+  <script src="${prefix}assets/js/app-router.js" defer></script>
 </head>
 
 <body class="home-page project-detail-page" id="top">
@@ -232,13 +233,13 @@ function renderProject(p, lang) {
       </a>
       <nav class="site-nav" aria-label="${isEn ? 'Main navigation' : '主导航'}">
         <ul id="menu" class="site-menu">
-          <li><a href="${prefix}#about">${isEn ? 'About' : '关于'}</a></li>
-          <li><a class="active" href="${prefix}#portfolio" aria-current="page">${isEn ? 'Projects' : '项目'}</a></li>
+          <li><a href="${homeHref}#about">${isEn ? 'About' : '关于'}</a></li>
+          <li><a class="active" href="${homeHref}#portfolio" aria-current="page">${isEn ? 'Projects' : '项目'}</a></li>
           <li><a href="${notesBase}">${isEn ? 'Notes' : '笔记'}</a></li>
           <li><a href="${notesBase}search/">${isEn ? 'Search' : '搜索'}</a></li>
           <li><a href="${notesBase}archives/">${isEn ? 'Archives' : '归档'}</a></li>
           <li><a href="${notesBase}tags/">${isEn ? 'Tags' : '标签'}</a></li>
-          <li><a href="${prefix}#contact">${isEn ? 'Contact' : '联系'}</a></li>
+          <li><a href="${homeHref}#contact">${isEn ? 'Contact' : '联系'}</a></li>
           <li>
             ${isEn
     ? `<a class="site-lang" href="${otherLangHref}" hreflang="zh-CN" lang="zh-CN" aria-label="中文 — 切换到中文">中文</a>`
@@ -258,7 +259,7 @@ function renderProject(p, lang) {
   <main class="main" id="main-content" tabindex="-1">
     <article class="project-detail">
       <nav class="project-breadcrumb" aria-label="${isEn ? 'Breadcrumb' : '面包屑'}">
-        <a href="${prefix}#portfolio">${isEn ? 'Projects' : '项目'}</a>
+        <a href="${homeHref}#portfolio">${isEn ? 'Projects' : '项目'}</a>
         <span aria-hidden="true">/</span>
         <span>${esc(title)}</span>
       </nav>

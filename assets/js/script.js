@@ -7,200 +7,204 @@
  * Modified for mmmmh2o's personal homepage.
  */
 
+(function () {
+  if (window.mmmmh2oHome) return;
 
+  var state = {
+    listeners: [],
+    initialized: false
+  };
 
-// element toggle function
-const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
-
-
-
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-const sidebarBtnText = document.querySelector("[data-sidebar-btn-text]");
-const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
-
-const setSidebarOpen = function (open) {
-
-  if (!sidebar) return;
-
-  sidebar.classList.toggle("active", open);
-
-  if (sidebarBtn) sidebarBtn.setAttribute("aria-expanded", open ? "true" : "false");
-
-  if (sidebarBtnText) {
-    sidebarBtnText.textContent = open
-      ? (isEnglish ? "Hide contact" : "收起联系方式")
-      : (isEnglish ? "Show contact" : "显示联系方式");
-    if (sidebarBtn) sidebarBtn.setAttribute("aria-label", sidebarBtnText.textContent);
+  function isEnglish() {
+    return (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
   }
 
-}
+  function on(target, type, handler, options) {
+    if (!target) return;
+    target.addEventListener(type, handler, options);
+    state.listeners.push({ target: target, type: type, handler: handler, options: options });
+  }
 
-// sidebar toggle functionality for mobile
-if (sidebarBtn) {
-  sidebarBtn.addEventListener("click", function () {
-    setSidebarOpen(!sidebar.classList.contains("active"));
-  });
-}
+  function removeListeners() {
+    for (var i = 0; i < state.listeners.length; i++) {
+      var item = state.listeners[i];
+      item.target.removeEventListener(item.type, item.handler, item.options);
+    }
+    state.listeners = [];
+  }
 
+  function initSidebar() {
+    var sidebar = document.querySelector("[data-sidebar]");
+    var sidebarBtn = document.querySelector("[data-sidebar-btn]");
+    var sidebarBtnText = document.querySelector("[data-sidebar-btn-text]");
+    if (!sidebar) return;
 
-
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-const filterStatus = document.querySelector("[data-filter-status]");
-
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
+    function setSidebarOpen(open) {
+      sidebar.classList.toggle("active", open);
+      if (sidebarBtn) sidebarBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (sidebarBtnText) {
+        sidebarBtnText.textContent = open
+          ? (isEnglish() ? "Hide contact" : "收起联系方式")
+          : (isEnglish() ? "Show contact" : "显示联系方式");
+        if (sidebarBtn) sidebarBtn.setAttribute("aria-label", sidebarBtnText.textContent);
+      }
     }
 
+    if (sidebarBtn) {
+      on(sidebarBtn, "click", function () {
+        setSidebarOpen(!sidebar.classList.contains("active"));
+      });
+    }
   }
 
-}
+  function initFilters() {
+    var select = document.querySelector("[data-select]");
+    var selectItems = document.querySelectorAll("[data-select-item]");
+    var selectValue = document.querySelector("[data-selecct-value]");
+    var filterBtn = document.querySelectorAll("[data-filter-btn]");
+    var filterItems = document.querySelectorAll("[data-filter-item]");
+    var filterStatus = document.querySelector("[data-filter-status]");
+    if (!select && !filterBtn.length && !filterItems.length) return;
 
-const applyFilter = function (selectedValue, label) {
+    function filterFunc(selectedValue) {
+      for (var i = 0; i < filterItems.length; i++) {
+        if (selectedValue === "all") {
+          filterItems[i].classList.add("active");
+        } else if (selectedValue === filterItems[i].dataset.category) {
+          filterItems[i].classList.add("active");
+        } else {
+          filterItems[i].classList.remove("active");
+        }
+      }
+    }
 
-  filterFunc(selectedValue);
-
-  if (selectValue && label) selectValue.textContent = label;
-
-  for (let i = 0; i < filterBtn.length; i++) {
-    const isActive = filterBtn[i].dataset.filterBtn === selectedValue;
-    filterBtn[i].classList.toggle("active", isActive);
-    filterBtn[i].setAttribute("aria-pressed", isActive ? "true" : "false");
-  }
-
-  if (filterStatus) {
-    const visibleCount = document.querySelectorAll("[data-filter-item].active").length;
-    filterStatus.textContent = isEnglish
-      ? `Showing ${visibleCount} project${visibleCount === 1 ? "" : "s"}`
-      : `已显示 ${visibleCount} 个项目`;
-  }
-
-}
-
-if (select) {
-  select.addEventListener("click", function () {
-    elementToggleFunc(this);
-    this.setAttribute("aria-expanded", this.classList.contains("active") ? "true" : "false");
-  });
-}
-
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-
-  selectItems[i].addEventListener("click", function () {
-
-    const selectedValue = this.dataset.selectItem;
-    applyFilter(selectedValue, this.textContent.trim());
+    function applyFilter(selectedValue, label) {
+      filterFunc(selectedValue);
+      if (selectValue && label) selectValue.textContent = label;
+      for (var i = 0; i < filterBtn.length; i++) {
+        var isActive = filterBtn[i].dataset.filterBtn === selectedValue;
+        filterBtn[i].classList.toggle("active", isActive);
+        filterBtn[i].setAttribute("aria-pressed", isActive ? "true" : "false");
+      }
+      if (filterStatus) {
+        var visibleCount = document.querySelectorAll("[data-filter-item].active").length;
+        filterStatus.textContent = isEnglish()
+          ? "Showing " + visibleCount + " project" + (visibleCount === 1 ? "" : "s")
+          : "已显示 " + visibleCount + " 个项目";
+      }
+    }
 
     if (select) {
-      select.classList.remove("active");
-      select.setAttribute("aria-expanded", "false");
+      on(select, "click", function () {
+        select.classList.toggle("active");
+        select.setAttribute("aria-expanded", select.classList.contains("active") ? "true" : "false");
+      });
     }
 
-  });
+    for (var i = 0; i < selectItems.length; i++) {
+      (function (item) {
+        on(item, "click", function () {
+          var selectedValue = item.dataset.selectItem;
+          applyFilter(selectedValue, item.textContent.trim());
+          if (select) {
+            select.classList.remove("active");
+            select.setAttribute("aria-expanded", "false");
+          }
+        });
+      })(selectItems[i]);
+    }
 
-}
+    for (var j = 0; j < filterBtn.length; j++) {
+      (function (btn) {
+        on(btn, "click", function () {
+          applyFilter(btn.dataset.filterBtn, btn.textContent.trim());
+        });
+      })(filterBtn[j]);
+    }
 
-// add event in all filter button items for large screen
-for (let i = 0; i < filterBtn.length; i++) {
+    on(document, "click", function (event) {
+      if (select && select.classList.contains("active") && !event.target.closest(".filter-select-box")) {
+        select.classList.remove("active");
+        select.setAttribute("aria-expanded", "false");
+      }
+    });
 
-  filterBtn[i].addEventListener("click", function () {
-
-    applyFilter(this.dataset.filterBtn, this.textContent.trim());
-
-  });
-
-}
-
-// close custom select when clicking outside or pressing Escape
-document.addEventListener("click", function (event) {
-
-  if (select && select.classList.contains("active") && !event.target.closest(".filter-select-box")) {
-    select.classList.remove("active");
-    select.setAttribute("aria-expanded", "false");
+    on(document, "keydown", function (event) {
+      if (event.key === "Escape" && select && select.classList.contains("active")) {
+        select.classList.remove("active");
+        select.setAttribute("aria-expanded", "false");
+      }
+    });
   }
 
-});
+  function initTabs() {
+    var navigationLinks = document.querySelectorAll("[data-nav-link]");
+    var pages = document.querySelectorAll("[data-page]");
+    if (!pages.length) return;
 
-document.addEventListener("keydown", function (event) {
+    function activatePage(target) {
+      for (var j = 0; j < pages.length; j++) {
+        pages[j].classList.toggle("active", pages[j].dataset.page === target);
+      }
+      for (var k = 0; k < navigationLinks.length; k++) {
+        var isActive = navigationLinks[k].dataset.target === target;
+        navigationLinks[k].classList.toggle("active", isActive);
+        if (isActive) navigationLinks[k].setAttribute("aria-current", "page");
+        else navigationLinks[k].removeAttribute("aria-current");
+      }
+    }
 
-  if (event.key === "Escape" && select && select.classList.contains("active")) {
-    select.classList.remove("active");
-    select.setAttribute("aria-expanded", "false");
+    function openFromHash() {
+      var page = window.location.hash.slice(1);
+      if (pages.length && document.querySelector('[data-page="' + page + '"]')) activatePage(page);
+    }
+
+    for (var i = 0; i < navigationLinks.length; i++) {
+      (function (link) {
+        on(link, "click", function (event) {
+          event.preventDefault();
+          var target = link.dataset.target;
+          activatePage(target);
+          var sidebar = document.querySelector("[data-sidebar]");
+          if (sidebar) sidebar.classList.remove("active");
+          var sidebarBtn = document.querySelector("[data-sidebar-btn]");
+          if (sidebarBtn) sidebarBtn.setAttribute("aria-expanded", "false");
+          if (history.replaceState) history.replaceState(history.state, "", "#" + target);
+          var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        });
+      })(navigationLinks[i]);
+    }
+
+    openFromHash();
+    on(window, "hashchange", openFromHash);
+    state.openFromHash = openFromHash;
   }
 
-});
-
-
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-
-const activatePage = function (target) {
-
-  for (let j = 0; j < pages.length; j++) {
-    pages[j].classList.toggle("active", pages[j].dataset.page === target);
+  function init() {
+    removeListeners();
+    state.openFromHash = null;
+    initSidebar();
+    initFilters();
+    initTabs();
+    state.initialized = true;
   }
 
-  for (let j = 0; j < navigationLinks.length; j++) {
-    const isActive = navigationLinks[j].dataset.target === target;
-    navigationLinks[j].classList.toggle("active", isActive);
-    if (isActive) navigationLinks[j].setAttribute("aria-current", "page");
-    else navigationLinks[j].removeAttribute("aria-current");
+  function destroy() {
+    removeListeners();
+    state.openFromHash = null;
+    state.initialized = false;
   }
 
-}
+  function applyHash() {
+    if (typeof state.openFromHash === "function") state.openFromHash();
+  }
 
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
+  window.mmmmh2oHome = { init: init, destroy: destroy, applyHash: applyHash };
 
-  navigationLinks[i].addEventListener("click", function (event) {
-
-    event.preventDefault();
-    const target = this.dataset.target;
-    activatePage(target);
-    setSidebarOpen(false);
-    if (history.replaceState) history.replaceState(null, "", "#" + target);
-    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-
-  });
-
-}
-
-// open a tab directly via URL hash, e.g. /#portfolio
-const openFromHash = function () {
-  const page = window.location.hash.slice(1);
-  if (pages.length && document.querySelector(`[data-page="${page}"]`)) activatePage(page);
-};
-
-openFromHash();
-window.addEventListener("hashchange", openFromHash);
-
-const topLink = document.getElementById("top-link");
-if (topLink) {
-  const toggleTopLink = function () {
-    const show = window.scrollY > 800;
-    topLink.style.visibility = show ? "visible" : "hidden";
-    topLink.style.opacity = show ? "1" : "0";
-  };
-  window.addEventListener("scroll", toggleTopLink, { passive: true });
-  toggleTopLink();
-}
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

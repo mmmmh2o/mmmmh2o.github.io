@@ -1,7 +1,10 @@
 (function () {
+  "use strict";
+
   var KEY = "mmmmh2o-theme";
   var root = document.documentElement;
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  var bound = false;
 
   function storedTheme() {
     try {
@@ -49,16 +52,19 @@
     }
   }
 
+  function onToggleClick(event) {
+    var target = event.target;
+    var button = target && target.closest ? target.closest("[data-theme-toggle]") : null;
+    if (!button) return;
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    applyTheme(next, true);
+  }
+
   function init() {
     applyTheme(root.getAttribute("data-theme") || storedTheme() || systemTheme(), false);
-
-    var buttons = document.querySelectorAll("[data-theme-toggle]");
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].addEventListener("click", function () {
-        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-        applyTheme(next, true);
-      });
-    }
+    if (bound) return;
+    bound = true;
+    document.addEventListener("click", onToggleClick);
 
     if (mq) {
       var onSystemChange = function (event) {
@@ -72,6 +78,8 @@
       if (event.key === KEY) applyTheme(storedTheme() || systemTheme(), false);
     });
   }
+
+  window.mmmmh2oTheme = { init: init, applyTheme: applyTheme };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

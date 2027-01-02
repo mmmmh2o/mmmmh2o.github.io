@@ -769,6 +769,7 @@ body {
   background: var(--home-card-inner);
   border: 1px solid var(--home-border);
   color: var(--home-gold);
+  transition: opacity 0.25s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1719,6 +1720,27 @@ html[data-theme="light"] .toc a[aria-current="location"] {
     padding: 8px 14px;
   }
 }
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--home-gold);
+  color: var(--home-bg);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: none;
+  transform: translateY(-200%);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+#main-content:focus { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .copy-code,
