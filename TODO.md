@@ -42,6 +42,15 @@
 - [x] 「等你补充」清单已统一维护在 TODO 与 PUBLISH.md（学校 / 专业、公开邮箱、头像、简历、真实截图；未编造信息，线上仍不展示未提供项）
 - [x] 作品集在线体验（bead-gallery 增加在线 Demo + GitHub 源码双链接；新增 FakerClaw 设计克隆卡片，使用真实页面截图、在线 Demo 与仓库链接，中英文同步）
 - [x] 项目真实截图（已把拼豆灵感站封面替换为 https://hhomm.online/bead-gallery/ 的真实页面截图；其余项目暂无公开可访问页面，保留原 SVG 封面，不编造）
+- [x] 第二轮：结构化数据补全（博客中英文文章 Article / BreadcrumbList JSON-LD，主页中英文 Person + WebSite；本地/线上 0 错误、axe 88 scans 0 违规；`9e1c6a6` → 自动提交 `73fdde1`）
+- [x] 第二轮：文章阅读体验（代码块复制按钮、原生 dialog 图片灯箱、TOC 滚动高亮；修复直接打开文章时 reading.js 报错；本地 verify-reading 166/0、线上 52/0、axe 0；`67f23b3` → `b89cc44`）
+- [x] 第二轮：每篇文章构建时生成 OG 封面（`scripts/generate-og-covers.mjs` 生成中英文 22 张 1200×630 封面，自定义 OpenGraph/Twitter/JSON-LD 模板输出独立 og:image；Build blog 与 Scan project metadata 自动运行；`d2c5d8e` → `8b44fa6`）
+- [x] 第二轮：主页搜索快捷键与键盘提示（`/` 聚焦、`Esc` 清空/退出、`Enter` 打开首条结果，不干扰输入框；本地 58/0、线上 18/0、axe 0；`aa7a65b` → `1510ff4`）
+- [x] 第二轮：首次访问语言建议条（按浏览器语言与当前页面语言提示切换，可关闭并记住选择，固定底部避免 CLS、按钮 44px；本地 25/0、线上 14/0、axe 0；`eb6d889` → `8936b13`）
+- [x] 第二轮：项目与笔记双向互链（项目详情页「相关笔记」区块 + 文章顶部项目详情入口，兼容 SPA 与镜像前缀；本地/线上 verify-crosslinks 0 错误、axe 0；`10b93da` → `ec64f53`）
+- [x] 第二轮：SPA 统一外壳（`assets/js/app-router.js` 使用 fetch + History API + View Transitions 无刷新切换 main/页脚/head 元数据，保留静态 HTML/SEO；支持焦点管理、滚动恢复、404 回退与主题/搜索/阅读/项目索引脚本重初始化；本地 274/0、镜像 106/0、线上 167/167、SPA axe 23/23、Lighthouse 8 次 ≥0.98；`14d727f` → `136a840`）
+- [x] 第二轮：全部项目页（`/projects/` 与 `/en/projects/` 共 22 条 GitHub 仓库索引，语言/作品集筛选、Stars/更新时间排序、结果计数与空态；`scripts/sync-github-repos.mjs` + 每日同步；本地 85/0、镜像 18/0、线上 36/0、axe 96 scans 0、Lighthouse 8 次 ≥0.99；`1f8f04c` → `c8b5b39`）
+- [x] 第二轮：移动端细节复查（全站 `viewport-fit=cover` 与 `env(safe-area-inset-*)` 安全区；粗指针/窄屏下关键交互控件补齐 ≥44×44px，含导航、页脚、面包屑、Now、项目索引、搜索、TOC/标签/归档/分页与 404 快捷入口；修复主页页脚 GitHub 链接；`verify-mobile-details` 182/0、线上移动端（含镜像）122/0、axe 96 scans 0、Lighthouse 16 次（15 次 1、1 次 0.99）；`7fb0715` → `6572942`）
 
 ## 等你补充
 
