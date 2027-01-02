@@ -279,8 +279,10 @@
     });
     input.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
+        event.preventDefault();
         input.value = "";
         clearResults();
+        input.blur();
         return;
       }
       if (event.key === "Enter") {
@@ -303,4 +305,38 @@
   }
 
   containers.forEach(initContainer);
+
+  var primaryInput = null;
+  for (var c = 0; c < containers.length; c++) {
+    var candidate = containers[c].querySelector('input[type="search"]');
+    if (candidate) {
+      primaryInput = candidate;
+      break;
+    }
+  }
+  if (!primaryInput) return;
+
+  function isEditableTarget(target) {
+    if (!target || !target.tagName) return false;
+    var tag = target.tagName.toLowerCase();
+    return tag === "input" || tag === "textarea" || tag === "select" || target.isContentEditable === true;
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.defaultPrevented || event.isComposing || event.altKey) return;
+    var target = event.target;
+    var editable = isEditableTarget(target);
+    var key = event.key || "";
+    if (key === "/" && !event.ctrlKey && !event.metaKey) {
+      if (editable) return;
+      event.preventDefault();
+      primaryInput.focus();
+      return;
+    }
+    if ((event.ctrlKey || event.metaKey) && !event.shiftKey && key.toLowerCase() === "k") {
+      if (editable && target !== primaryInput) return;
+      event.preventDefault();
+      primaryInput.focus();
+    }
+  });
 })();

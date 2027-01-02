@@ -3090,7 +3090,46 @@ html[data-theme="light"] .now-badge {
   transition: border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
 }
 
+.unified-search-input.has-shortcut { padding-right: 178px; }
+
 .unified-search-input::placeholder { color: var(--light-gray-70); }
+
+.unified-search-shortcut {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: translateY(-50%);
+  color: var(--light-gray-70);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.unified-search-shortcut kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--jet);
+  border-radius: 6px;
+  background: var(--eerie-black-2);
+  color: var(--light-gray);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  box-shadow: 0 1px 0 var(--jet);
+}
+
+@media (max-width: 600px) {
+  .unified-search-input.has-shortcut { padding-right: 16px; }
+  .unified-search-shortcut { display: none; }
+}
 
 .unified-search-input:focus {
   border-color: var(--orange-yellow-crayola);
