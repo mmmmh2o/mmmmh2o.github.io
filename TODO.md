@@ -29,6 +29,7 @@
 - [x] Lighthouse 审计与修复（四页移动端/桌面端审计；修复头像比例、侧栏按钮可访问名称、语言切换可访问名称、正文链接下划线；复测四页无障碍 100、最佳实践 100、SEO 100）
 - [x] 博客搜索与归档（启用 PaperMod 自带 Fuse.js 搜索、归档页与标签入口，中英文 `index.json` 与搜索/归档/标签页可用，导航高亮与语言互跳正常）
 - [x] 根目录统一 404 页面（`404.html`：主页同款暗色 + 金色、头像与中英文文案，回主页/项目/笔记/联系及英文入口；390–1440 无溢出、0 报错，线上不存在路径验证）
+- [x] 404 页增强：新增统一搜索框（复用 `unified-search.js` + Fuse.js，搜索项目与笔记，支持 Enter 打开首条、Esc 清空、`?q=` 预填）与推荐链接（CarDesktop / ai-cockpit / mimo-bot、三篇精选笔记及搜索/归档/标签/English search/English homepage 入口）；双语标题与 390–1440 响应式、深浅主题与减少动效适配；Service Worker 缓存版本升至 `mmmmh2o-shell-v2` 刷新预缓存样式；本地/线上 `verify-404` 79/79 项通过、本地/线上 axe 88 scans 0 违规、线上 `verify-shell` 0 功能失败（90 项既有差异）、线上 link audit 118 页 254 URL 0 断链、本地/线上 `verify-pwa` 62/62、Lighthouse CI run 53221244725 成功（移动/桌面各 12 份共 24 次全 100/100/100/100）
 - [x] 主页「最新笔记 / Latest Notes」区块（构建时从 Hugo 内容取最新 3 篇中英文对应文章，静态注入作品集下方，链接到文章与全部笔记；GitHub Actions 构建时自动同步）
 - [x] 主页与博客视觉统一（博客覆盖 PaperMod header + custom.css：统一暗色/金色变量、头像品牌、关于/项目/笔记/联系 + EN/中文导航、页脚、20px 卡片圆角与 950/900 宽度，中英文 390–1440 回归通过）
 - [x] 博客 GitHub Actions 自动构建（push blog/** 或 workflow 时，用 peaceiris/actions-hugo@v3 + Hugo 0.134.3 extended 构建，自动提交 notes/ 并触发 Pages）
