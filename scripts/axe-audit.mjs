@@ -72,6 +72,8 @@ const pages = [
   { key: 'home-zh-contact', path: '/#contact' },
   { key: 'home-en', path: '/en/' },
   { key: '404', path: '/404.html' },
+  { key: 'projects-index-zh', path: '/projects/' },
+  { key: 'projects-index-en', path: '/en/projects/' },
   { key: 'project-tss-zh', path: '/projects/tss/' },
   { key: 'project-bead-zh', path: '/projects/bead-gallery/' },
   { key: 'project-faker-en', path: '/en/projects/fakerclaw-clone/' },

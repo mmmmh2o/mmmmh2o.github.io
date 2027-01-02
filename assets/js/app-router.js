@@ -28,6 +28,7 @@
       case "lang-suggest.js": return window.mmmmh2oLangSuggest;
       case "unified-search.js": return window.mmmmh2oSearch;
       case "reading.js": return window.mmmmh2oReading;
+      case "projects-index.js": return window.mmmmh2oProjectsIndex;
       case "script.js": return window.mmmmh2oHome;
       default: return null;
     }
@@ -53,6 +54,7 @@
     if (!window.mmmmh2oLangSuggest) names.push("lang-suggest.js");
     if (doc.querySelector("[data-unified-search]") && !window.mmmmh2oSearch) names.push("unified-search.js");
     if ((doc.querySelector(".post-content") || doc.querySelector(".toc")) && !window.mmmmh2oReading) names.push("reading.js");
+    if (doc.querySelector("[data-projects-index]") && !window.mmmmh2oProjectsIndex) names.push("projects-index.js");
     if ((doc.querySelector("[data-page]") || doc.querySelector("[data-filter-item]") || doc.querySelector("[data-sidebar]") || doc.querySelector("[data-select]")) && !window.mmmmh2oHome) names.push("script.js");
     return Promise.all(names.map(ensureScript));
   }
@@ -342,6 +344,7 @@
 
   function applySwap(newDoc, targetUrl, opts) {
     if (window.mmmmh2oReading && window.mmmmh2oReading.destroy) window.mmmmh2oReading.destroy();
+    if (window.mmmmh2oProjectsIndex && window.mmmmh2oProjectsIndex.destroy) window.mmmmh2oProjectsIndex.destroy();
     if (window.mmmmh2oHome && window.mmmmh2oHome.destroy) window.mmmmh2oHome.destroy();
 
     replaceShell(newDoc, targetUrl);
@@ -351,6 +354,7 @@
     if (window.mmmmh2oHome) window.mmmmh2oHome.init();
     if (window.mmmmh2oSearch) window.mmmmh2oSearch.refresh();
     if (window.mmmmh2oReading) window.mmmmh2oReading.init();
+    if (window.mmmmh2oProjectsIndex) window.mmmmh2oProjectsIndex.init();
     if (window.mmmmh2oLangSuggest) window.mmmmh2oLangSuggest.refresh();
 
     if (opts && opts.popstate && typeof opts.restoreScroll === "number") {
@@ -601,6 +605,7 @@
       if (window.mmmmh2oHome) window.mmmmh2oHome.init();
       if (window.mmmmh2oSearch) window.mmmmh2oSearch.refresh();
       if (window.mmmmh2oReading) window.mmmmh2oReading.init();
+      if (window.mmmmh2oProjectsIndex) window.mmmmh2oProjectsIndex.init();
       if (window.mmmmh2oLangSuggest) window.mmmmh2oLangSuggest.refresh();
       updateTopLinks();
     });

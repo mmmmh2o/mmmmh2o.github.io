@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All projects · Projects | Jinhao Wu</title>
+  <meta name="description" content="Index of Jinhao Wu's (mmmmh2o) public GitHub repositories and portfolio projects, with language and portfolio filters and sorting by stars or last update.">
+  <meta name="author" content="Jinhao Wu">
+  <meta name="theme-color" content="#0f0f0f">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+      var theme = mq && mq.matches ? "light" : "dark";
+      try {
+        var saved = localStorage.getItem("mmmmh2o-theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+      } catch (e) {}
+      root.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#faf8f5" : "#0f0f0f");
+    })();
+  </script>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mmmmh2o.github.io/en/projects/">
+  <link rel="alternate" hreflang="zh-CN" href="https://mmmmh2o.github.io/projects/">
+  <link rel="alternate" hreflang="en" href="https://mmmmh2o.github.io/en/projects/">
+  <link rel="alternate" hreflang="x-default" href="https://mmmmh2o.github.io/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhao Wu">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="All projects · Projects">
+  <meta property="og:description" content="Index of Jinhao Wu's (mmmmh2o) public GitHub repositories and portfolio projects, with language and portfolio filters and sorting by stars or last update.">
+  <meta property="og:url" content="https://mmmmh2o.github.io/en/projects/">
+  <meta property="og:image" content="https://mmmmh2o.github.io/assets/images/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="All projects · Projects">
+  <meta name="twitter:description" content="Index of Jinhao Wu's (mmmmh2o) public GitHub repositories and portfolio projects, with language and portfolio filters and sorting by stars or last update.">
+  <meta name="twitter:image" content="https://mmmmh2o.github.io/assets/images/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="alternate" type="application/rss+xml" title="Jinhao Wu · Notes" href="../../notes/en/index.xml">
+  <style>
+    @view-transition { navigation: auto; }
+    html { background: hsl(0, 0%, 7%); }
+    html[data-theme="light"] { background: hsl(40, 30%, 97%); }
+  </style>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/nav-prefetch.js" defer></script>
+  <script src="../../assets/js/pwa.js" defer></script>
+  <script src="../../assets/js/lang-suggest.js" defer></script>
+  <script src="../../assets/js/projects-index.js" defer></script>
+  <script src="../../assets/js/app-router.js" defer></script>
+</head>
+
+<body class="home-page project-index-page" id="top">
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../../en/" title="Jinhao Wu">
+        <picture class="site-avatar-picture">
+          <source type="image/avif" srcset="../../assets/images/avatar-48.avif 48w, ../../assets/images/avatar-96.avif 96w, ../../assets/images/avatar-144.avif 144w, ../../assets/images/avatar-192.avif 192w" sizes="48px">
+          <source type="image/webp" srcset="../../assets/images/avatar-48.webp 48w, ../../assets/images/avatar-96.webp 96w, ../../assets/images/avatar-144.webp 144w, ../../assets/images/avatar-192.webp 192w" sizes="48px">
+          <img class="site-avatar" src="../../assets/images/avatar.png" alt="Jinhao Wu avatar" width="48" height="48" decoding="async" fetchpriority="high">
+        </picture>
+        <span class="site-brand-text">
+          <span class="site-name">Jinhao Wu</span>
+          <span class="site-tagline">Student · Tool Maker</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul id="menu" class="site-menu">
+          <li><a href="../../en/#about">About</a></li>
+          <li><a class="active" href="./" aria-current="page">Projects</a></li>
+          <li><a href="../../notes/en/">Notes</a></li>
+          <li><a href="../../notes/en/search/">Search</a></li>
+          <li><a href="../../notes/en/archives/">Archives</a></li>
+          <li><a href="../../notes/en/tags/">Tags</a></li>
+          <li><a href="../../en/#contact">Contact</a></li>
+          <li>
+            <a class="site-lang" href="../../projects/" hreflang="zh-CN" lang="zh-CN" aria-label="中文 — 切换到中文">中文</a>
+          </li>
+          <li>
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">
+              <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main-content" tabindex="-1">
+    <article class="project-index" data-projects-index data-lang="en" data-total="22">
+      <nav class="project-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../en/#portfolio">Portfolio</a>
+        <span aria-hidden="true">/</span>
+        <span>All projects</span>
+      </nav>
+
+      <header class="project-index-head">
+        <h1 class="project-index-title">All projects</h1>
+        <p class="project-index-summary">Public GitHub repositories plus private portfolio projects, with portfolio membership marked. 22 projects total. GitHub data synced on 2027-01-02.</p>
+        <p class="project-index-home-link"><a href="../../en/#portfolio">← Back to portfolio</a></p>
+      </header>
+
+      <section class="project-index-controls" aria-label="Filter and sort projects">
+        <div class="project-index-field">
+          <label for="project-language-filter">Language</label>
+          <select id="project-language-filter" data-language-filter>
+            <option value="__all__">All languages (22)</option>
+              <option value="__other__">Other (6)</option>
+              <option value="HTML">HTML (5)</option>
+              <option value="JavaScript">JavaScript (4)</option>
+              <option value="Dart">Dart (2)</option>
+              <option value="Shell">Shell (2)</option>
+              <option value="Kotlin">Kotlin (1)</option>
+              <option value="Python">Python (1)</option>
+              <option value="TypeScript">TypeScript (1)</option>
+          </select>
+        </div>
+        <div class="project-index-field">
+          <span class="project-index-label">Scope</span>
+          <div class="project-index-segmented" role="group" aria-label="Filter by portfolio membership">
+            <button type="button" class="project-index-segmented-btn is-active" data-portfolio-filter="all" aria-pressed="true">All (22)</button>
+            <button type="button" class="project-index-segmented-btn" data-portfolio-filter="true" aria-pressed="false">Portfolio (13)</button>
+            <button type="button" class="project-index-segmented-btn" data-portfolio-filter="false" aria-pressed="false">Non-portfolio (9)</button>
+          </div>
+        </div>
+        <div class="project-index-field">
+          <label for="project-sort">Sort</label>
+          <select id="project-sort" data-sort>
+            <option value="updated">Recently updated</option>
+            <option value="stars">Most stars</option>
+          </select>
+        </div>
+      </section>
+
+      <p class="project-index-status" role="status" aria-live="polite" data-projects-status>Showing 22 of 22 projects</p>
+
+      <ul class="project-index-list" data-projects-list>
+        <li class="project-index-item" data-project-item data-language="HTML" data-portfolio="false" data-stars="0" data-updated="2027-01-02T09:16:01Z" data-name="mmmmh2o.github.io">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="https://github.com/mmmmh2o/mmmmh2o.github.io" target="_blank" rel="noopener noreferrer">mmmmh2o.github.io</a>
+              
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#E34C26" aria-hidden="true"></span>HTML</span>
+              <span class="project-stat project-stat--updated">Updated 2027-01-02</span>
+            </div>
+          </div>
+          <p class="project-index-desc">Personal homepage</p>
+          <div class="project-index-links">
+            <a class="project-index-link" href="https://github.com/mmmmh2o/mmmmh2o.github.io" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="JavaScript" data-portfolio="false" data-stars="0" data-updated="2027-01-02T00:43:43Z" data-name="mmmmh2o">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="https://github.com/mmmmh2o/mmmmh2o" target="_blank" rel="noopener noreferrer">mmmmh2o</a>
+              
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#F1E05A" aria-hidden="true"></span>JavaScript</span>
+              <span class="project-stat project-stat--updated">Updated 2027-01-02</span>
+            </div>
+          </div>
+          <p class="project-index-desc">GitHub Profile README</p>
+          <div class="project-index-links">
+            <a class="project-index-link" href="https://github.com/mmmmh2o/mmmmh2o" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="__other__" data-portfolio="false" data-stars="0" data-updated="2026-12-31T13:21:41Z" data-name="dsh-go">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="https://github.com/mmmmh2o/dsh-Go" target="_blank" rel="noopener noreferrer">dsh-Go</a>
+              <span class="project-index-badge">Fork</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#8B949E" aria-hidden="true"></span>Other</span>
+              <span class="project-stat project-stat--updated">Updated 2026-12-31</span>
+            </div>
+          </div>
+          <p class="project-index-desc">dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。</p>
+          <div class="project-index-links">
+            <a class="project-index-link" href="https://github.com/mmmmh2o/dsh-Go" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="__other__" data-portfolio="false" data-stars="0" data-updated="2026-12-31T12:54:45Z" data-name="deepseek-harness-desktop">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="https://github.com/mmmmh2o/deepseek-harness-desktop" target="_blank" rel="noopener noreferrer">deepseek-harness-desktop</a>
+              <span class="project-index-badge">Fork</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#8B949E" aria-hidden="true"></span>Other</span>
+              <span class="project-stat project-stat--updated">Updated 2026-12-31</span>
+            </div>
+          </div>
+          <p class="project-index-desc">DSH Tauri 桌面版 | Better DSH desktop, zero environment setup, preset plugins, Windows / macOS / Linux.</p>
+          <div class="project-index-links">
+            <a class="project-index-link" href="https://github.com/mmmmh2o/deepseek-harness-desktop" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="Shell" data-portfolio="true" data-stars="1" data-updated="2026-10-25T05:02:28Z" data-name="ax1800pro-build">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./ax1800pro-build/">ax1800pro-build</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 1</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#89E051" aria-hidden="true"></span>Shell</span>
+              <span class="project-stat project-stat--updated">Updated 2026-10-25</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A self-built OpenWrt firmware pipeline for the JD Cloud AX1800 Pro, built in the cloud with GitHub Actions and supporting both Lean LEDE and VIKINGYFY presets.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./ax1800pro-build/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/ax1800pro-build" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="Dart" data-portfolio="false" data-stars="0" data-updated="2026-08-30T12:37:04Z" data-name="dart_simple_live">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="https://github.com/mmmmh2o/dart_simple_live" target="_blank" rel="noopener noreferrer">dart_simple_live</a>
+              <span class="project-index-badge">Fork</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#00B4AB" aria-hidden="true"></span>Dart</span>
+              <span class="project-stat project-stat--updated">Updated 2026-08-30</span>
+            </div>
+          </div>
+          <p class="project-index-desc">简简单单的看直播</p>
+          <div class="project-index-links">
+            <a class="project-index-link" href="https://github.com/mmmmh2o/dart_simple_live" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="HTML" data-portfolio="false" data-stars="0" data-updated="2026-08-23T21:42:05Z" data-name="game-bill-android">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="https://github.com/mmmmh2o/game-bill-android" target="_blank" rel="noopener noreferrer">game-bill-android</a>
+              
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#E34C26" aria-hidden="true"></span>HTML</span>
+              <span class="project-stat project-stat--updated">Updated 2026-08-24</span>
+            </div>
+          </div>
+          <p class="project-index-desc">游戏盈亏记录工具</p>
+          <div class="project-index-links">
+            <a class="project-index-link" href="https://github.com/mmmmh2o/game-bill-android" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="HTML" data-portfolio="true" data-stars="0" data-updated="2026-08-23T19:49:34Z" data-name="game-bill-windows">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./game-bill-windows/">Game Bill Tracker</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#E34C26" aria-hidden="true"></span>HTML</span>
+              <span class="project-stat project-stat--updated">Updated 2026-08-24</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A small tool for logging per-round wins/losses and session duration, with totals, averages, hourly rates, and CSV export. Available for Windows (single file) and Android.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./game-bill-windows/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/game-bill-windows" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="HTML" data-portfolio="true" data-stars="0" data-updated="2026-08-13T10:29:42Z" data-name="sonorelay">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./sonorelay/">sonorelay</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#E34C26" aria-hidden="true"></span>HTML</span>
+              <span class="project-stat project-stat--updated">Updated 2026-08-13</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A LAN audio streaming app based on SonoBus with a rewritten Flutter mobile UI, supporting bidirectional audio between devices and automatic LAN discovery.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./sonorelay/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/sonorelay" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="Python" data-portfolio="true" data-stars="0" data-updated="2026-05-13T04:24:47Z" data-name="ai-cockpit">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./ai-cockpit/">ai-cockpit</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#3572A5" aria-hidden="true"></span>Python</span>
+              <span class="project-stat project-stat--updated">Updated 2026-05-13</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A multi-platform web AI orchestration cockpit. Uses Camoufox to manage multiple AI accounts with pipeline, roundtable, review-loop, and debate workflows.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./ai-cockpit/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/ai-cockpit" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="__other__" data-portfolio="false" data-stars="0" data-updated="2026-05-12T12:04:31Z" data-name="mimo-studio-sync">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="https://github.com/mmmmh2o/mimo-studio-sync" target="_blank" rel="noopener noreferrer">mimo-studio-sync</a>
+              
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#8B949E" aria-hidden="true"></span>Other</span>
+              <span class="project-stat project-stat--updated">Updated 2026-05-12</span>
+            </div>
+          </div>
+          <p class="project-index-desc">AI 助手工作区文件与历史会话同步（AGENTS/SOUL/IDENTITY 等 Markdown 记录）</p>
+          <div class="project-index-links">
+            <a class="project-index-link" href="https://github.com/mmmmh2o/mimo-studio-sync" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="JavaScript" data-portfolio="true" data-stars="0" data-updated="2026-04-28T02:36:09Z" data-name="multi-user-browser-v2">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./multi-user-browser-v2/">multi-user-browser-v2</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#F1E05A" aria-hidden="true"></span>JavaScript</span>
+              <span class="project-stat project-stat--updated">Updated 2026-04-28</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A multi-user concurrent desktop browser built on Electron BrowserView, with isolated sessions plus bookmarks, history, scripts, downloads, and file management.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./multi-user-browser-v2/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/multi-user-browser-v2" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="JavaScript" data-portfolio="false" data-stars="0" data-updated="2026-04-27T08:14:58Z" data-name="multi-user-browser">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="https://github.com/mmmmh2o/multi-user-browser" target="_blank" rel="noopener noreferrer">multi-user-browser</a>
+              
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#F1E05A" aria-hidden="true"></span>JavaScript</span>
+              <span class="project-stat project-stat--updated">Updated 2026-04-27</span>
+            </div>
+          </div>
+          <p class="project-index-desc">多用户并发管理浏览器 - Electron桌面应用</p>
+          <div class="project-index-links">
+            <a class="project-index-link" href="https://github.com/mmmmh2o/multi-user-browser" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="JavaScript" data-portfolio="true" data-stars="0" data-updated="2026-04-12T23:16:07Z" data-name="mimo-bot">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./mimo-bot/">mimo-bot</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#F1E05A" aria-hidden="true"></span>JavaScript</span>
+              <span class="project-stat project-stat--updated">Updated 2026-04-13</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A web-focused AI automation tool. Electron + Playwright drives a real browser and visual workflows orchestrate multi-turn chats, scraping, and scheduled tasks.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./mimo-bot/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/mimo-bot" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="Kotlin" data-portfolio="true" data-stars="2" data-updated="2026-04-10T09:24:32Z" data-name="cardesktop">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./CarDesktop/">CarDesktop</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 2</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#A97BFF" aria-hidden="true"></span>Kotlin</span>
+              <span class="project-stat project-stat--updated">Updated 2026-04-10</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A general-purpose Android car head-unit / tablet launcher built with Kotlin + Jetpack Compose. It can be set as the default home app on any Android device.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./CarDesktop/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/CarDesktop" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="TypeScript" data-portfolio="true" data-stars="0" data-updated="2026-04-10T01:31:55Z" data-name="agent-king">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./agent-king/">agent-king</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#3178C6" aria-hidden="true"></span>TypeScript</span>
+              <span class="project-stat project-stat--updated">Updated 2026-04-10</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A fully automated AI development scheduler. Splits a one-line idea into tasks and runs multiple agents in parallel, with a web monitoring dashboard.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./agent-king/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/agent-king" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="Dart" data-portfolio="true" data-stars="0" data-updated="2026-04-02T00:59:39Z" data-name="one_by_one">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./one_by_one/">one_by_one</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#00B4AB" aria-hidden="true"></span>Dart</span>
+              <span class="project-stat project-stat--updated">Updated 2026-04-02</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A multi-tool collection built with Flutter + Riverpod, bundling 24 everyday utilities such as a calculator, unit converter, codecs, text tools, and a palette generator.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./one_by_one/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/one_by_one" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="Shell" data-portfolio="true" data-stars="0" data-updated="2026-03-30T04:24:21Z" data-name="fakerclaw-clone">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./fakerclaw-clone/">FakerClaw Design Clone</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#89E051" aria-hidden="true"></span>Shell</span>
+              <span class="project-stat project-stat--updated">Updated 2026-03-30</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A pure static design clone of an AI gateway UI.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./fakerclaw-clone/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/fakerclaw-clone" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="HTML" data-portfolio="true" data-stars="0" data-updated="2026-03-29T13:33:04Z" data-name="bead-gallery">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./bead-gallery/">bead-gallery</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#E34C26" aria-hidden="true"></span>HTML</span>
+              <span class="project-stat project-stat--updated">Updated 2026-03-29</span>
+            </div>
+          </div>
+          <p class="project-index-desc">A single-file Perler bead inspiration site: a curated pattern gallery with category filters, search, and a photo-to-bead-pattern converter.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./bead-gallery/">View details →</a>
+            <a class="project-index-link" href="https://github.com/mmmmh2o/bead-gallery" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="__other__" data-portfolio="false" data-stars="0" data-updated="2026-03-27T05:34:13Z" data-name="blog-reader">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="https://github.com/mmmmh2o/blog-reader" target="_blank" rel="noopener noreferrer">blog-reader</a>
+              
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#8B949E" aria-hidden="true"></span>Other</span>
+              <span class="project-stat project-stat--updated">Updated 2026-03-27</span>
+            </div>
+          </div>
+          <p class="project-index-desc">博客阅读器（空仓库，待初始化）</p>
+          <div class="project-index-links">
+            <a class="project-index-link" href="https://github.com/mmmmh2o/blog-reader" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="__other__" data-portfolio="true" data-stars="0" data-updated="" data-name="luci-app-maclab">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./luci-app-maclab/">luci-app-maclab</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+              <span class="project-index-badge project-index-badge--private">Private</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#8B949E" aria-hidden="true"></span>Other</span>
+              
+            </div>
+          </div>
+          <p class="project-index-desc">An OpenWrt LuCI plugin. Private project.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./luci-app-maclab/">View details →</a>
+          </div>
+        </li>
+        <li class="project-index-item" data-project-item data-language="__other__" data-portfolio="true" data-stars="0" data-updated="" data-name="tss">
+          <div class="project-index-item-head">
+            <h2 class="project-index-item-title">
+              <a href="./tss/">TSS</a>
+              <span class="project-index-badge project-index-badge--portfolio">Portfolio</span>
+              <span class="project-index-badge project-index-badge--private">Private</span>
+            </h2>
+            <div class="project-index-meta">
+              <span class="project-stat project-stat--stars" title="GitHub Stars">★ 0</span>
+              <span class="project-stat project-stat--lang"><span class="lang-dot" style="background:#8B949E" aria-hidden="true"></span>Other</span>
+              
+            </div>
+          </div>
+          <p class="project-index-desc">An image-generation workbench built with TypeScript / React and Tauri 2 + Rust, with both desktop and server components.</p>
+          <div class="project-index-links">
+            <a class="project-index-link project-index-link--primary" href="./tss/">View details →</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="project-index-empty" data-projects-empty hidden>
+        <p>No projects match the current filters.</p>
+        <button type="button" class="project-detail-btn" data-projects-reset>Clear filters</button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© 2027 <a href="../../en/">Jinhao Wu</a> · <a href="https://github.com/mmmmh2o" target="_blank" rel="noopener noreferrer">GitHub</a></span> ·
+    <span>Powered by <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &amp; <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener noreferrer" target="_blank">PaperMod</a></span> ·
+    <span><a href="../../notes/en/index.xml" type="application/rss+xml" aria-label="RSS feed">RSS</a></span>
+  </footer>
+
+  <a href="#top" aria-label="Back to top" title="Back to top" class="top-link" id="top-link">
+    <svg viewBox="0 0 12 6" fill="currentColor" aria-hidden="true"><path d="M12 6H0l6-6z"/></svg>
+  </a>
+
+</body>
+
+</html>

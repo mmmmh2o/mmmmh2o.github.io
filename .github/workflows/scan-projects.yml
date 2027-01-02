@@ -69,6 +69,7 @@ jobs:
             exit 0
           fi
           node scripts/sync-project-stats.mjs
+          node scripts/sync-github-repos.mjs
           node scripts/build-projects.mjs
           node blog/scripts/sync-latest-notes.mjs --site .
           hugo --source blog --destination "$RUNNER_TEMP/blog-public" --minify --baseURL "https://mmmmh2o.github.io/notes/"
@@ -79,7 +80,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add scripts/projects-data.json scripts/projects-stats.json assets/images/projects index.html en/index.html projects en/projects assets/data/projects-search.json blog/content notes blog/static/covers
+          git add scripts/projects-data.json scripts/projects-stats.json scripts/github-repos.json assets/images/projects index.html en/index.html projects en/projects assets/data/projects-search.json blog/content notes blog/static/covers
           if git diff --cached --quiet; then
             echo "No project metadata changes."
           else
