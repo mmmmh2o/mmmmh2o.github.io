@@ -1,0 +1,43 @@
+{
+  "name": {
+    "zh": "示例项目",
+    "en": "Example Project"
+  },
+  "description": {
+    "zh": "一句话说明这个项目解决什么问题。",
+    "en": "One sentence describing what this project solves."
+  },
+  "tagline": {
+    "zh": "简短标签（卡片分类行用）",
+    "en": "Short tagline for the project card"
+  },
+  "overview": {
+    "zh": "详情页概览段落，可省略（默认使用 description）。",
+    "en": "Overview paragraph for the detail page; optional (defaults to description)."
+  },
+  "features": {
+    "zh": [
+      "功能特性一",
+      "功能特性二"
+    ],
+    "en": [
+      "Feature one",
+      "Feature two"
+    ]
+  },
+  "category": "small",
+  "tags": [
+    "工具",
+    "TypeScript"
+  ],
+  "techStack": [
+    "TypeScript",
+    "Vite"
+  ],
+  "demo": "https://example.com/demo",
+  "screenshots": [
+    "docs/cover.png"
+  ],
+  "year": 2027,
+  "generateNote": true
+}

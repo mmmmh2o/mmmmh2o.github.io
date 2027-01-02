@@ -1,0 +1,67 @@
+name: Scan project metadata
+
+on:
+  schedule:
+    # 03:30 Asia/Shanghai (UTC+8)
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project-metadata-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.134.3"
+          extended: true
+
+      - name: Scan public repositories for .mmmmh2o.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/scan-project-metadata.mjs
+
+      - name: Rebuild project pages and blog when new projects were added
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- scripts/projects-data.json && [ -z "$(git status --porcelain -- blog/content)" ]; then
+            echo "No new project metadata found."
+            exit 0
+          fi
+          node scripts/sync-project-stats.mjs
+          node scripts/build-projects.mjs
+          node blog/scripts/sync-latest-notes.mjs --site .
+          hugo --source blog --destination "$RUNNER_TEMP/blog-public" --minify --baseURL "https://mmmmh2o.github.io/notes/"
+          rm -rf notes
+          cp -r "$RUNNER_TEMP/blog-public" notes
+
+      - name: Commit new project changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/projects-data.json scripts/projects-stats.json assets/images/projects index.html en/index.html projects en/projects assets/data/projects-search.json blog/content notes
+          if git diff --cached --quiet; then
+            echo "No project metadata changes."
+          else
+            git commit -m "chore: add new projects from repository metadata"
+            git push origin HEAD:main
+          fi

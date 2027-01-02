@@ -29,6 +29,12 @@ function sourceNote(p, lang) {
       ? `The repository has no README; content is based on the repository description, topics, and the live demo. ${link}.`
       : `该仓库未提供 README，内容整理自仓库简介、topics 与在线 Demo。${link}。`;
   }
+  if (p.source === 'metadata') {
+    const link = `<a href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'View repository' : '查看仓库'}</a>`;
+    return isEn
+      ? `Content comes from the project repository's .mmmmh2o.json metadata. ${link}.`
+      : `内容来自项目仓库的 .mmmmh2o.json 元数据。${link}。`;
+  }
   return isEn
     ? 'Private project with no public repository or README; details come from the homepage project summary.'
     : '私有项目，无公开仓库与 README；以下信息来自主页项目简介。';
@@ -43,7 +49,7 @@ function renderProject(p, lang) {
   const tagline = t('tagline');
   const summary = t('summary');
   const overview = t('overview');
-  const features = p.features[lang];
+  const features = (p.features && p.features[lang]) || [];
   const source = sourceNote(p, lang);
   const privateBadge = p.private
     ? `<span class="project-badge">${isEn ? 'Private' : '私有'}</span>`
@@ -227,17 +233,17 @@ function renderProject(p, lang) {
         <p>${esc(overview)}</p>
       </section>
 
-      <section class="project-detail-section">
+      ${features.length ? `<section class="project-detail-section">
         <h2>${isEn ? 'Features' : '功能特性'}</h2>
         <ul class="project-detail-list">
           ${features.map((f) => `<li>${esc(f)}</li>`).join('\n          ')}
         </ul>
-      </section>
+      </section>` : ''}
 
       <section class="project-detail-section">
         <h2>${isEn ? 'Tech Stack' : '技术栈'}</h2>
         <ul class="project-detail-tech" aria-label="${isEn ? 'Tech stack' : '技术栈'}">
-          ${p.tech.map((x) => `<li>${esc(x)}</li>`).join('')}
+          ${(p.tech || []).map((x) => `<li>${esc(x)}</li>`).join('')}
         </ul>
       </section>
 
@@ -286,8 +292,9 @@ for (const p of data.projects) {
       t('categoryLabel'),
       t('summary'),
       t('overview'),
-      ...(p.features[lang] || []),
+      ...(p.features && p.features[lang] || []),
       ...(p.tech || []),
+      ...(p.tags || []),
       p.repo || '',
       p.private ? (lang === 'en' ? 'Private project' : '私有项目') : ''
     ];
