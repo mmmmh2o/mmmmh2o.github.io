@@ -1754,3 +1754,140 @@ html[data-theme="light"] .toc a[aria-current="location"] {
     transform: none !important;
   }
 }
+
+/* ---------- mobile safe areas & touch targets ---------- */
+
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.skip-link {
+  top: max(12px, env(safe-area-inset-top, 0px));
+  left: max(12px, env(safe-area-inset-left, 0px));
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.top-link {
+  width: 44px;
+  height: 44px;
+  padding: 13px;
+  bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  right: calc(30px + env(safe-area-inset-right, 0px));
+}
+
+dialog.image-lightbox {
+  inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  max-width: calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 16px);
+  max-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 16px);
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .site-menu a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 4px;
+  }
+
+  .site-menu .site-lang {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+
+  .site-menu .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-menu .theme-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 4px;
+    vertical-align: middle;
+  }
+
+  .toc details summary {
+    min-height: 44px;
+    padding: 10px 0;
+  }
+
+  .toc a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .post-tags li a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  .post-project-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .post-meta .i18n_list a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .tag-cloud a,
+  .terms-tags a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .terms-tags a {
+    padding: 8px 12px;
+  }
+
+  .archive-header-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .unified-search-input {
+    min-height: 44px;
+  }
+
+  .unified-search-result-link {
+    min-height: 44px;
+  }
+}

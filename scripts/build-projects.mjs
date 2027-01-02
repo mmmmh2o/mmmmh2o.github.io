@@ -233,7 +233,7 @@ function renderProject(p, lang) {
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>${esc(title)} · ${isEn ? 'Project' : '项目'} | ${siteTitle}</title>
   <meta name="description" content="${esc(summary)}">
   <meta name="author" content="${isEn ? 'Jinhao Wu' : '吴锦浩'}">
@@ -491,7 +491,7 @@ function renderProjectsIndex(lang) {
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>${esc(title)} · ${isEn ? 'Projects' : '项目'} | ${siteTitle}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="${siteTitle}">
