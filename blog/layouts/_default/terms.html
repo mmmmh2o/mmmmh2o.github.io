@@ -1,0 +1,39 @@
+{{- define "main" }}
+
+{{- $isEn := eq site.Language.Lang "en" }}
+{{- $isTags := eq .Type "tags" }}
+{{- if .Title }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}
+  <div class="post-description">{{ .Description }}</div>
+  {{- end }}
+</header>
+{{- end }}
+
+{{- $terms := .Data.Terms.Alphabetical }}
+{{- $termCount := len $terms }}
+<div class="tag-cloud-summary">
+  <span>{{ $termCount }} {{ if $isEn }}{{ if eq $termCount 1 }}{{ if $isTags }}tag{{ else }}category{{ end }}{{ else }}{{ .Data.Plural }}{{ end }}{{ else }}{{ if $isTags }}个标签{{ else }}个分类{{ end }}{{ end }}</span>
+  <span>{{ if $isEn }}Size and badge show how many notes use each {{ if $isTags }}tag{{ else }}category{{ end }}.{{ else }}字号与数字表示使用该{{ if $isTags }}标签{{ else }}分类{{ end }}的笔记数量。{{ end }}</span>
+</div>
+
+<ul class="terms-tags tag-cloud" aria-label="{{ if $isEn }}{{ if $isTags }}Tag cloud{{ else }}Category cloud{{ end }}{{ else }}{{ if $isTags }}标签云{{ else }}分类云{{ end }}{{ end }}">
+  {{- $type := .Type }}
+  {{- range $terms }}
+  {{- $name := .Name }}
+  {{- $count := .Count }}
+  {{- with site.GetPage (printf "/%s/%s" $type $name) }}
+  {{- $weight := 1 }}
+  {{- if ge $count 4 }}{{ $weight = 4 }}{{ else if ge $count 3 }}{{ $weight = 3 }}{{ else if ge $count 2 }}{{ $weight = 2 }}{{ end }}
+  <li class="tag-cloud-item tag-cloud-item--w{{ $weight }}">
+    <a href="{{ .Permalink }}" aria-label="{{ .Name }} · {{ $count }}{{ if $isEn }} notes{{ else }} 篇笔记{{ end }}">
+      <span class="tag-cloud-name">{{ .Name }}</span>
+      <span class="tag-cloud-count" aria-hidden="true">{{ $count }}</span>
+    </a>
+  </li>
+  {{- end }}
+  {{- end }}
+</ul>
+
+{{- end }}{{/* end main */}}

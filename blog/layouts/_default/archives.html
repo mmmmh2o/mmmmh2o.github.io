@@ -1,0 +1,97 @@
+{{- define "main" }}
+
+{{- $isEn := eq site.Language.Lang "en" }}
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- if site.Params.ShowAllPagesInArchive }}
+{{- $pages = site.RegularPages }}
+{{- end }}
+{{- $groups := $pages.GroupByPublishDate "2006" }}
+{{- $yearCount := 0 }}
+{{- range $groups }}
+{{- if ne .Key "0001" }}
+{{- $yearCount = add $yearCount 1 }}
+{{- end }}
+{{- end }}
+{{- $tagCount := len site.Taxonomies.tags }}
+{{- $noteCount := len $pages }}
+
+<header class="page-header archive-header">
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}
+  <div class="post-description">{{ .Description }}</div>
+  {{- end }}
+</header>
+
+<div class="archive-overview">
+  <div class="archive-stat">
+    <span class="archive-stat-value">{{ $noteCount }}</span>
+    <span class="archive-stat-label">{{ if $isEn }}{{ if eq $noteCount 1 }}note{{ else }}notes{{ end }}{{ else }}篇笔记{{ end }}</span>
+  </div>
+  <div class="archive-stat">
+    <span class="archive-stat-value">{{ $yearCount }}</span>
+    <span class="archive-stat-label">{{ if $isEn }}{{ if eq $yearCount 1 }}year{{ else }}years{{ end }}{{ else }}个年份{{ end }}</span>
+  </div>
+  <div class="archive-stat">
+    <span class="archive-stat-value">{{ $tagCount }}</span>
+    <span class="archive-stat-label">{{ if $isEn }}tags{{ else }}个标签{{ end }}</span>
+  </div>
+</div>
+
+{{- if gt $yearCount 1 }}
+<nav class="archive-jump" aria-label="{{ if $isEn }}Jump to year{{ else }}按年份跳转{{ end }}">
+  {{- range $groups }}
+  {{- if ne .Key "0001" }}
+  {{- $year := replace .Key "0001" "" }}
+  <a href="#{{ $year }}">{{ $year }} <span>{{ len .Pages }}</span></a>
+  {{- end }}
+  {{- end }}
+</nav>
+{{- end }}
+
+{{- range $groups }}
+{{- if ne .Key "0001" }}
+{{- $year := replace .Key "0001" "" }}
+<section class="archive-year" aria-labelledby="{{ $year }}">
+  <div class="archive-year-head">
+    <h2 class="archive-year-header" id="{{ $year }}">
+      <a class="archive-header-link" href="#{{ $year }}">{{ $year }}</a>
+    </h2>
+    <span class="archive-year-count">{{ len .Pages }} {{ if $isEn }}{{ if eq (len .Pages) 1 }}note{{ else }}notes{{ end }}{{ else }}篇笔记{{ end }}</span>
+  </div>
+  <div class="archive-posts">
+    {{- range .Pages }}
+    {{- if eq .Kind "page" }}
+    <article class="archive-entry">
+      <div class="archive-entry-main">
+        <time class="archive-entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+        <h3 class="archive-entry-title entry-hint-parent">
+          {{- .Title | markdownify }}
+          {{- if .Draft }}
+          <span class="entry-hint" title="Draft">
+            <svg xmlns="http://www.w3.org/2000/svg" height="15" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+              <path d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
+            </svg>
+          </span>
+          {{- end }}
+        </h3>
+      </div>
+      <div class="archive-meta">
+        <span class="archive-entry-reading">{{ i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime) }}</span>
+        {{- with .Params.tags }}
+        <span class="archive-entry-tags">
+          {{- range . }}
+          <span class="archive-tag">{{ . }}</span>
+          {{- end }}
+        </span>
+        {{- end }}
+      </div>
+      <a class="entry-link" aria-label="{{ if $isEn }}post link to {{ .Title | plainify }}{{ else }}文章链接：{{ .Title | plainify }}{{ end }}" href="{{ .Permalink }}"></a>
+    </article>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+{{- end }}
+
+{{- end }}{{/* end main */}}
