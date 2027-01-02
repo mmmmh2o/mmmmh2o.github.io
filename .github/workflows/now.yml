@@ -1,0 +1,43 @@
+name: Update homepage Now section
+
+on:
+  schedule:
+    # 01:30 Asia/Shanghai (UTC+8)
+    - cron: "30 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: now-sync
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync Now section from GitHub public activity
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-now.mjs
+
+      - name: Commit Now section
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html en/index.html
+          if git diff --cached --quiet; then
+            echo "No Now section changes."
+          else
+            git commit -m "chore: refresh homepage Now section from GitHub activity"
+            git push origin HEAD:main
+          fi

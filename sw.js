@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mmmmh2o-shell-v2';
+const CACHE_NAME = 'mmmmh2o-shell-v3';
 const PRECACHE_PATHS = [
   './',
   './en/',
