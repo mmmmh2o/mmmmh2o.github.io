@@ -1,25 +1,37 @@
 (function () {
   "use strict";
 
-  var root = document.documentElement;
-  var isEn = (root.lang || "").toLowerCase().indexOf("en") === 0;
-  var labels = isEn
-    ? {
-        copy: "Copy code",
-        copied: "Copied!",
-        zoom: "Zoom image",
-        preview: "Image preview",
-        close: "Close image preview"
-      }
-    : {
-        copy: "复制代码",
-        copied: "已复制！",
-        zoom: "放大图片",
-        preview: "图片预览",
-        close: "关闭图片预览"
-      };
+  if (window.mmmmh2oReading) return;
 
-  function initCopyButtons() {
+  var root = document.documentElement;
+  var state = {
+    dialog: null,
+    scrollHandler: null,
+    resizeHandler: null,
+    hashHandler: null,
+    imageListeners: []
+  };
+
+  function currentLabels() {
+    var isEn = (root.lang || "").toLowerCase().indexOf("en") === 0;
+    return isEn
+      ? {
+          copy: "Copy code",
+          copied: "Copied!",
+          zoom: "Zoom image",
+          preview: "Image preview",
+          close: "Close image preview"
+        }
+      : {
+          copy: "复制代码",
+          copied: "已复制！",
+          zoom: "放大图片",
+          preview: "图片预览",
+          close: "关闭图片预览"
+        };
+  }
+
+  function initCopyButtons(labels) {
     var codeBlocks = document.querySelectorAll(".post-content pre > code");
     for (var i = 0; i < codeBlocks.length; i++) {
       var code = codeBlocks[i];
@@ -80,8 +92,9 @@
     }
   }
 
-  function initLightbox() {
-    var images = Array.prototype.slice.call(document.querySelectorAll(".post-content img"));
+  function initLightbox(labels) {
+    var allImages = Array.prototype.slice.call(document.querySelectorAll(".post-content img"));
+    var images = allImages.filter(function (image) { return !image.closest("a"); });
     if (!images.length) return;
 
     var dialog = document.createElement("dialog");
@@ -99,6 +112,7 @@
       '<figcaption class="image-lightbox-caption" hidden></figcaption>' +
       "</figure>";
     document.body.appendChild(dialog);
+    state.dialog = dialog;
 
     var lightboxImg = dialog.querySelector(".image-lightbox-img");
     var caption = dialog.querySelector(".image-lightbox-caption");
@@ -156,23 +170,25 @@
 
     for (var i = 0; i < images.length; i++) {
       var image = images[i];
-      if (image.closest("a")) continue;
       image.classList.add("zoomable-image");
       image.setAttribute("role", "button");
       image.setAttribute("tabindex", "0");
       var label = labels.zoom + (image.alt ? ": " + image.alt : "");
       image.setAttribute("aria-label", label);
       (function (img) {
-        img.addEventListener("click", function (event) {
+        var onClick = function (event) {
           event.preventDefault();
           open(img);
-        });
-        img.addEventListener("keydown", function (event) {
+        };
+        var onKeydown = function (event) {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             open(img);
           }
-        });
+        };
+        img.addEventListener("click", onClick);
+        img.addEventListener("keydown", onKeydown);
+        state.imageListeners.push({ image: img, click: onClick, keydown: onKeydown });
       })(image);
     }
   }
@@ -240,17 +256,54 @@
       });
     }
 
+    state.scrollHandler = onScroll;
+    state.resizeHandler = onScroll;
+    state.hashHandler = update;
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     window.addEventListener("hashchange", update);
     update();
   }
 
+  function destroy() {
+    if (state.dialog && state.dialog.parentNode) {
+      state.dialog.parentNode.removeChild(state.dialog);
+    }
+    state.dialog = null;
+    for (var i = 0; i < state.imageListeners.length; i++) {
+      var item = state.imageListeners[i];
+      item.image.removeEventListener("click", item.click);
+      item.image.removeEventListener("keydown", item.keydown);
+      item.image.classList.remove("zoomable-image");
+      item.image.removeAttribute("role");
+      item.image.removeAttribute("tabindex");
+      item.image.removeAttribute("aria-label");
+    }
+    state.imageListeners = [];
+    root.classList.remove("lightbox-open");
+    if (state.scrollHandler) {
+      window.removeEventListener("scroll", state.scrollHandler);
+      state.scrollHandler = null;
+    }
+    if (state.resizeHandler) {
+      window.removeEventListener("resize", state.resizeHandler);
+      state.resizeHandler = null;
+    }
+    if (state.hashHandler) {
+      window.removeEventListener("hashchange", state.hashHandler);
+      state.hashHandler = null;
+    }
+  }
+
   function init() {
-    initCopyButtons();
-    initLightbox();
+    destroy();
+    var labels = currentLabels();
+    initCopyButtons(labels);
+    initLightbox(labels);
     initTocScrollSpy();
   }
+
+  window.mmmmh2oReading = { init: init, destroy: destroy };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
