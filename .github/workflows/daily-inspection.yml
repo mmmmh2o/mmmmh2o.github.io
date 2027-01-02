@@ -1,0 +1,57 @@
+name: Daily inspection
+
+on:
+  schedule:
+    # 05:00 Asia/Shanghai (UTC+8)
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: daily-inspection
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Set Chrome path
+        run: node -e "console.log('CHROME_PATH=' + require('playwright').chromium.executablePath())" >> "$GITHUB_ENV"
+
+      - name: Run daily inspection
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SITE_URL: https://mmmmh2o.github.io
+          MIRROR_URL: https://hhomm.online/me
+          INSPECTION_REPORT: inspection-report.json
+          INSPECTION_MD: inspection-report.md
+        run: node scripts/daily-inspection.mjs
+
+      - name: Upload inspection report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-inspection-report
+          path: |
+            inspection-report.json
+            inspection-report.md
+          if-no-files-found: warn
+          retention-days: 30

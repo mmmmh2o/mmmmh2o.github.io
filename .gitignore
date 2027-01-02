@@ -2,3 +2,6 @@ node_modules/
 axe-report.json
 .lighthouseci/
 lighthouse-reports/
+inspection-report.json
+inspection-report.md
+inspection-link-audit.tmp.json
