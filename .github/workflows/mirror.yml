@@ -3,6 +3,9 @@ name: Deploy mirror
 on:
   push:
     branches: [main]
+  schedule:
+    # 02:15 Asia/Shanghai (UTC+8), catches auto-commits from scheduled workflows
+    - cron: "15 18 * * *"
   workflow_dispatch:
 
 permissions:
